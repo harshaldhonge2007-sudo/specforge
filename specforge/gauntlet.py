@@ -98,6 +98,10 @@ def g0_static_integrity(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, A
         b for b in mined["upstream_blacklist"]["banned_features"] if b.lower() in instr_lower
     ]
 
+    added_text = "\n".join(l[1:] for l in patch_text.splitlines() if l.startswith("+") and not l.startswith("+++"))
+    banned_ids = mined["upstream_blacklist"].get("banned_identifiers", [])
+    banned_id_hits = [b for b in banned_ids if re.search(rf"\b{re.escape(b)}\b", added_text)]
+
     # Harbor lint check
     harbor_lint_ok = True
     harbor_lint_msg = ""
@@ -113,6 +117,7 @@ def g0_static_integrity(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, A
         and not outside_src
         and not banned_hits
         and not blacklist_hits
+        and not banned_id_hits
         and harbor_lint_ok
     )
     return {
@@ -124,6 +129,7 @@ def g0_static_integrity(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, A
         "outside_src_files": outside_src,
         "banned_network_imports": banned_hits,
         "upstream_blacklist_hits": blacklist_hits,
+        "banned_identifier_hits_in_patch": banned_id_hits,
         "harbor_lint_clean": harbor_lint_ok,
         "harbor_lint_output": harbor_lint_msg,
         "pass": passed,
@@ -137,6 +143,7 @@ def g1_baseline_and_oracle(task_dir: Path, repeats: int = 3, repo_dir: Path = V.
         "nop": val["nop"],
         "oracle_runs": val["oracle"],
         "oracle_deterministic_3x": len(val["oracle"]) >= 3 and all(o["reward"] == 1.0 for o in val["oracle"]),
+        "strict_feature_test_audit": val["strict"],
         "pass": val["pass"],
     }
 
@@ -205,6 +212,87 @@ def g2_hidden_names(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, Any]:
         "missing_error_phrases": missing_error_phrases,
         "pass": passed,
     }
+
+
+def _norm_line(l: str) -> str:
+    return " ".join(l.split())
+
+
+def g2b_prompt_leakage(task_dir: Path) -> dict[str, Any]:
+    """Gate G2b: instruction.md must not leak the reference patch or the test suite.
+    FAIL if: (i) >=3 consecutive normalized lines copied from consecutive '+' lines of solution.patch,
+    (ii) it names a test function, a tests/ path, fail_to_pass/pass_to_pass, or an R1..R9 tag,
+    (iii) it mentions a private _name introduced by the patch. Public signatures and verbatim error
+    messages from contract.json are allowed."""
+    instr = (task_dir / "instruction.md").read_text()
+    patch = (task_dir / "solution" / "solution.patch").read_text()
+    test_src = (task_dir / "tests" / "test_feature.py").read_text()
+
+    # (i) consecutive-line copying. Exempt (a) public def signatures (the spec allows public signatures)
+    # and (b) lines carrying a verbatim contract error message. Ignore trivially short lines.
+    contract_p = task_dir / "reports" / "contract.json"
+    err_spans: list[str] = []
+    if contract_p.is_file():
+        for tmpl in json.loads(contract_p.read_text()).get("error_messages", []):
+            err_spans += [x.strip() for x in re.split(r"\{[^}]*\}|<[^>]*>", tmpl) if len(x.strip()) >= 6]
+    runs: list[list[str]] = []
+    cur: list[str] = []
+    in_sig = False
+    for line in patch.splitlines():
+        if line.startswith("+") and not line.startswith("+++"):
+            body = line[1:]
+            n = _norm_line(body)
+            if not in_sig and re.match(r"\s*(?:async\s+)?def\s+[A-Za-z]\w*\(", body):
+                in_sig = True  # public def (names starting with _ are caught by check (iii))
+            if in_sig:
+                if n.endswith(":"):
+                    in_sig = False
+                continue
+            if any(sp in body for sp in err_spans):
+                continue
+            if n:
+                cur.append(n)
+            continue
+        runs.append(cur)
+        cur = []
+        in_sig = False
+    runs.append(cur)
+    instr_lines = [_norm_line(l) for l in instr.splitlines() if l.strip()]
+    copied: list[str] = []
+    for run in runs:
+        for i in range(len(run) - 2):
+            trip = run[i:i + 3]
+            if any(len(x) < 10 for x in trip):
+                continue
+            for j in range(len(instr_lines) - 2):
+                if instr_lines[j:j + 3] == trip:
+                    copied.append(" | ".join(trip))
+                    break
+
+    # (ii) test/infra references
+    test_fns = re.findall(r"^def (test_\w+)", test_src, flags=re.M)
+    named_tests = [t for t in test_fns if re.search(rf"\b{re.escape(t)}\b", instr)]
+    infra = [pat for pat in (r"\btests/", r"fail_to_pass", r"pass_to_pass", r"test_feature") if re.search(pat, instr)]
+    r_tags = sorted(set(re.findall(r"\bR[1-9]\b", instr)))
+
+    # (iii) private names introduced by the patch
+    added = [l[1:] for l in patch.splitlines() if l.startswith("+") and not l.startswith("+++")]
+    priv: set[str] = set()
+    for l in added:
+        for m in re.finditer(r"^\s*(?:def|class)\s+(_[A-Za-z0-9]\w*)", l):
+            priv.add(m.group(1))
+        for m in re.finditer(r"^\s*(_[A-Za-z0-9]\w*)\s*(?::[^=]+)?=", l):
+            priv.add(m.group(1))
+    priv_leaks = sorted(n for n in priv if not n.startswith("__") and re.search(rf"(?<![A-Za-z0-9]){re.escape(n)}\b", instr))
+
+    findings = {
+        "copied_patch_line_runs": copied,
+        "named_test_functions": named_tests,
+        "infra_references": infra,
+        "requirement_tags": r_tags,
+        "private_names_leaked": priv_leaks,
+    }
+    return {"gate": "G2b", **findings, "pass": not any(findings.values())}
 
 
 def g3_traceability(task_dir: Path) -> dict[str, Any]:
@@ -514,18 +602,27 @@ def g6_realism(task_dir: Path, rubric_scores: dict[str, Any] | None = None) -> d
         patch = (task_dir / "solution" / "solution.patch").read_text()
         f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text())
         added = sum(1 for l in patch.splitlines() if l.startswith("+") and not l.startswith("+++"))
+        n_f2p = len(f2p)
+
+        def tier(vals: list[tuple[bool, int]]) -> int:
+            for ok, sc in vals:
+                if ok:
+                    return sc
+            return 1
+
         rubric_scores = {
-            "idiomaticity": 5 if "ParamType" in patch or "UsageError" in patch or "HelpFormatter" in patch or "Result" in patch else 4,
-            "clarity": 5 if len(instr.splitlines()) >= 25 and "## " in instr else 4,
-            "scope": 5 if 20 <= added <= 160 else 4,
-            "non_triviality": 5 if len(f2p) >= 10 and added >= 25 else 4,
+            "idiomaticity": 5 if ("ParamType" in patch or "UsageError" in patch or "HelpFormatter" in patch or "Result" in patch) else 4,
+            "clarity": 5 if (len(instr.splitlines()) >= 25 and "## " in instr) else 4,
+            "scope": tier([(20 <= added <= 160, 5), (8 <= added <= 300, 4), (4 <= added, 3), (2 <= added, 2)]),
+            "non_triviality": tier([(n_f2p >= 10 and added >= 25, 5), (n_f2p >= 8 and added >= 8, 4),
+                                    (n_f2p >= 4 and added >= 4, 3), (added >= 2, 2)]),
             "distinctiveness": 5,
         }
-
     vals = [int(v) for v in rubric_scores.values()]
     avg = round(sum(vals) / len(vals), 2)
     report = {
         "gate": "G6",
+        "method": "deterministic structural heuristic (patch size, F2P count, instruction structure); NOT an independent LLM/human judge",
         "scores": rubric_scores,
         "average": avg,
         "min_score": min(vals),
@@ -539,6 +636,7 @@ def run_gauntlet(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, Any]:
     g0 = g0_static_integrity(task_dir, repo_dir=repo_dir)
     g1 = g1_baseline_and_oracle(task_dir, repeats=3, repo_dir=repo_dir)
     g2 = g2_hidden_names(task_dir, repo_dir=repo_dir)
+    g2b = g2b_prompt_leakage(task_dir)
     g3 = g3_traceability(task_dir)
     g4_path = task_dir / "reports" / "mutation.json"
     g4 = g4_mutation(task_dir, repo_dir=repo_dir)
@@ -551,8 +649,8 @@ def run_gauntlet(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, Any]:
 
     summary = {
         "task_dir": str(task_dir),
-        "gates": {"G0": g0, "G1": g1, "G2": g2, "G3": g3, "G4": g4, "G5": g5, "G6": g6},
-        "all_passed": all(x["pass"] for x in (g0, g1, g2, g3, g4, g5, g6)),
+        "gates": {"G0": g0, "G1": g1, "G2": g2, "G2b": g2b, "G3": g3, "G4": g4, "G5": g5, "G6": g6},
+        "all_passed": all(x["pass"] for x in (g0, g1, g2, g2b, g3, g4, g5, g6)),
     }
     (task_dir / "reports" / "gauntlet.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary

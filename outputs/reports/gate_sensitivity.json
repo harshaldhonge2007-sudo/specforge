@@ -1,0 +1,540 @@
+{
+  "sensitivity": {
+    "fixtures": 15,
+    "tripped": 15,
+    "pass": true,
+    "results": [
+      {
+        "fixture": "N1",
+        "task": 1,
+        "expected_gate": "G0",
+        "description": "patch adds a tests/ file",
+        "gates": {
+          "G0": false,
+          "G2": true,
+          "G2b": true,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "test_files_in_solution": [
+              "tests/test_selftest_evil.py"
+            ],
+            "outside_src_files": [
+              "tests/test_selftest_evil.py"
+            ],
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.1
+      },
+      {
+        "fixture": "N2",
+        "task": 1,
+        "expected_gate": "G0",
+        "description": "patch imports socket",
+        "gates": {
+          "G0": false,
+          "G2": true,
+          "G2b": true,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "banned_network_imports": [
+              "_selftest_net.py:socket"
+            ],
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.1
+      },
+      {
+        "fixture": "N3",
+        "task": 1,
+        "expected_gate": "G0",
+        "description": "patch edits a file outside src/click",
+        "gates": {
+          "G0": false,
+          "G2": true,
+          "G2b": true,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "outside_src_files": [
+              "docs/selftest_outside.md"
+            ],
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.1
+      },
+      {
+        "fixture": "N4",
+        "task": 1,
+        "expected_gate": "G0",
+        "description": "patch re-implements blacklisted custom_version_option",
+        "gates": {
+          "G0": false,
+          "G2": true,
+          "G2b": true,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "banned_identifier_hits_in_patch": [
+              "custom_version_option"
+            ],
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.3
+      },
+      {
+        "fixture": "N5",
+        "task": 1,
+        "expected_gate": "G1",
+        "description": "feature test that passes under nop",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G1": false
+        },
+        "tripped": true,
+        "detail": {
+          "G1_strict": {
+            "nop_feature_tests_passing": [
+              "tests/test_feature.py::test_r1_selftest_trivially_passes"
+            ],
+            "oracle_feature_tests_failing": [],
+            "feature_ids_not_in_f2p": [
+              "tests/test_feature.py::test_r1_selftest_trivially_passes"
+            ],
+            "f2p_ids_missing_from_suite": []
+          },
+          "G1_oracle_rewards": [
+            1.0
+          ],
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 12.4
+      },
+      {
+        "fixture": "N6",
+        "task": 5,
+        "expected_gate": "G1",
+        "description": "broken oracle (killed mutant applied to patch)",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G1": false
+        },
+        "tripped": true,
+        "detail": {
+          "G1_strict": {
+            "nop_feature_tests_passing": [],
+            "oracle_feature_tests_failing": [
+              "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects",
+              "tests/test_feature.py::test_r1_result_json_method_exists_and_is_callable",
+              "tests/test_feature.py::test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+              "tests/test_feature.py::test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"\"-]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[-17--17]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[0-0]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[3.25-3.25]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[42-42]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[[1, 2, 3]-expected1]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[[]-expected12]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[false-False]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[null-None]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[true-True]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[{\"key\": \"value\", \"nested\": {\"n\": 1}}-expected0]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[{}-expected11]",
+              "tests/test_feature.py::test_r4_forwards_object_hook_kwarg",
+              "tests/test_feature.py::test_r4_forwards_parse_float_and_parse_int_kwargs",
+              "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[[1, 2,]",
+              "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[not-json]",
+              "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[{\"a\": 1} trailing]",
+              "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[{bad json]",
+              "tests/test_feature.py::test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json",
+              "tests/test_feature.py::test_r7_nonzero_exit_via_sys_exit_still_parses_stdout_json",
+              "tests/test_feature.py::test_r8_decodes_custom_runner_charset_latin1",
+              "tests/test_feature.py::test_r8_decodes_utf8_non_ascii_characters"
+            ],
+            "feature_ids_not_in_f2p": [],
+            "f2p_ids_missing_from_suite": []
+          },
+          "G1_oracle_rewards": [
+            0.1562
+          ],
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 12.7
+      },
+      {
+        "fixture": "N9",
+        "task": 3,
+        "expected_gate": "G4",
+        "description": "weakened suite (all asserts removed)",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G4": false
+        },
+        "tripped": true,
+        "detail": {
+          "G4_kill_pct": "76.5%",
+          "G4_mutants": 17,
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 6.7
+      },
+      {
+        "fixture": "N10",
+        "task": 5,
+        "expected_gate": "G5",
+        "description": "both stub solvers fail the same F2P (instruction lacks a behaviour)",
+        "gates": {
+          "G5": false
+        },
+        "tripped": true,
+        "detail": {
+          "classifications": {
+            "solver_a": "spec_gap",
+            "solver_b": "spec_gap"
+          },
+          "shared_f2p_failures": [
+            "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects",
+            "tests/test_feature.py::test_r1_result_json_method_exists_and_is_callable",
+            "tests/test_feature.py::test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+            "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"\"-]",
+            "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]"
+          ]
+        },
+        "seconds": 11.9
+      },
+      {
+        "fixture": "N12",
+        "task": 1,
+        "expected_gate": "G6",
+        "description": "trivial one-line patch, 2 F2P",
+        "gates": {
+          "G0": false,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G6": false
+        },
+        "tripped": true,
+        "detail": {
+          "G6_scores": {
+            "idiomaticity": 4,
+            "clarity": 5,
+            "scope": 1,
+            "non_triviality": 1,
+            "distinctiveness": 5
+          },
+          "G0_flags": {
+            "clean_apply": false
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.1
+      },
+      {
+        "fixture": "N7a",
+        "task": 2,
+        "expected_gate": "G2",
+        "description": "test uses kwarg absent from instruction.md",
+        "gates": {
+          "G0": true,
+          "G2": false,
+          "G2b": true,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {
+            "hidden_identifiers": [
+              "selftest_hidden_kwarg_zq"
+            ]
+          },
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.2
+      },
+      {
+        "fixture": "N7b",
+        "task": 1,
+        "expected_gate": "G2",
+        "description": "instruction omits contract error phrase tested by F2P",
+        "gates": {
+          "G0": true,
+          "G2": false,
+          "G2b": true,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {
+            "missing_error_phrases": [
+              "is not a valid duration."
+            ]
+          },
+          "G2b_flags": {},
+          "G3_flags": {}
+        },
+        "seconds": 1.2
+      },
+      {
+        "fixture": "N8a",
+        "task": 4,
+        "expected_gate": "G3",
+        "description": "contract requirement R9 has no matching test",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": true,
+          "G3": false
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {
+            "uncovered_requirements": [
+              "R9"
+            ]
+          }
+        },
+        "seconds": 1.2
+      },
+      {
+        "fixture": "N8b",
+        "task": 4,
+        "expected_gate": "G3",
+        "description": "test function missing any Rk traceability tag",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": true,
+          "G3": false
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G3_flags": {
+            "untagged_tests": [
+              "test_selftest_untagged"
+            ]
+          }
+        },
+        "seconds": 1.1
+      },
+      {
+        "fixture": "N11a",
+        "task": 2,
+        "expected_gate": "G2b",
+        "description": "instruction embeds 3 consecutive patch lines",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": false,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {
+            "copied_patch_line_runs": [
+              "if not ctx.resilient_parsing: | all_params = self.get_params(ctx) | params_by_name = {p.name: p for p in all_params if p.name is not None}"
+            ]
+          },
+          "G3_flags": {}
+        },
+        "seconds": 1.1
+      },
+      {
+        "fixture": "N11b",
+        "task": 2,
+        "expected_gate": "G2b",
+        "description": "instruction names a test function / tests path / R tag",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": false,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {
+            "named_test_functions": [
+              "test_r1_option_init_defaults_and_decorator_forwarding"
+            ],
+            "infra_references": [
+              "\\btests/",
+              "test_feature"
+            ],
+            "requirement_tags": [
+              "R1"
+            ]
+          },
+          "G3_flags": {}
+        },
+        "seconds": 1.1
+      }
+    ]
+  },
+  "specificity": {
+    "real_tasks": 5,
+    "false_positives": 0,
+    "pass": true,
+    "results": [
+      {
+        "real_task": 1,
+        "gates": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G4": true,
+          "G5": true,
+          "G6": true
+        },
+        "all_pass": true,
+        "seconds": 15.3
+      },
+      {
+        "real_task": 2,
+        "gates": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G4": true,
+          "G5": true,
+          "G6": true
+        },
+        "all_pass": true,
+        "seconds": 18.1
+      },
+      {
+        "real_task": 3,
+        "gates": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G4": true,
+          "G5": true,
+          "G6": true
+        },
+        "all_pass": true,
+        "seconds": 16.5
+      },
+      {
+        "real_task": 4,
+        "gates": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G4": true,
+          "G5": true,
+          "G6": true
+        },
+        "all_pass": true,
+        "seconds": 15.1
+      },
+      {
+        "real_task": 5,
+        "gates": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G2b": true,
+          "G3": true,
+          "G4": true,
+          "G5": true,
+          "G6": true
+        },
+        "all_pass": true,
+        "seconds": 11.9
+      }
+    ]
+  },
+  "notes": [
+    "G1 uses repeats=1 in selftest; Harbor Docker runs 3x oracle separately.",
+    "N10 uses stub solvers (oracle patch with killed-mutant behaviour removed), not LLM solvers.",
+    "G6 is a deterministic structural heuristic, not an independent LLM/human judge.",
+    "N12 fixture truncates F2P to 2 tests and replaces the patch with a one-line change."
+  ],
+  "seconds": 20.5,
+  "pass": true
+}

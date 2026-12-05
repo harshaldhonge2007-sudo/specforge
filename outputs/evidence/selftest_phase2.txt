@@ -1,0 +1,16 @@
+selftest: sensitivity 15/15, false positives 0/5, 20.5s
+  N1    expect G0  tripped=True
+  N2    expect G0  tripped=True
+  N3    expect G0  tripped=True
+  N4    expect G0  tripped=True
+  N5    expect G1  tripped=True
+  N6    expect G1  tripped=True
+  N9    expect G4  tripped=True
+  N10   expect G5  tripped=True
+  N12   expect G6  tripped=True
+  N7a   expect G2  tripped=True
+  N7b   expect G2  tripped=True
+  N8a   expect G3  tripped=True
+  N8b   expect G3  tripped=True
+  N11a  expect G2b tripped=True
+  N11b  expect G2b tripped=True

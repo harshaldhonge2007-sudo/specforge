@@ -233,9 +233,12 @@ def build_parser() -> argparse.ArgumentParser:
     m_p = sub.add_parser("matrix", help="Compute N x N orthogonality matrix across outputs/")
     m_p.add_argument("--out", default="./outputs", help="Outputs directory containing task_1..task_N")
 
-    v_p = sub.add_parser("verify-submission", help="Run 8-point Track 1 Hackathon compliance audit")
+    sub.add_parser("selftest", help="Gate sensitivity (negative controls) + specificity on the 5 real tasks")
+
+    v_p = sub.add_parser("verify-submission", help="Run 10-point Track 1 Hackathon compliance audit")
     v_p.add_argument("--out", default="./outputs", help="Outputs directory containing task_1..task_5")
     v_p.add_argument("--cassettes", default="./cassettes", help="Directory containing recorded cassettes")
+    v_p.add_argument("--run-selftest", action="store_true", help="Re-run selftest live during verification")
     return p
 
 
@@ -256,8 +259,16 @@ def main(argv: list[str] | None = None) -> None:
         M.write_ledger(tdirs, out_root / "ledger.jsonl")
         print(json.dumps({"orthogonal": mat["orthogonal"], "labels": mat["labels"]}, indent=2))
         sys.exit(0 if mat["orthogonal"] else 1)
+    elif args.cmd == "selftest":
+        from . import selftest as ST
+
+        sys.exit(ST.main())
     elif args.cmd == "verify-submission":
-        rep = VS.verify_submission(Path(args.out).resolve(), Path(args.cassettes).resolve())
+        rep = VS.verify_submission(
+            Path(args.out).resolve(),
+            Path(args.cassettes).resolve(),
+            run_selftest_now=args.run_selftest,
+        )
         print(json.dumps(rep, indent=2))
         sys.exit(0 if rep["all_passed"] else 1)
 

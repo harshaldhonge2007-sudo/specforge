@@ -12,6 +12,7 @@ import tomllib
 from pathlib import Path
 from typing import Any
 
+from . import gauntlet as G
 from . import llm as L
 from . import validate as V
 
@@ -29,7 +30,7 @@ REQUIRED_TASK_FILES = [
 ]
 
 
-def verify_submission(out_root: Path, cassettes_dir: Path) -> dict[str, Any]:
+def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: bool = False) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
 
     def record(name: str, ok: bool, detail: str) -> None:
@@ -99,7 +100,7 @@ def verify_submission(out_root: Path, cassettes_dir: Path) -> dict[str, Any]:
     record(
         "05_harbor_lint_and_sandbox_isolation",
         isolation_ok and not lint_failures,
-        "harbor lint exit 0 on all 5 tasks; separate verifier + network_mode='no-network' active"
+        "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src'] + non-root agent"
         if (isolation_ok and not lint_failures)
         else f"isolation={isolation_ok}, lint_failures={lint_failures}",
     )
@@ -161,6 +162,37 @@ def verify_submission(out_root: Path, cassettes_dir: Path) -> dict[str, Any]:
         "08_cassette_replay_integrity",
         cas_ok and cas_count >= 30,
         f"Verified {cas_count} recorded LLM cassettes with matching SHA-256 prompt digests",
+    )
+
+    # Check 09: Gate sensitivity & specificity (selftest)
+    gs_file = out_root / "reports" / "gate_sensitivity.json"
+    if run_selftest_now or not gs_file.is_file():
+        from . import selftest as ST
+        gs = ST.run_selftest(out_dir=out_root / "reports")
+    else:
+        gs = json.loads(gs_file.read_text())
+    sens = gs.get("sensitivity", {})
+    spec = gs.get("specificity", {})
+    gs_ok = bool(gs.get("pass")) and sens.get("tripped", 0) == sens.get("fixtures", -1) and spec.get("false_positives", 1) == 0
+    record(
+        "09_selftest_gate_sensitivity_and_specificity",
+        gs_ok,
+        f"Sensitivity {sens.get('tripped')}/{sens.get('fixtures')} fixtures tripped; "
+        f"Specificity {spec.get('real_tasks', 0) - spec.get('false_positives', 0)}/{spec.get('real_tasks', 0)} real tasks clean (0 false positives)",
+    )
+
+    # Check 10: Gate G2b prompt leakage check (live AST/diff scan on all 5 real tasks)
+    g2b_fails = []
+    for d in task_dirs:
+        g2b_res = G.g2b_prompt_leakage(d)
+        if not g2b_res["pass"]:
+            g2b_fails.append(d.name)
+    record(
+        "10_g2b_prompt_leakage_clean",
+        not g2b_fails,
+        "G2b prompt-leakage check clean across all 5 tasks (0 patch runs, 0 test/R-tag refs, 0 private names)"
+        if not g2b_fails
+        else f"G2b failed on: {g2b_fails}",
     )
 
     all_passed = all(c["pass"] for c in checks)

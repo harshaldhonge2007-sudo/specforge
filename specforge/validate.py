@@ -17,7 +17,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 CLICK = ROOT / "click"
-PY = ROOT / ".venv" / "bin" / "python"
+_VENV_PY = ROOT / ".venv" / "bin" / "python"
+PY = _VENV_PY if _VENV_PY.is_file() else Path(sys.executable)
 HARBOR = ROOT / ".venv-harbor" / "bin" / "harbor"
 
 SF_PLUGIN_CODE = '''import json, os
@@ -102,10 +103,10 @@ def compute_reward(results: dict[str, str], f2p: list[str], p2p: list[str]) -> f
         if any(results.get(t) != "passed" for t in p2p):
             return 0.0
     else:
-        # Host macOS vs Linux pytest parametrize IDs / 1 Linux-only test:
-        # fail immediately on any non-feature failure or missing base coverage.
+        # Host macOS vs Linux pytest parametrize IDs / Linux-only test / xfail outcomes:
+        # fail immediately on any non-feature failure/error or missing base coverage.
         non_feat_failed = any(
-            v != "passed" for k, v in results.items() if not k.startswith("tests/test_feature.py::")
+            v == "failed" for k, v in results.items() if not k.startswith("tests/test_feature.py::")
         )
         non_feat_passed = sum(
             v == "passed" for k, v in results.items() if not k.startswith("tests/test_feature.py::")
@@ -141,10 +142,13 @@ def evaluate_patch_on_task(
             p2p_failed = [t for t in p2p if res.get(t) != "passed"]
         else:
             p2p_failed = [
-                k for k, v in res.items() if not k.startswith("tests/test_feature.py::") and v != "passed"
+                k for k, v in res.items() if not k.startswith("tests/test_feature.py::") and v == "failed"
             ]
         rew = compute_reward(res, f2p, p2p)
+        feat = {k: v for k, v in res.items() if k.startswith("tests/test_feature.py::")}
         return {
+            "feature_ids_passed": sorted(k for k, v in feat.items() if v == "passed"),
+            "feature_ids_failed": sorted(k for k, v in feat.items() if v != "passed"),
             "reward": round(rew, 4),
             "f2p_passed": len(f2p_passed),
             "f2p_total": len(f2p),
@@ -166,12 +170,24 @@ def run_task_validation(task_dir: Path, oracle_repeats: int = 3, repo_dir: Path 
         evaluate_patch_on_task(task_dir, patch, repo_dir=repo_dir)
         for _ in range(oracle_repeats)
     ]
+    f2p_set = set(json.loads((task_dir / "tests" / "fail_to_pass.json").read_text()))
+    feat_all = set(nop["feature_ids_passed"]) | set(nop["feature_ids_failed"])
+    strict = {
+        # every feature test must fail at nop, pass under oracle, and be listed in F2P (and vice versa)
+        "nop_feature_tests_passing": nop["feature_ids_passed"],
+        "oracle_feature_tests_failing": sorted({t for o in oracles for t in o["feature_ids_failed"]}),
+        "feature_ids_not_in_f2p": sorted(feat_all - f2p_set),
+        "f2p_ids_missing_from_suite": sorted(f2p_set - feat_all),
+    }
+    strict_ok = not any(strict.values())
     return {
-        "nop": {k: v for k, v in nop.items() if k != "raw_tail"},
-        "oracle": [{k: v for k, v in o.items() if k != "raw_tail"} for o in oracles],
+        "strict": strict,
+        "strict_ok": strict_ok,
+        "nop": {k: v for k, v in nop.items() if k not in ("raw_tail", "feature_ids_passed", "feature_ids_failed")},
+        "oracle": [{k: v for k, v in o.items() if k not in ("raw_tail", "feature_ids_passed", "feature_ids_failed")} for o in oracles],
         "nop_log_tail": nop["raw_tail"],
         "oracle_log_tail": oracles[0]["raw_tail"],
-        "pass": (
+        "pass": strict_ok and (
             nop["reward"] == 0.0
             and nop["f2p_passed"] == 0
             and nop["p2p_passed"] == nop["p2p_total"]

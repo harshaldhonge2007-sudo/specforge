@@ -147,6 +147,10 @@ def mine_seams_and_blacklist(repo_dir: Path, base_commit: str) -> dict[str, Any]
         "seams": seams,
         "upstream_blacklist": {
             "banned_features": banned_features,
+            "banned_identifiers": [
+                "custom_version_option", "get_help_spec", "_click_default_help",
+                "PowerShellComplete", "powershell_source", "context_settings",
+            ],
             "recent_changelog_identifiers": code_tokens[:60],
             "post_base_commits": sorted(set(post_commits))[:40],
         },

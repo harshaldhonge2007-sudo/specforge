@@ -1,0 +1,13 @@
+INITIAL DRAFT G2b (before public-signature exemption) on outputs/task_4:
+{
+ "gate": "G2b",
+ "copied_patch_line_runs": [
+  "sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]], | col_max: int = 30, | col_spacing: int = 2,",
+  "col_max: int = 30, | col_spacing: int = 2, | ) -> None:"
+ ],
+ "named_test_functions": [],
+ "infra_references": [],
+ "requirement_tags": [],
+ "private_names_leaked": [],
+ "pass": false
+}
