@@ -1,0 +1,13 @@
+{
+  "gate": "G6",
+  "scores": {
+    "idiomaticity": 5,
+    "clarity": 5,
+    "scope": 5,
+    "non_triviality": 5,
+    "distinctiveness": 5
+  },
+  "average": 5.0,
+  "min_score": 5,
+  "pass": true
+}

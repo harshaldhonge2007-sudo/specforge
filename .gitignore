@@ -1,0 +1,13 @@
+.venv/
+.venv-harbor/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+_backup_*/
+backups/
+staging/
+/click/
+outputs_live_demo/
+*.egg-info/
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "gate": "G5",
+  "solvers": {
+    "solver_a": {
+      "model": "gemini-3.5-flash-lite",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 27,
+      "f2p_total": 27,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1990,
+      "p2p_total": 1990,
+      "classification": "pass"
+    },
+    "solver_b": {
+      "model": "gemini-3-flash",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 27,
+      "f2p_total": 27,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1990,
+      "p2p_total": 1990,
+      "classification": "pass"
+    }
+  },
+  "shared_f2p_failures": [],
+  "pass": true
+}

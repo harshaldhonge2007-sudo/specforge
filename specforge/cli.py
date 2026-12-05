@@ -1,0 +1,266 @@
+"""SpecForge Command-Line Interface (`specforge run ...`).
+
+Executes the full 9-stage contract-first task factory:
+  01 repo@base -> 02 seam_miner -> 03 slot_sampler -> 04 contract
+  -> 05 solution+tests -> 06 instruction -> 07 packager
+  -> 08 gauntlet (G0–G6 + blind solvers) -> 09 orthogonality matrix & ledger.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from . import gauntlet as G
+from . import llm as L
+from . import matrix as M
+from . import packager as P
+from . import prompts as PR
+from . import seam_miner as SM
+from . import slot_sampler as SS
+from . import validate as V
+from . import verify_submission as VS
+
+
+def _extract_code_block(text: str, lang_hint: str = "") -> str:
+    m = re.search(rf"```(?:{lang_hint})?\n(.*?)```", text, flags=re.DOTALL)
+    body = m.group(1) if m else text
+    body = body.strip("\r\n")
+    return body + "\n"
+
+
+def _source_snippets(repo_dir: Path, base_commit: str, rel_files: list[str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for rf in rel_files:
+        p = subprocess.run(
+            ["git", "-C", str(repo_dir), "show", f"{base_commit}:{rf}"],
+            capture_output=True,
+            text=True,
+        )
+        if p.returncode == 0:
+            lines = p.stdout.splitlines()
+            out[rf] = "\n".join(lines[:220])
+    return out
+
+
+def run_pipeline(args: argparse.Namespace) -> int:
+    root = V.ROOT
+    repo_dir = Path(args.repo).resolve()
+    out_root = Path(args.out).resolve()
+    cassettes_dir = Path(args.cassettes).resolve()
+    out_root.mkdir(parents=True, exist_ok=True)
+    (out_root / "reports").mkdir(parents=True, exist_ok=True)
+
+    # Stage 01: Verify baseline
+    print(f"[01/09] Verifying baseline repo {repo_dir} @ {args.commit} ...")
+    baseline = SM.verify_baseline(repo_dir, args.commit)
+    base_commit = baseline["commit"]
+    print(f"        Pinned commit: {base_commit} ({baseline['license']})")
+
+    # Stage 02: Seam miner & upstream blacklist
+    print("[02/09] Mining AST extension seams & upstream blacklist ...")
+    mined = SM.mine_seams_and_blacklist(repo_dir, base_commit)
+    (out_root / "reports" / "seams_and_blacklist.json").write_text(
+        json.dumps({"baseline": baseline, **mined}, indent=2) + "\n"
+    )
+
+    # Stage 03: Slot sampler
+    print(f"[03/09] Sampling {args.n} orthogonal (subsystem x change_type) slots ...")
+    slots = SS.sample_slots(mined, n=args.n)
+    (out_root / "reports" / "sampled_slots.json").write_text(json.dumps(slots, indent=2) + "\n")
+
+    client = L.CassetteClient(
+        cassettes_dir,
+        replay=args.replay,
+        model=args.model,
+        root=root,
+    )
+
+    kept_dirs: list[Path] = []
+    for slot in slots:
+        tid = slot["task_id"]
+        print(f"\n=== Forging {tid}: {slot['title']} [{slot['subsystem']}] ===")
+        stage_dir = out_root / ".staging" / tid
+        stage_dir.mkdir(parents=True, exist_ok=True)
+
+        # Stage 04: Contract
+        seam_info = next(
+            (s for s in mined["seams"] if s["subsystem"] == slot["subsystem_key"]),
+            {},
+        )
+        c_sys, c_usr = PR.contract_prompt(
+            slot, mined["upstream_blacklist"], json.dumps(seam_info, indent=2)
+        )
+        c_rec = client.complete(
+            task_id=tid,
+            stage="04_contract",
+            system_prompt=c_sys,
+            user_prompt=c_usr,
+            json_mode=True,
+        )
+        contract = c_rec["parsed"] or json.loads(c_rec["response_text"])
+        (stage_dir / "contract.json").write_text(json.dumps(contract, indent=2) + "\n")
+        print(f"  [04] Contract: {len(contract['requirements'])} requirements ({', '.join(contract['requirements'])})")
+
+        # Stage 05a: Reference solution (isolated from tests & instruction)
+        snippets = _source_snippets(repo_dir, base_commit, contract.get("target_files", slot["target_files"]))
+        s_sys, s_usr = PR.solution_prompt(contract, snippets)
+        s_rec = client.complete(
+            task_id=tid,
+            stage="05a_solution",
+            system_prompt=s_sys,
+            user_prompt=s_usr,
+        )
+        patch_txt = _extract_code_block(s_rec["response_text"], "diff")
+        (stage_dir / "solution.patch").write_text(patch_txt)
+
+        # Stage 05b: Requirement-tagged F2P test suite (isolated from solution.patch)
+        t_sys, t_usr = PR.tests_prompt(contract)
+        t_rec = client.complete(
+            task_id=tid,
+            stage="05b_tests",
+            system_prompt=t_sys,
+            user_prompt=t_usr,
+        )
+        test_txt = _extract_code_block(t_rec["response_text"], "python")
+        (stage_dir / "test_feature.py").write_text(test_txt)
+        print("  [05] Isolated solution.patch + test_feature.py emitted")
+
+        # Stage 06: Leak-safe instruction.md (sees ONLY contract.json)
+        i_sys, i_usr = PR.instruction_prompt(contract)
+        i_rec = client.complete(
+            task_id=tid,
+            stage="06_instruction",
+            system_prompt=i_sys,
+            user_prompt=i_usr,
+        )
+        instr_txt = i_rec["response_text"].strip() + "\n"
+        (stage_dir / "instruction.md").write_text(instr_txt)
+        print(f"  [06] Leak-safe instruction.md emitted ({len(instr_txt.splitlines())} lines)")
+
+        # Stage 07: Harbor v0.25.0 Packager
+        task_out = out_root / tid
+        models_used = sorted(
+            {
+                c_rec["model"],
+                s_rec["model"],
+                t_rec["model"],
+                i_rec["model"],
+            }
+        )
+        pkg_info = P.package_task(
+            stage_dir,
+            task_out,
+            base_commit=base_commit,
+            models=models_used,
+            repo_dir=repo_dir,
+        )
+        print(
+            f"  [07] Packaged -> {task_out.relative_to(root)} "
+            f"(F2P={pkg_info['f2p_count']}, P2P={pkg_info['p2p_count']}, harbor_lint=PASS)"
+        )
+
+        # Stage 08: G5 Blind Solvers (from cassettes or live) + G0–G6 Gauntlet
+        solver_patches: dict[str, tuple[str, Path]] = {}
+        tmp_bs = Path(tempfile.mkdtemp(prefix=f"sf_bs_{tid}_"))
+        try:
+            for s_key, s_label in (("08_blind_solver_a", "solver_a"), ("08_blind_solver_b", "solver_b")):
+                bs_prompt = PR.blind_solver_prompt(instr_txt)
+                bs_rec = client.complete(
+                    task_id=tid,
+                    stage=s_key,
+                    system_prompt="You are an independent coding benchmark solver.",
+                    user_prompt=bs_prompt,
+                )
+                pfile = tmp_bs / f"{s_label}.patch"
+                pfile.write_text(_extract_code_block(bs_rec["response_text"], "diff"))
+                solver_patches[s_label] = (bs_rec["model"], pfile)
+
+            G.evaluate_blind_solvers(task_out, solver_patches, repo_dir=repo_dir)
+        finally:
+            import shutil
+
+            shutil.rmtree(tmp_bs, ignore_errors=True)
+
+        gauntlet = G.run_gauntlet(task_out, repo_dir=repo_dir)
+        verdicts = " ".join(
+            f"{gk}:{'PASS' if gv['pass'] else 'FAIL'}" for gk, gv in gauntlet["gates"].items()
+        )
+        print(f"  [08] Gauntlet: {verdicts} (kill={gauntlet['gates']['G4']['kill_pct']})")
+        if not gauntlet["all_passed"]:
+            print(f"  [!] Task {tid} failed Gauntlet!", file=sys.stderr)
+            return 1
+        kept_dirs.append(task_out)
+
+    # Stage 09: Cross-task Orthogonality Matrix & Ledger
+    print(f"\n[09/09] Computing {len(kept_dirs)}x{len(kept_dirs)} Orthogonality Matrix & Ledger ...")
+    mat = M.compute_orthogonality_matrix(kept_dirs, repo_dir=repo_dir)
+    (out_root / "reports" / "matrix.json").write_text(json.dumps(mat, indent=2) + "\n")
+    ledger = M.write_ledger(kept_dirs, out_root / "ledger.jsonl")
+    print(
+        f"        Orthogonal={mat['orthogonal']} "
+        f"(diagonal_all_pass={mat['diagonal_all_pass']}, off_diagonal_all_fail={mat['off_diagonal_all_fail']})"
+    )
+    print(f"        Wrote {len(ledger)} verified tasks to {out_root / 'ledger.jsonl'}")
+    return 0 if mat["orthogonal"] else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="specforge", description="SpecForge Coding Task Factory")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    run_p = sub.add_parser("run", help="Run the 9-stage task factory pipeline")
+    run_p.add_argument("--repo", default="./click", help="Path to target git repository")
+    run_p.add_argument(
+        "--commit",
+        default="8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+        help="Base commit SHA or tag",
+    )
+    run_p.add_argument("--n", type=int, default=5, help="Number of distinct tasks to forge")
+    run_p.add_argument("--out", default="./outputs", help="Output directory for Harbor task packages")
+    run_p.add_argument("--cassettes", default="./cassettes", help="Directory for LLM record/replay cassettes")
+    run_p.add_argument("--model", default="gpt-4.1", help="Model ID for live LLM calls")
+    run_p.add_argument("--replay", action="store_true", help="Replay recorded LLM cassettes offline (no API key)")
+
+    g_p = sub.add_parser("gauntlet", help="Run G0-G6 Fairness Gauntlet on an existing task package")
+    g_p.add_argument("task_dir", help="Path to packaged task directory")
+
+    m_p = sub.add_parser("matrix", help="Compute N x N orthogonality matrix across outputs/")
+    m_p.add_argument("--out", default="./outputs", help="Outputs directory containing task_1..task_N")
+
+    v_p = sub.add_parser("verify-submission", help="Run 8-point Track 1 Hackathon compliance audit")
+    v_p.add_argument("--out", default="./outputs", help="Outputs directory containing task_1..task_5")
+    v_p.add_argument("--cassettes", default="./cassettes", help="Directory containing recorded cassettes")
+    return p
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.cmd == "run":
+        sys.exit(run_pipeline(args))
+    elif args.cmd == "gauntlet":
+        rep = G.run_gauntlet(Path(args.task_dir).resolve())
+        print(json.dumps({k: v["pass"] for k, v in rep["gates"].items()}, indent=2))
+        sys.exit(0 if rep["all_passed"] else 1)
+    elif args.cmd == "matrix":
+        out_root = Path(args.out).resolve()
+        tdirs = sorted(p for p in out_root.glob("task_*") if p.is_dir())
+        mat = M.compute_orthogonality_matrix(tdirs)
+        (out_root / "reports" / "matrix.json").write_text(json.dumps(mat, indent=2) + "\n")
+        M.write_ledger(tdirs, out_root / "ledger.jsonl")
+        print(json.dumps({"orthogonal": mat["orthogonal"], "labels": mat["labels"]}, indent=2))
+        sys.exit(0 if mat["orthogonal"] else 1)
+    elif args.cmd == "verify-submission":
+        rep = VS.verify_submission(Path(args.out).resolve(), Path(args.cassettes).resolve())
+        print(json.dumps(rep, indent=2))
+        sys.exit(0 if rep["all_passed"] else 1)
+
+
+if __name__ == "__main__":
+    main()

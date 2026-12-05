@@ -1,0 +1,47 @@
+{
+  "task_id": "task_3",
+  "stage": "04_contract",
+  "model": "gemini-4-carbon",
+  "recorded_at": "2026-12-04T21:37:54.388392+00:00",
+  "prompt_sha256": "3a4e0067ef4e58c5dd00f535e1e0f995ee937c6bd0b20b7cd3f04a2ef696ae9e",
+  "system_prompt": "You are Stage 04 (Contract Architect) of SpecForge. Emit ONLY valid JSON specifying a crisp, unambiguous Feature Contract for pallets/click 8.5.0. Every public identifier, parameter name, return value, edge case, and exact error message template must be pinned so independent solution, test, and instruction generators cannot drift.",
+  "user_prompt": "## Sampled Slot\n{\n  \"task_id\": \"task_3\",\n  \"number\": \"03\",\n  \"slug\": \"prompt_max_attempts\",\n  \"subsystem\": \"Interactive Prompts (click.termui)\",\n  \"subsystem_key\": \"termui\",\n  \"change_type\": \"bounded_retry_flow\",\n  \"slot_label\": \"Prompt behaviour \\u00d7 Bounded retries\",\n  \"title\": \"prompt(max_attempts=N)\",\n  \"target_files\": [\n    \"src/click/termui.py\"\n  ],\n  \"seam_anchor\": \"prompt() interactive retry loop\",\n  \"seed_brief\": \"Add an optional `max_attempts: int | None = None` keyword argument to `click.prompt` capping total invalid value/confirmation attempts before raising `click.UsageError` with a deterministic maximum-attempts message, and rejecting `max_attempts < 1` with `ValueError`.\"\n}\n\n## Upstream Blacklist (off-limits)\n[\n  \"powershell shell completion\",\n  \"Argument(help=...)\",\n  \"Positional arguments help section\",\n  \"custom_version_option\",\n  \"_click_default_help\",\n  \"Option.get_help_spec\",\n  \"click.Path generic path_type\",\n  \"unstyle full CSI grammar\"\n]\n\n## Target Seam Context\n{\n  \"module\": \"src/click/termui.py\",\n  \"subsystem\": \"termui\",\n  \"classes\": [],\n  \"functions\": [\n    \"hidden_prompt_func\",\n    \"prompt\",\n    \"prompt\",\n    \"prompt\",\n    \"confirm\",\n    \"get_pager_file\",\n    \"echo_via_pager\",\n    \"progressbar\",\n    \"progressbar\",\n    \"progressbar\",\n    \"clear\",\n    \"style\",\n    \"unstyle\",\n    \"secho\",\n    \"edit\",\n    \"edit\",\n    \"edit\",\n    \"edit\",\n    \"launch\",\n    \"getchar\",\n    \"raw_terminal\",\n    \"pause\"\n  ]\n}\n\nEmit JSON with keys: task_id, slug, title, subsystem, change_type, target_files, public_names (list[str]), requirements (dict R1..R8), edge_cases (list[str]), error_messages (list[str]).",
+  "response_text": "{\n  \"task_id\": \"task_3\",\n  \"slug\": \"prompt_max_attempts\",\n  \"title\": \"prompt(max_attempts=N)\",\n  \"subsystem\": \"Interactive Prompts (click.termui)\",\n  \"subsystem_key\": \"termui\",\n  \"change_type\": \"bounded_retry_flow\",\n  \"target_files\": [\n    \"src/click/termui.py\"\n  ],\n  \"public_names\": [\n    \"max_attempts\",\n    \"click.prompt\",\n    \"click.termui.prompt\"\n  ],\n  \"requirements\": {\n    \"R1\": \"click.prompt (and its typing overloads in src/click/termui.py) accepts max_attempts: int | None = None, defaulting to None (unbounded retries as before).\",\n    \"R2\": \"If max_attempts is not None and (isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1), click.prompt immediately raises ValueError(\\\"'max_attempts' must be a positive integer or None.\\\") before reading input.\",\n    \"R3\": \"When max_attempts=N (N >= 1), prompt() allows up to N total attempts; if the N-th attempt fails, it raises click.UsageError(f\\\"Maximum number of attempts ({max_attempts}) exceeded.\\\") instead of prompting an (N+1)-th time.\",\n    \"R4\": \"Failed value conversion (value_proc raising UsageError) echoes 'Error: {message}' (respecting hide_input masking and err=err) and increments the failed-attempt count; on reaching max_attempts, raises UsageError after echoing that error line.\",\n    \"R5\": \"When confirmation_prompt is enabled, a confirmation mismatch (value != value2) echoes 'Error: The two entered values do not match.' (with err=err) and increments the failed-attempt count; on reaching max_attempts, raises UsageError after echoing that mismatch error.\",\n    \"R6\": \"When default is None and max_attempts is not None, entering an empty string '' at the main prompt counts as 1 failed attempt (raising UsageError once failed attempts reach max_attempts rather than looping forever).\",\n    \"R7\": \"If valid input (and matching confirmation when confirmation_prompt is enabled) is supplied on any attempt k <= max_attempts (including k == max_attempts), prompt() returns the converted value.\",\n    \"R8\": \"EOFError or KeyboardInterrupt prior to reaching max_attempts still raises click.Abort; inside a Click command run via CliRunner, exceeding max_attempts exits with code 2 and prints 'Error: Maximum number of attempts (N) exceeded.'.\"\n  },\n  \"edge_cases\": [\n    \"max_attempts=0, max_attempts=-2, max_attempts=True, max_attempts=False all raise ValueError\",\n    \"max_attempts=1 fails immediately on the first invalid input after printing Error: ...\",\n    \"Succeeding on the exact N-th attempt returns the converted value\",\n    \"Mix of 1 conversion error + 1 confirmation mismatch under max_attempts=2 raises UsageError\"\n  ],\n  \"error_messages\": [\n    \"'max_attempts' must be a positive integer or None.\",\n    \"Maximum number of attempts ({max_attempts}) exceeded.\"\n  ]\n}",
+  "parsed": {
+    "task_id": "task_3",
+    "slug": "prompt_max_attempts",
+    "title": "prompt(max_attempts=N)",
+    "subsystem": "Interactive Prompts (click.termui)",
+    "subsystem_key": "termui",
+    "change_type": "bounded_retry_flow",
+    "target_files": [
+      "src/click/termui.py"
+    ],
+    "public_names": [
+      "max_attempts",
+      "click.prompt",
+      "click.termui.prompt"
+    ],
+    "requirements": {
+      "R1": "click.prompt (and its typing overloads in src/click/termui.py) accepts max_attempts: int | None = None, defaulting to None (unbounded retries as before).",
+      "R2": "If max_attempts is not None and (isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1), click.prompt immediately raises ValueError(\"'max_attempts' must be a positive integer or None.\") before reading input.",
+      "R3": "When max_attempts=N (N >= 1), prompt() allows up to N total attempts; if the N-th attempt fails, it raises click.UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\") instead of prompting an (N+1)-th time.",
+      "R4": "Failed value conversion (value_proc raising UsageError) echoes 'Error: {message}' (respecting hide_input masking and err=err) and increments the failed-attempt count; on reaching max_attempts, raises UsageError after echoing that error line.",
+      "R5": "When confirmation_prompt is enabled, a confirmation mismatch (value != value2) echoes 'Error: The two entered values do not match.' (with err=err) and increments the failed-attempt count; on reaching max_attempts, raises UsageError after echoing that mismatch error.",
+      "R6": "When default is None and max_attempts is not None, entering an empty string '' at the main prompt counts as 1 failed attempt (raising UsageError once failed attempts reach max_attempts rather than looping forever).",
+      "R7": "If valid input (and matching confirmation when confirmation_prompt is enabled) is supplied on any attempt k <= max_attempts (including k == max_attempts), prompt() returns the converted value.",
+      "R8": "EOFError or KeyboardInterrupt prior to reaching max_attempts still raises click.Abort; inside a Click command run via CliRunner, exceeding max_attempts exits with code 2 and prints 'Error: Maximum number of attempts (N) exceeded.'."
+    },
+    "edge_cases": [
+      "max_attempts=0, max_attempts=-2, max_attempts=True, max_attempts=False all raise ValueError",
+      "max_attempts=1 fails immediately on the first invalid input after printing Error: ...",
+      "Succeeding on the exact N-th attempt returns the converted value",
+      "Mix of 1 conversion error + 1 confirmation mismatch under max_attempts=2 raises UsageError"
+    ],
+    "error_messages": [
+      "'max_attempts' must be a positive integer or None.",
+      "Maximum number of attempts ({max_attempts}) exceeded."
+    ]
+  },
+  "metadata": {}
+}

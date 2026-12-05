@@ -1,0 +1,1230 @@
+..................................................................................................................................................................................................................................x................................................................. [ 14%]
+.................................................................................................................................................................................................................................................................................................... [ 28%]
+.....................................FFFFFFFFFFFFFFFFFFFFFFFFF...................................................................................................................................................................................................................................... [ 42%]
+.................................................................................................................................................................................................................................................................................................... [ 57%]
+.................................................................................................................................................................................................................................................................................................... [ 71%]
+..............................................sssssssssssssssssssss..................ss............................................................................................................................................................................................................. [ 85%]
+.............s................................................s..................................................................................................................................................................................................................................    [100%]
+================================================================================================================================================= FAILURES =================================================================================================================================================
+__________________________________________________________________________________________________________________________________ test_r1_option_help_group_default_none __________________________________________________________________________________________________________________________________
+
+    def test_r1_option_help_group_default_none() -> None:  # R1
+        import click
+    
+        opt_default = click.Option(["-f", "--foo"])
+>       opt_explicit = click.Option(["-b", "--bar"], help_group=None)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2990>, param_decls = ['-b', '--bar'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': None}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_________________________________________________________________________________________________________________________________ test_r1_option_help_group_stores_string __________________________________________________________________________________________________________________________________
+
+    def test_r1_option_help_group_stores_string() -> None:  # R1
+        import click
+    
+>       opt = click.Option(["--token"], help_group="Authentication")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2c10>, param_decls = ['--token'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Authentication'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_______________________________________________________________________________________________________________________________ test_r1_option_decorator_forwards_help_group _______________________________________________________________________________________________________________________________
+
+    def test_r1_option_decorator_forwards_help_group() -> None:  # R1
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+>       @click.option("--user", help_group="Authentication", help="User name.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0410>, param_decls = ('--user',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'User name.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Authentication'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_________________________________________________________________________________________________________________________ test_r1_option_rejects_empty_or_whitespace_help_group[] __________________________________________________________________________________________________________________________
+
+bad_group = ''
+
+    @pytest.mark.parametrize("bad_group", ["", " ", "   ", "\t", "\n", " \t\r\n "])
+    def test_r1_option_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--foo"], help_group=bad_group)
+
+tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2e90>, param_decls = ['--foo'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_________________________________________________________________________________________________________________________ test_r1_option_rejects_empty_or_whitespace_help_group[ ] _________________________________________________________________________________________________________________________
+
+bad_group = ' '
+
+    @pytest.mark.parametrize("bad_group", ["", " ", "   ", "\t", "\n", " \t\r\n "])
+    def test_r1_option_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--foo"], help_group=bad_group)
+
+tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b07d0>, param_decls = ['--foo'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': ' '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+________________________________________________________________________________________________________________________ test_r1_option_rejects_empty_or_whitespace_help_group[   ] ________________________________________________________________________________________________________________________
+
+bad_group = '   '
+
+    @pytest.mark.parametrize("bad_group", ["", " ", "   ", "\t", "\n", " \t\r\n "])
+    def test_r1_option_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--foo"], help_group=bad_group)
+
+tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0910>, param_decls = ['--foo'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': '   '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+________________________________________________________________________________________________________________________ test_r1_option_rejects_empty_or_whitespace_help_group[\t] _________________________________________________________________________________________________________________________
+
+bad_group = '\t'
+
+    @pytest.mark.parametrize("bad_group", ["", " ", "   ", "\t", "\n", " \t\r\n "])
+    def test_r1_option_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--foo"], help_group=bad_group)
+
+tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0410>, param_decls = ['--foo'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': '\t'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+________________________________________________________________________________________________________________________ test_r1_option_rejects_empty_or_whitespace_help_group[\n] _________________________________________________________________________________________________________________________
+
+bad_group = '\n'
+
+    @pytest.mark.parametrize("bad_group", ["", " ", "   ", "\t", "\n", " \t\r\n "])
+    def test_r1_option_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--foo"], help_group=bad_group)
+
+tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2c10>, param_decls = ['--foo'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': '\n'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_____________________________________________________________________________________________________________________ test_r1_option_rejects_empty_or_whitespace_help_group[ \t\r\n ] ______________________________________________________________________________________________________________________
+
+bad_group = ' \t\r\n '
+
+    @pytest.mark.parametrize("bad_group", ["", " ", "   ", "\t", "\n", " \t\r\n "])
+    def test_r1_option_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.Option(["--foo"], help_group=bad_group)
+
+tests/test_feature.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2e90>, param_decls = ['--foo'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': ' \t\r\n '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+________________________________________________________________________________________________________________________ test_r1_decorator_rejects_empty_or_whitespace_help_group[] ________________________________________________________________________________________________________________________
+
+bad_group = ''
+
+    @pytest.mark.parametrize("bad_group", ["", "   ", "\t\n"])
+    def test_r1_decorator_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+    
+            @click.command()
+>           @click.option("--foo", help_group=bad_group)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0cd0>, param_decls = ('--foo',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+______________________________________________________________________________________________________________________ test_r1_decorator_rejects_empty_or_whitespace_help_group[   ] _______________________________________________________________________________________________________________________
+
+bad_group = '   '
+
+    @pytest.mark.parametrize("bad_group", ["", "   ", "\t\n"])
+    def test_r1_decorator_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+    
+            @click.command()
+>           @click.option("--foo", help_group=bad_group)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0e10>, param_decls = ('--foo',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': '   '}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+______________________________________________________________________________________________________________________ test_r1_decorator_rejects_empty_or_whitespace_help_group[\t\n] ______________________________________________________________________________________________________________________
+
+bad_group = '\t\n'
+
+    @pytest.mark.parametrize("bad_group", ["", "   ", "\t\n"])
+    def test_r1_decorator_rejects_empty_or_whitespace_help_group(bad_group: str) -> None:  # R1
+        import click
+    
+        with pytest.raises(ValueError) as exc_info:
+    
+            @click.command()
+>           @click.option("--foo", help_group=bad_group)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2c10>, param_decls = ('--foo',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': '\t\n'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+____________________________________________________________________________________________________________________ test_r2_write_grouped_dl_writes_non_empty_and_skips_empty_sections ____________________________________________________________________________________________________________________
+
+    def test_r2_write_grouped_dl_writes_non_empty_and_skips_empty_sections() -> None:  # R2
+        import click
+    
+        formatter = click.HelpFormatter()
+>       formatter.write_grouped_dl(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+            [
+                ("Empty Leading", []),
+                ("First Group", [("--alpha", "Alpha help"), ("--beta", "Beta help")]),
+                ("Empty Middle", ()),
+                ("Second Group", [("--gamma", "Gamma help")]),
+                ("Empty Trailing", []),
+            ]
+        )
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_grouped_dl'
+
+tests/test_feature.py:94: AttributeError
+______________________________________________________________________________________________________________________ test_r2_write_grouped_dl_all_empty_and_custom_formatting_args _______________________________________________________________________________________________________________________
+
+    def test_r2_write_grouped_dl_all_empty_and_custom_formatting_args() -> None:  # R2
+        import click
+    
+        empty_formatter = click.HelpFormatter()
+>       empty_formatter.write_grouped_dl([("Nothing", []), ("Still Nothing", ())])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_grouped_dl'
+
+tests/test_feature.py:121: AttributeError
+____________________________________________________________________________________________________________________ test_r3_command_partitions_options_and_preserves_exact_group_title ____________________________________________________________________________________________________________________
+
+    def test_r3_command_partitions_options_and_preserves_exact_group_title() -> None:  # R3
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.argument("src")
+        @click.option("--debug", is_flag=True, help="Enable debug mode.")
+>       @click.option(
+            "--cert",
+            help_group="TLS & Auth (v2)",
+            help="Path to certificate.",
+        )
+
+tests/test_feature.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0f50>, param_decls = ('--cert',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Path to certificate.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'TLS & Auth (v2)'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_____________________________________________________________________________________________________________________ test_r3_custom_parameter_without_help_group_uses_options_section _____________________________________________________________________________________________________________________
+
+    def test_r3_custom_parameter_without_help_group_uses_options_section() -> None:  # R3
+        import click
+    
+        class CustomParam(click.Parameter):
+            def _parse_decls(
+                self, decls: list[str] | tuple[str, ...], expose_value: bool
+            ) -> tuple[str | None, list[str], list[str]]:
+                return "custom", list(decls), []
+    
+            def add_to_parser(self, parser, ctx) -> None:
+                pass
+    
+            def get_help_record(self, ctx: click.Context) -> tuple[str, str] | None:
+                return ("--custom-param", "Custom parameter help.")
+    
+        custom = CustomParam(["--custom-param"])
+        assert not hasattr(custom, "help_group")
+    
+        cmd = click.Command(
+            "demo",
+            params=[
+>               click.Option(["--grouped"], help_group="Grouped", help="Grouped help."),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                custom,
+            ],
+        )
+
+tests/test_feature.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0690>, param_decls = ['--grouped'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Grouped help.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Grouped'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+___________________________________________________________________________________________________________________ test_r4_options_section_rendered_first_when_grouped_declared_earlier ___________________________________________________________________________________________________________________
+
+    def test_r4_options_section_rendered_first_when_grouped_declared_earlier() -> None:  # R4
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--host", help_group="Network", help="Server host.")
+>       @click.option("--token", help_group="Authentication", help="Auth token.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b3390>, param_decls = ('--token',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Auth token.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Authentication'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_________________________________________________________________________________________________________________ test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order _________________________________________________________________________________________________________________
+
+    def test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order() -> None:  # R4
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--user", help_group="Auth", help="Username.")
+        @click.option("--host", help_group="Network", help="Hostname.")
+        @click.option("--quiet", is_flag=True, help="Quiet output.")
+        @click.option("--password", help_group="Auth", help="Password.")
+        @click.option("--format", "fmt", help_group="Output", help="Output format.")
+>       @click.option("--port", type=int, help_group="Network", help="Port number.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2c10>, param_decls = ('--port',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = <class 'int'>, help = 'Port number.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_____________________________________________________________________________________________________________________ test_r5_hidden_options_excluded_from_ungrouped_and_named_groups ______________________________________________________________________________________________________________________
+
+    def test_r5_hidden_options_excluded_from_ungrouped_and_named_groups() -> None:  # R5
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--visible-opt", help="Visible option.")
+        @click.option("--secret-opt", hidden=True, help="Secret option.")
+        @click.option("--log-level", help_group="Logging", help="Log level.")
+        @click.option("--log-raw", help_group="Logging", hidden=True, help="Raw log.")
+>       @click.option("--log-file", help_group="Logging", help="Log file.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0410>, param_decls = ('--log-file',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Log file.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Logging'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+______________________________________________________________________________________________________________________________ test_r5_all_hidden_named_group_heading_omitted ______________________________________________________________________________________________________________________________
+
+    def test_r5_all_hidden_named_group_heading_omitted() -> None:  # R5
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--internal-a", help_group="Internal", hidden=True, help="Hidden A.")
+        @click.option("--internal-b", help_group="Internal", hidden=True, help="Hidden B.")
+>       @click.option("--public", help_group="Public", help="Public option.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:322: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0e10>, param_decls = ('--public',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Public option.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Public'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_________________________________________________________________________________________________________________ test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped _________________________________________________________________________________________________________________
+
+    def test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped() -> None:  # R6
+        import click
+    
+        @click.command(add_help_option=False)
+        @click.option("--input-path", help_group="Input", help="Input path.")
+>       @click.option("--output-path", help_group="Output", help="Output path.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b3390>, param_decls = ('--output-path',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None
+flag_value = Sentinel.UNSET, multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Output path.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Output'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+___________________________________________________________________________________________________________________ test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden ___________________________________________________________________________________________________________________
+
+    def test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden() -> None:  # R5, R6
+        import click
+    
+        cmd = click.Command(
+            "tool",
+            add_help_option=False,
+            params=[
+                click.Option(["--hidden-ungrouped"], hidden=True, help="Hidden."),
+>               click.Option(["--filter"], help_group="Filtering", help="Filter expr."),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ],
+        )
+
+tests/test_feature.py:367: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b3110>, param_decls = ['--filter'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Filter expr.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Filtering'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+______________________________________________________________________________________________________________________ test_r7_group_renders_options_then_named_groups_then_commands _______________________________________________________________________________________________________________________
+
+    def test_r7_group_renders_options_then_named_groups_then_commands() -> None:  # R7
+        import click
+        from click.testing import CliRunner
+    
+        @click.group()
+        @click.option("--verbose", is_flag=True, help="Enable verbose output.")
+        @click.option("--config", help_group="Configuration", help="Config file.")
+>       @click.option("--api-key", help_group="Authentication", help="API key.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b2e90>, param_decls = ('--api-key',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'API key.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Authentication'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+___________________________________________________________________________________________________________________ test_r7_group_omits_empty_options_and_renders_groups_before_commands ___________________________________________________________________________________________________________________
+
+    def test_r7_group_omits_empty_options_and_renders_groups_before_commands() -> None:  # R6, R7
+        import click
+    
+        @click.group(add_help_option=False)
+>       @click.option("--env", help_group="Environment", help="Target environment.")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:423: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b02d0>, param_decls = ('--env',), show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = 'Target environment.', hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Environment'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+_____________________________________________________________________________________________________________________________ test_r8_option_to_info_dict_includes_help_group ______________________________________________________________________________________________________________________________
+
+    def test_r8_option_to_info_dict_includes_help_group() -> None:  # R8
+        import click
+    
+        opt_none = click.Option(["-v", "--verbose"], is_flag=True)
+        info_none = opt_none.to_info_dict()
+        assert "help_group" not in info_none
+    
+>       opt_grouped = click.Option(["--api-key"], help_group="Credentials")
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature.py:448: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x1104b0f50>, param_decls = ['--api-key'], show_default = None, prompt = False, confirmation_prompt = False, prompt_required = True, hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
+multiple = False, count = False, allow_from_autoenv = True, type = None, help = None, hidden = False, show_choices = True, show_envvar = False, deprecated = False, attrs = {'help_group': 'Credentials'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType[t.Any] | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_pkg_mc11bnck/base/src/click/core.py:2975: TypeError
+========================================================================================================================================= short test summary info ==========================================================================================================================================
+FAILED tests/test_feature.py::test_r1_option_help_group_default_none - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_help_group_stores_string - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_decorator_forwards_help_group - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[ ] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[   ] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[\t] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[\n] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[ \t\r\n ] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[\t\n] - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r2_write_grouped_dl_writes_non_empty_and_skips_empty_sections - AttributeError: 'HelpFormatter' object has no attribute 'write_grouped_dl'
+FAILED tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args - AttributeError: 'HelpFormatter' object has no attribute 'write_grouped_dl'
+FAILED tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r3_custom_parameter_without_help_group_uses_options_section - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r4_options_section_rendered_first_when_grouped_declared_earlier - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r5_hidden_options_excluded_from_ungrouped_and_named_groups - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r5_all_hidden_named_group_heading_omitted - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r7_group_renders_options_then_named_groups_then_commands - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r7_group_omits_empty_options_and_renders_groups_before_commands - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+FAILED tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group - TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+25 failed, 1990 passed, 25 skipped, 31000 deselected, 1 xfailed in 3.21s

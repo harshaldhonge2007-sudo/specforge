@@ -1,0 +1,19 @@
+{
+  "slug": "duration_param_type",
+  "title": "Duration parameter type",
+  "subsystem": "types",
+  "change_type": "new_param_type",
+  "public_names": ["click.DURATION", "click.types.DurationParamType", "click.types.DURATION"],
+  "requirements": {
+    "R1": "click.DURATION is an instance of click.types.DurationParamType, a ParamType whose name is 'duration'; it is exported as click.DURATION and click.types.DURATION.",
+    "R2": "Strings made of integer+unit parts convert to datetime.timedelta. Units are w (weeks), d (days), h (hours), m (minutes), s (seconds), lower-case. '1h30m' -> timedelta(hours=1, minutes=30).",
+    "R3": "Parts may be separated by whitespace ('2d 4h') and the whole string may have leading/trailing whitespace; parts may appear in any order.",
+    "R4": "A timedelta passed in is returned unchanged.",
+    "R5": "A bare number without unit ('90'), an empty/blank string, unknown units ('5x'), or garbage fails with the message \"'<value>' is not a valid duration.\" (BadParameter, exit code 2 on the command line).",
+    "R6": "Each unit may appear at most once; a repeated unit ('1h2h') is invalid per R5.",
+    "R7": "Works as an option type: @click.option('--t', type=click.DURATION); metavar in help is DURATION.",
+    "R8": "to_info_dict() reports param_type 'Duration' and name 'duration'; repr(click.DURATION) is 'DURATION'."
+  },
+  "edge_cases": ["'0s' -> timedelta(0)", "'1w2d' -> 9 days", "'1H' (upper-case unit) is invalid", "'1.5h' (decimals) is invalid", "'-1h' is invalid"],
+  "error_messages": ["'{value}' is not a valid duration."]
+}

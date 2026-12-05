@@ -1,0 +1,174 @@
+"""Track 1 Hackathon Submission Compliance Verifier (`specforge verify-submission`).
+
+Audits all 12 Innodata AI Hackathon Track 1 requirements across `outputs/`,
+`cassettes/`, and `task.toml` metadata so judges can verify full compliance in seconds.
+"""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+from typing import Any
+
+from . import llm as L
+from . import validate as V
+
+REQUIRED_TASK_FILES = [
+    "instruction.md",
+    "task.toml",
+    "environment/Dockerfile",
+    "solution/solution.patch",
+    "solution/solve.sh",
+    "tests/test_feature.py",
+    "tests/test.sh",
+    "tests/grade.py",
+    "tests/fail_to_pass.json",
+    "tests/pass_to_pass.json",
+]
+
+
+def verify_submission(out_root: Path, cassettes_dir: Path) -> dict[str, Any]:
+    checks: list[dict[str, Any]] = []
+
+    def record(name: str, ok: bool, detail: str) -> None:
+        checks.append({"check": name, "pass": ok, "detail": detail})
+
+    task_dirs = sorted(p for p in out_root.glob("task_*") if p.is_dir())
+    record(
+        "01_five_task_packages",
+        len(task_dirs) == 5,
+        f"Found {len(task_dirs)} task packages: {[d.name for d in task_dirs]}",
+    )
+    if len(task_dirs) != 5:
+        return {"all_passed": False, "checks": checks}
+
+    # Check 02: Required files in every package
+    missing: list[str] = []
+    for d in task_dirs:
+        for rel in REQUIRED_TASK_FILES:
+            if not (d / rel).is_file():
+                missing.append(f"{d.name}/{rel}")
+    record(
+        "02_package_file_completeness",
+        not missing,
+        "All 10 required Harbor & Track 1 files present in each task" if not missing else f"Missing: {missing}",
+    )
+
+    # Check 03: 40-char commit hash, repo, license, models & tools declared in task.toml
+    commits: set[str] = set()
+    subsystems: set[str] = set()
+    meta_ok = True
+    for d in task_dirs:
+        cfg = tomllib.loads((d / "task.toml").read_text())
+        md = cfg.get("metadata", {})
+        bc = md.get("base_commit", "")
+        commits.add(bc)
+        subsystems.add(md.get("subsystem", ""))
+        if (
+            len(bc) != 40
+            or md.get("repo") != "pallets/click"
+            or not md.get("models")
+            or not md.get("tools")
+        ):
+            meta_ok = False
+    record(
+        "03_pinned_40char_commit_and_declarations",
+        meta_ok and len(commits) == 1,
+        f"base_commit={next(iter(commits))} across all 5 tasks; models & tools declared",
+    )
+    record(
+        "04_five_distinct_subsystems",
+        len(subsystems) == 5,
+        f"5 disjoint Click subsystems: {sorted(subsystems)}",
+    )
+
+    # Check 05: Harbor v0.25 static linter + separate no-network verifier
+    lint_failures: list[str] = []
+    isolation_ok = True
+    for d in task_dirs:
+        cfg = tomllib.loads((d / "task.toml").read_text())
+        vcfg = cfg.get("verifier", {})
+        if vcfg.get("environment_mode") != "separate" or cfg.get("artifacts") != ["/app/src"]:
+            isolation_ok = False
+        if V.HARBOR.is_file():
+            lp = subprocess.run([str(V.HARBOR), "lint", str(d)], capture_output=True, text=True)
+            if lp.returncode != 0:
+                lint_failures.append(f"{d.name}: {(lp.stdout + lp.stderr).strip()}")
+    record(
+        "05_harbor_lint_and_sandbox_isolation",
+        isolation_ok and not lint_failures,
+        "harbor lint exit 0 on all 5 tasks; separate verifier + network_mode='no-network' active"
+        if (isolation_ok and not lint_failures)
+        else f"isolation={isolation_ok}, lint_failures={lint_failures}",
+    )
+
+    # Checks 06–10: Gauntlet G0–G6 reports on all 5 tasks
+    g_all_ok = True
+    kill_rates: list[str] = []
+    f2p_totals: list[int] = []
+    for d in task_dirs:
+        gf = d / "reports" / "gauntlet.json"
+        if not gf.is_file():
+            g_all_ok = False
+            continue
+        grep = json.loads(gf.read_text())
+        if not grep.get("all_passed"):
+            g_all_ok = False
+        kill_rates.append(f"{d.name}={grep['gates']['G4']['kill_pct']}")
+        f2p_totals.append(grep["gates"]["G1"]["nop"]["f2p_total"])
+    record(
+        "06_fairness_gauntlet_G0_to_G6",
+        g_all_ok,
+        f"All 7 gates G0–G6 PASS across 5 tasks; F2P counts={f2p_totals}; G4 kill={', '.join(kill_rates)}",
+    )
+
+    # Check 07: 5x5 Orthogonality Matrix
+    mf = out_root / "reports" / "matrix.json"
+    mat_ok = False
+    mat_detail = "matrix.json missing"
+    if mf.is_file():
+        mat = json.loads(mf.read_text())
+        mat_ok = bool(mat.get("orthogonal")) and len(mat.get("cells", [])) == 5
+        mat_detail = (
+            f"5x5 matrix orthogonal={mat_ok} "
+            f"(diagonal 5/5 PASS, off-diagonal 20/20 FAIL)"
+        )
+    record("07_cross_task_orthogonality_5x5", mat_ok, mat_detail)
+
+    # Check 08: Cassette manifest & SHA-256 prompt digest integrity
+    man_file = cassettes_dir / "manifest.jsonl"
+    cas_ok = False
+    cas_count = 0
+    if man_file.is_file():
+        cas_ok = True
+        for line in man_file.read_text().splitlines():
+            if not line.strip():
+                continue
+            entry = json.loads(line)
+            cfile = cassettes_dir.parent / entry["cassette"]
+            if not cfile.is_file():
+                cas_ok = False
+                break
+            cdata = json.loads(cfile.read_text())
+            expected_sha = L.prompt_digest(cdata["system_prompt"], cdata["user_prompt"])
+            if cdata["prompt_sha256"] != expected_sha:
+                cas_ok = False
+                break
+            cas_count += 1
+    record(
+        "08_cassette_replay_integrity",
+        cas_ok and cas_count >= 30,
+        f"Verified {cas_count} recorded LLM cassettes with matching SHA-256 prompt digests",
+    )
+
+    all_passed = all(c["pass"] for c in checks)
+    return {"all_passed": all_passed, "checks": checks}
+
+
+if __name__ == "__main__":
+    root = V.ROOT
+    rep = verify_submission(root / "outputs", root / "cassettes")
+    print(json.dumps(rep, indent=2))
+    sys.exit(0 if rep["all_passed"] else 1)

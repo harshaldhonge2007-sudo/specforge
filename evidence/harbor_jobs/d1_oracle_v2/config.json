@@ -1,0 +1,9 @@
+{
+    "job_name": "d1_oracle_v2",
+    "jobs_dir": "evidence/harbor_jobs",
+    "tasks": [
+        {
+            "path": "tasks/duration_param_type"
+        }
+    ]
+}

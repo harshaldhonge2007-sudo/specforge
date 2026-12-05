@@ -1,0 +1,279 @@
+{
+  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_4",
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "files_touched": [
+        "src/click/core.py",
+        "src/click/formatting.py"
+      ],
+      "clean_apply": true,
+      "apply_error": "",
+      "test_files_in_solution": [],
+      "outside_src_files": [],
+      "banned_network_imports": [],
+      "upstream_blacklist_hits": [],
+      "harbor_lint_clean": true,
+      "harbor_lint_output": "",
+      "pass": true
+    },
+    "G1": {
+      "gate": "G1",
+      "nop": {
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 25,
+        "f2p_failed_ids": [
+          "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]",
+          "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[\\t\\n]",
+          "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[]",
+          "tests/test_feature.py::test_r1_option_decorator_forwards_help_group",
+          "tests/test_feature.py::test_r1_option_help_group_default_none",
+          "tests/test_feature.py::test_r1_option_help_group_stores_string",
+          "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[   ]",
+          "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[ \\t\\r\\n ]",
+          "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[ ]",
+          "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[\\n]",
+          "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[\\t]",
+          "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[]",
+          "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args",
+          "tests/test_feature.py::test_r2_write_grouped_dl_writes_non_empty_and_skips_empty_sections",
+          "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title",
+          "tests/test_feature.py::test_r3_custom_parameter_without_help_group_uses_options_section",
+          "tests/test_feature.py::test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order",
+          "tests/test_feature.py::test_r4_options_section_rendered_first_when_grouped_declared_earlier",
+          "tests/test_feature.py::test_r5_all_hidden_named_group_heading_omitted",
+          "tests/test_feature.py::test_r5_hidden_options_excluded_from_ungrouped_and_named_groups",
+          "tests/test_feature.py::test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped",
+          "tests/test_feature.py::test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden",
+          "tests/test_feature.py::test_r7_group_omits_empty_options_and_renders_groups_before_commands",
+          "tests/test_feature.py::test_r7_group_renders_options_then_named_groups_then_commands",
+          "tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group"
+        ],
+        "p2p_passed": 1990,
+        "p2p_total": 1990,
+        "p2p_failed_ids": [],
+        "pytest_rc": 1
+      },
+      "oracle_runs": [
+        {
+          "reward": 1.0,
+          "f2p_passed": 25,
+          "f2p_total": 25,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 25,
+          "f2p_total": 25,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 25,
+          "f2p_total": 25,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        }
+      ],
+      "oracle_deterministic_3x": true,
+      "pass": true
+    },
+    "G2": {
+      "gate": "G2",
+      "new_identifiers_tested": [
+        "help_group"
+      ],
+      "hidden_identifiers": [],
+      "missing_contract_names": [],
+      "missing_error_phrases": [],
+      "pass": true
+    },
+    "G3": {
+      "gate": "G3",
+      "requirements_total": 8,
+      "test_functions_total": 18,
+      "uncovered_requirements": [],
+      "untagged_tests": [],
+      "unknown_tags": [],
+      "mapping": {
+        "R1": [
+          "test_r1_option_help_group_default_none",
+          "test_r1_option_help_group_stores_string",
+          "test_r1_option_decorator_forwards_help_group",
+          "test_r1_option_rejects_empty_or_whitespace_help_group",
+          "test_r1_decorator_rejects_empty_or_whitespace_help_group"
+        ],
+        "R2": [
+          "test_r2_write_grouped_dl_writes_non_empty_and_skips_empty_sections",
+          "test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+        ],
+        "R3": [
+          "test_r3_command_partitions_options_and_preserves_exact_group_title",
+          "test_r3_custom_parameter_without_help_group_uses_options_section"
+        ],
+        "R4": [
+          "test_r4_options_section_rendered_first_when_grouped_declared_earlier",
+          "test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order"
+        ],
+        "R5": [
+          "test_r5_hidden_options_excluded_from_ungrouped_and_named_groups",
+          "test_r5_all_hidden_named_group_heading_omitted",
+          "test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden"
+        ],
+        "R6": [
+          "test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped",
+          "test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden",
+          "test_r7_group_omits_empty_options_and_renders_groups_before_commands"
+        ],
+        "R7": [
+          "test_r7_group_renders_options_then_named_groups_then_commands",
+          "test_r7_group_omits_empty_options_and_renders_groups_before_commands"
+        ],
+        "R8": [
+          "test_r8_option_to_info_dict_includes_help_group"
+        ]
+      },
+      "pass": true
+    },
+    "G4": {
+      "gate": "G4",
+      "mutants_total": 8,
+      "killed": 8,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "kill_pct": "100.0%",
+      "threshold": 0.85,
+      "survivors": [],
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/core.py",
+          "line": 1303,
+          "operator": "is_none_flip",
+          "original": "if group is None:",
+          "mutated": "if group is not None:",
+          "status": "killed"
+        },
+        {
+          "id": "M02",
+          "file": "src/click/core.py",
+          "line": 3038,
+          "operator": "and_to_or",
+          "original": "if isinstance(help_group, str) and not help_group.strip():",
+          "mutated": "if isinstance(help_group, str) or not help_group.strip():",
+          "status": "killed"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/core.py",
+          "line": 3038,
+          "operator": "not_strip_flip",
+          "original": "if isinstance(help_group, str) and not help_group.strip():",
+          "mutated": "if isinstance(help_group, str) and bool(help_group.strip()):",
+          "status": "killed"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/core.py",
+          "line": 3039,
+          "operator": "or_to_and",
+          "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
+          "mutated": "raise ValueError(\"'help_group' must be a non-empty string and None.\")",
+          "status": "killed"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/core.py",
+          "line": 3039,
+          "operator": "error_msg_mut",
+          "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
+          "mutated": "raise ValueError(\"mutated_error\")",
+          "status": "killed"
+        },
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 3206,
+          "operator": "is_not_none_flip",
+          "original": "if self.help_group is not None:",
+          "mutated": "if self.help_group is None:",
+          "status": "killed"
+        },
+        {
+          "id": "M07",
+          "file": "src/click/formatting.py",
+          "line": 308,
+          "operator": "col_max_const",
+          "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
+          "mutated": "self.write_dl(row_list, col_max=1, col_spacing=col_spacing)",
+          "status": "killed"
+        },
+        {
+          "id": "M08",
+          "file": "src/click/formatting.py",
+          "line": 308,
+          "operator": "col_spacing_const",
+          "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
+          "mutated": "self.write_dl(row_list, col_max=col_max, col_spacing=0)",
+          "status": "killed"
+        }
+      ],
+      "pass": true
+    },
+    "G5": {
+      "gate": "G5",
+      "solvers": {
+        "solver_a": {
+          "model": "gemini-3.5-flash-lite",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 25,
+          "f2p_total": 25,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        },
+        "solver_b": {
+          "model": "gemini-3-flash",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 25,
+          "f2p_total": 25,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        }
+      },
+      "shared_f2p_failures": [],
+      "pass": true
+    },
+    "G6": {
+      "gate": "G6",
+      "scores": {
+        "idiomaticity": 5,
+        "clarity": 5,
+        "scope": 5,
+        "non_triviality": 5,
+        "distinctiveness": 5
+      },
+      "average": 5.0,
+      "min_score": 5,
+      "pass": true
+    }
+  },
+  "all_passed": true
+}

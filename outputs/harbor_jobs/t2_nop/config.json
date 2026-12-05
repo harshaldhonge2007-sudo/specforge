@@ -1,0 +1,14 @@
+{
+    "job_name": "t2_nop",
+    "jobs_dir": "outputs/harbor_jobs",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "outputs/task_2"
+        }
+    ]
+}

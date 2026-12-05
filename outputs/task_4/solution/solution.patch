@@ -1,0 +1,87 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..a93b1e4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1293,16 +1293,25 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
+-        opts = []
++        """Writes all the options (and named option groups) into the formatter."""
++        ungrouped: list[tuple[str, str]] = []
++        grouped: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++                group = getattr(param, "help_group", None)
++                if group is None:
++                    ungrouped.append(rv)
++                else:
++                    grouped.setdefault(group, []).append(rv)
+ 
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++        sections: list[tuple[str, cabc.Sequence[tuple[str, str]]]] = []
++        if ungrouped:
++            sections.append((_("Options"), ungrouped))
++        for heading, rows in grouped.items():
++            sections.append((heading, rows))
++        if sections:
++            formatter.write_grouped_dl(sections)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the arguments that have a help record into the formatter."""
+@@ -2967,6 +2976,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -3025,6 +3035,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if isinstance(help_group, str) and not help_group.strip():
++            raise ValueError("'help_group' must be a non-empty string or None.")
++        self.help_group: str | None = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3190,6 +3203,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.help_group is not None:
++            info_dict["help_group"] = self.help_group
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..5bb0a6c 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -294,6 +294,19 @@ class HelpFormatter:
+         finally:
+             self.dedent()
+ 
++    def write_grouped_dl(
++        self,
++        sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]],
++        col_max: int = 30,
++        col_spacing: int = 2,
++    ) -> None:
++        """Writes multiple named definition-list sections, skipping empty ones."""
++        for heading, rows in sections:
++            row_list = list(rows)
++            if row_list:
++                with self.section(heading):
++                    self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)
++
+     def getvalue(self) -> str:
+         """Returns the buffer contents."""
+         return "".join(self.buffer)

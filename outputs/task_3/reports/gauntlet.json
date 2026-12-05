@@ -1,0 +1,362 @@
+{
+  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_3",
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "files_touched": [
+        "src/click/termui.py"
+      ],
+      "clean_apply": true,
+      "apply_error": "",
+      "test_files_in_solution": [],
+      "outside_src_files": [],
+      "banned_network_imports": [],
+      "upstream_blacklist_hits": [],
+      "harbor_lint_clean": true,
+      "harbor_lint_output": "",
+      "pass": true
+    },
+    "G1": {
+      "gate": "G1",
+      "nop": {
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 27,
+        "f2p_failed_ids": [
+          "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries",
+          "tests/test_feature.py::test_r1_signature_and_module_export",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-1]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[0]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[3]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[False]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[True]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[bad_value7]",
+          "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[bad_value8]",
+          "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times",
+          "tests/test_feature.py::test_r3_single_attempt_failure_raises_usage_error",
+          "tests/test_feature.py::test_r4_err_flag_routes_conversion_errors_to_stderr",
+          "tests/test_feature.py::test_r4_hide_input_masks_entered_value_on_failed_attempts",
+          "tests/test_feature.py::test_r4_value_proc_failure_echoes_error_before_raising",
+          "tests/test_feature.py::test_r5_confirmation_mismatch_counts_toward_max_attempts",
+          "tests/test_feature.py::test_r5_confirmation_mismatch_respects_err_and_mixed_failures",
+          "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default",
+          "tests/test_feature.py::test_r6_empty_input_without_default_counts_as_failed_attempt",
+          "tests/test_feature.py::test_r7_valid_confirmation_on_final_attempt_succeeds",
+          "tests/test_feature.py::test_r7_valid_input_on_kth_attempt_returns_converted_value[1]",
+          "tests/test_feature.py::test_r7_valid_input_on_kth_attempt_returns_converted_value[2]",
+          "tests/test_feature.py::test_r7_valid_input_on_kth_attempt_returns_converted_value[3]",
+          "tests/test_feature.py::test_r8_clirunner_command_exits_code_2_with_error_message",
+          "tests/test_feature.py::test_r8_eof_before_max_attempts_raises_abort",
+          "tests/test_feature.py::test_r8_keyboard_interrupt_before_max_attempts_raises_abort"
+        ],
+        "p2p_passed": 1990,
+        "p2p_total": 1990,
+        "p2p_failed_ids": [],
+        "pytest_rc": 1
+      },
+      "oracle_runs": [
+        {
+          "reward": 1.0,
+          "f2p_passed": 27,
+          "f2p_total": 27,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 27,
+          "f2p_total": 27,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 27,
+          "f2p_total": 27,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        }
+      ],
+      "oracle_deterministic_3x": true,
+      "pass": true
+    },
+    "G2": {
+      "gate": "G2",
+      "new_identifiers_tested": [
+        "max_attempts"
+      ],
+      "hidden_identifiers": [],
+      "missing_contract_names": [],
+      "missing_error_phrases": [],
+      "pass": true
+    },
+    "G3": {
+      "gate": "G3",
+      "requirements_total": 8,
+      "test_functions_total": 17,
+      "uncovered_requirements": [],
+      "untagged_tests": [],
+      "unknown_tags": [],
+      "mapping": {
+        "R1": [
+          "test_r1_signature_and_module_export",
+          "test_r1_default_none_allows_unbounded_retries"
+        ],
+        "R2": [
+          "test_r2_invalid_max_attempts_raises_value_error_immediately"
+        ],
+        "R3": [
+          "test_r3_single_attempt_failure_raises_usage_error",
+          "test_r3_exact_n_attempts_prompts_at_most_n_times",
+          "test_r8_clirunner_command_exits_code_2_with_error_message"
+        ],
+        "R4": [
+          "test_r4_value_proc_failure_echoes_error_before_raising",
+          "test_r4_err_flag_routes_conversion_errors_to_stderr",
+          "test_r4_hide_input_masks_entered_value_on_failed_attempts",
+          "test_r5_confirmation_mismatch_respects_err_and_mixed_failures"
+        ],
+        "R5": [
+          "test_r5_confirmation_mismatch_counts_toward_max_attempts",
+          "test_r5_confirmation_mismatch_respects_err_and_mixed_failures",
+          "test_r7_valid_confirmation_on_final_attempt_succeeds"
+        ],
+        "R6": [
+          "test_r6_empty_input_without_default_counts_as_failed_attempt",
+          "test_r6_empty_input_recovery_and_non_none_default"
+        ],
+        "R7": [
+          "test_r6_empty_input_recovery_and_non_none_default",
+          "test_r7_valid_input_on_kth_attempt_returns_converted_value",
+          "test_r7_valid_confirmation_on_final_attempt_succeeds"
+        ],
+        "R8": [
+          "test_r8_eof_before_max_attempts_raises_abort",
+          "test_r8_keyboard_interrupt_before_max_attempts_raises_abort",
+          "test_r8_clirunner_command_exits_code_2_with_error_message"
+        ]
+      },
+      "pass": true
+    },
+    "G4": {
+      "gate": "G4",
+      "mutants_total": 17,
+      "killed": 17,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "kill_pct": "100.0%",
+      "threshold": 0.85,
+      "survivors": [],
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/termui.py",
+          "line": 238,
+          "operator": "is_not_none_flip",
+          "original": "if max_attempts is not None and (",
+          "mutated": "if max_attempts is None and (",
+          "status": "killed"
+        },
+        {
+          "id": "M02",
+          "file": "src/click/termui.py",
+          "line": 238,
+          "operator": "and_to_or",
+          "original": "if max_attempts is not None and (",
+          "mutated": "if max_attempts is not None or (",
+          "status": "killed"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/termui.py",
+          "line": 240,
+          "operator": "or_to_and",
+          "original": "or not isinstance(max_attempts, int)",
+          "mutated": "and not isinstance(max_attempts, int)",
+          "status": "killed"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/termui.py",
+          "line": 241,
+          "operator": "lt_to_lte",
+          "original": "or max_attempts < 1",
+          "mutated": "or max_attempts <= 1",
+          "status": "killed"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/termui.py",
+          "line": 241,
+          "operator": "or_to_and",
+          "original": "or max_attempts < 1",
+          "mutated": "and max_attempts < 1",
+          "status": "killed"
+        },
+        {
+          "id": "M06",
+          "file": "src/click/termui.py",
+          "line": 243,
+          "operator": "or_to_and",
+          "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
+          "mutated": "raise ValueError(\"'max_attempts' must be a positive integer and None.\")",
+          "status": "killed"
+        },
+        {
+          "id": "M07",
+          "file": "src/click/termui.py",
+          "line": 243,
+          "operator": "error_msg_mut",
+          "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
+          "mutated": "raise ValueError(\"mutated_error\")",
+          "status": "killed"
+        },
+        {
+          "id": "M08",
+          "file": "src/click/termui.py",
+          "line": 274,
+          "operator": "inc_1_to_2",
+          "original": "attempts += 1",
+          "mutated": "attempts += 2",
+          "status": "killed"
+        },
+        {
+          "id": "M09",
+          "file": "src/click/termui.py",
+          "line": 275,
+          "operator": "gte_to_gt",
+          "original": "if max_attempts is not None and attempts >= max_attempts:",
+          "mutated": "if max_attempts is not None and attempts > max_attempts:",
+          "status": "killed"
+        },
+        {
+          "id": "M10",
+          "file": "src/click/termui.py",
+          "line": 275,
+          "operator": "is_not_none_flip",
+          "original": "if max_attempts is not None and attempts >= max_attempts:",
+          "mutated": "if max_attempts is None and attempts >= max_attempts:",
+          "status": "killed"
+        },
+        {
+          "id": "M11",
+          "file": "src/click/termui.py",
+          "line": 275,
+          "operator": "and_to_or",
+          "original": "if max_attempts is not None and attempts >= max_attempts:",
+          "mutated": "if max_attempts is not None or attempts >= max_attempts:",
+          "status": "killed"
+        },
+        {
+          "id": "M12",
+          "file": "src/click/termui.py",
+          "line": 276,
+          "operator": "error_msg_mut",
+          "original": "raise UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\")",
+          "mutated": "raise UsageError(\"mutated_error\")",
+          "status": "killed"
+        },
+        {
+          "id": "M13",
+          "file": "src/click/termui.py",
+          "line": 279,
+          "operator": "false_to_true",
+          "original": "empty_exhausted = False",
+          "mutated": "empty_exhausted = True",
+          "status": "killed"
+        },
+        {
+          "id": "M14",
+          "file": "src/click/termui.py",
+          "line": 287,
+          "operator": "is_not_none_flip",
+          "original": "elif max_attempts is not None:",
+          "mutated": "elif max_attempts is None:",
+          "status": "killed"
+        },
+        {
+          "id": "M15",
+          "file": "src/click/termui.py",
+          "line": 289,
+          "operator": "true_to_false",
+          "original": "empty_exhausted = True",
+          "mutated": "empty_exhausted = False",
+          "status": "killed"
+        },
+        {
+          "id": "M16",
+          "file": "src/click/termui.py",
+          "line": 290,
+          "operator": "break_to_pass",
+          "original": "break",
+          "mutated": "pass",
+          "status": "killed"
+        },
+        {
+          "id": "M17",
+          "file": "src/click/termui.py",
+          "line": 292,
+          "operator": "continue_to_break",
+          "original": "continue",
+          "mutated": "break",
+          "status": "killed"
+        }
+      ],
+      "pass": true
+    },
+    "G5": {
+      "gate": "G5",
+      "solvers": {
+        "solver_a": {
+          "model": "gemini-3.5-flash-lite",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 27,
+          "f2p_total": 27,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        },
+        "solver_b": {
+          "model": "gemini-3-flash",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 27,
+          "f2p_total": 27,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        }
+      },
+      "shared_f2p_failures": [],
+      "pass": true
+    },
+    "G6": {
+      "gate": "G6",
+      "scores": {
+        "idiomaticity": 5,
+        "clarity": 5,
+        "scope": 5,
+        "non_triviality": 5,
+        "distinctiveness": 5
+      },
+      "average": 5.0,
+      "min_score": 5,
+      "pass": true
+    }
+  },
+  "all_passed": true
+}

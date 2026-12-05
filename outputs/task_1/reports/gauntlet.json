@@ -1,0 +1,311 @@
+{
+  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_1",
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "files_touched": [
+        "src/click/__init__.py",
+        "src/click/types.py"
+      ],
+      "clean_apply": true,
+      "apply_error": "",
+      "test_files_in_solution": [],
+      "outside_src_files": [],
+      "banned_network_imports": [],
+      "upstream_blacklist_hits": [],
+      "harbor_lint_clean": true,
+      "harbor_lint_output": "",
+      "pass": true
+    },
+    "G1": {
+      "gate": "G1",
+      "nop": {
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 26,
+        "f2p_failed_ids": [
+          "tests/test_feature.py::test_r1_instance_and_exports",
+          "tests/test_feature.py::test_r2_units[0s-expected2]",
+          "tests/test_feature.py::test_r2_units[1h30m-expected0]",
+          "tests/test_feature.py::test_r2_units[1w2d-expected1]",
+          "tests/test_feature.py::test_r2_units[3d4h5m6s-expected4]",
+          "tests/test_feature.py::test_r2_units[45s-expected3]",
+          "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]",
+          "tests/test_feature.py::test_r3_whitespace_and_order[1s1m-expected3]",
+          "tests/test_feature.py::test_r3_whitespace_and_order[2d 4h-expected0]",
+          "tests/test_feature.py::test_r3_whitespace_and_order[30m 1h-expected2]",
+          "tests/test_feature.py::test_r4_timedelta_passthrough",
+          "tests/test_feature.py::test_r5_invalid_inputs[   ]",
+          "tests/test_feature.py::test_r5_invalid_inputs[-1h]",
+          "tests/test_feature.py::test_r5_invalid_inputs[1.5h]",
+          "tests/test_feature.py::test_r5_invalid_inputs[1H]",
+          "tests/test_feature.py::test_r5_invalid_inputs[1h abc]",
+          "tests/test_feature.py::test_r5_invalid_inputs[5x]",
+          "tests/test_feature.py::test_r5_invalid_inputs[90]",
+          "tests/test_feature.py::test_r5_invalid_inputs[]",
+          "tests/test_feature.py::test_r5_invalid_inputs[abc]",
+          "tests/test_feature.py::test_r5_invalid_inputs[h]",
+          "tests/test_feature.py::test_r6_repeated_unit[1d1d]",
+          "tests/test_feature.py::test_r6_repeated_unit[1h2h]",
+          "tests/test_feature.py::test_r6_repeated_unit[1m30s5m]",
+          "tests/test_feature.py::test_r7_option_end_to_end",
+          "tests/test_feature.py::test_r8_info_dict_and_repr"
+        ],
+        "p2p_passed": 1990,
+        "p2p_total": 1990,
+        "p2p_failed_ids": [],
+        "pytest_rc": 1
+      },
+      "oracle_runs": [
+        {
+          "reward": 1.0,
+          "f2p_passed": 26,
+          "f2p_total": 26,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 26,
+          "f2p_total": 26,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 26,
+          "f2p_total": 26,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        }
+      ],
+      "oracle_deterministic_3x": true,
+      "pass": true
+    },
+    "G2": {
+      "gate": "G2",
+      "new_identifiers_tested": [
+        "DURATION",
+        "DurationParamType"
+      ],
+      "hidden_identifiers": [],
+      "missing_contract_names": [],
+      "missing_error_phrases": [],
+      "pass": true
+    },
+    "G3": {
+      "gate": "G3",
+      "requirements_total": 8,
+      "test_functions_total": 8,
+      "uncovered_requirements": [],
+      "untagged_tests": [],
+      "unknown_tags": [],
+      "mapping": {
+        "R1": [
+          "test_r1_instance_and_exports"
+        ],
+        "R2": [
+          "test_r2_units"
+        ],
+        "R3": [
+          "test_r3_whitespace_and_order"
+        ],
+        "R4": [
+          "test_r4_timedelta_passthrough"
+        ],
+        "R5": [
+          "test_r5_invalid_inputs"
+        ],
+        "R6": [
+          "test_r6_repeated_unit"
+        ],
+        "R7": [
+          "test_r7_option_end_to_end"
+        ],
+        "R8": [
+          "test_r8_info_dict_and_repr"
+        ]
+      },
+      "pass": true
+    },
+    "G4": {
+      "gate": "G4",
+      "mutants_total": 12,
+      "killed": 11,
+      "survived": 1,
+      "kill_rate": 0.9167,
+      "kill_pct": "91.7%",
+      "threshold": 0.85,
+      "survivors": [
+        {
+          "id": "M11",
+          "file": "src/click/types.py",
+          "line": 955,
+          "operator": "return_to_none",
+          "original": "return \"DURATION\"",
+          "mutated": "return None",
+          "status": "survived"
+        }
+      ],
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/types.py",
+          "line": 924,
+          "operator": "return_to_none",
+          "original": "return value",
+          "mutated": "return None",
+          "status": "killed"
+        },
+        {
+          "id": "M02",
+          "file": "src/click/types.py",
+          "line": 930,
+          "operator": "lt_to_lte",
+          "original": "while pos < len(text):",
+          "mutated": "while pos <= len(text):",
+          "status": "killed"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/types.py",
+          "line": 933,
+          "operator": "is_none_flip",
+          "original": "if match is None:",
+          "mutated": "if match is not None:",
+          "status": "killed"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/types.py",
+          "line": 934,
+          "operator": "break_to_pass",
+          "original": "break",
+          "mutated": "pass",
+          "status": "killed"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/types.py",
+          "line": 938,
+          "operator": "in_to_not_in",
+          "original": "if unit in fields:",
+          "mutated": "if unit not in fields:",
+          "status": "killed"
+        },
+        {
+          "id": "M06",
+          "file": "src/click/types.py",
+          "line": 939,
+          "operator": "break_to_pass",
+          "original": "break",
+          "mutated": "pass",
+          "status": "killed"
+        },
+        {
+          "id": "M07",
+          "file": "src/click/types.py",
+          "line": 944,
+          "operator": "lt_to_lte",
+          "original": "while pos < len(text) and text[pos].isspace():",
+          "mutated": "while pos <= len(text) and text[pos].isspace():",
+          "status": "killed"
+        },
+        {
+          "id": "M08",
+          "file": "src/click/types.py",
+          "line": 944,
+          "operator": "and_to_or",
+          "original": "while pos < len(text) and text[pos].isspace():",
+          "mutated": "while pos < len(text) or text[pos].isspace():",
+          "status": "killed"
+        },
+        {
+          "id": "M09",
+          "file": "src/click/types.py",
+          "line": 945,
+          "operator": "inc_1_to_2",
+          "original": "pos += 1",
+          "mutated": "pos += 2",
+          "status": "killed"
+        },
+        {
+          "id": "M10",
+          "file": "src/click/types.py",
+          "line": 948,
+          "operator": "return_to_none",
+          "original": "return timedelta(**fields)",
+          "mutated": "return None",
+          "status": "killed"
+        },
+        {
+          "id": "M11",
+          "file": "src/click/types.py",
+          "line": 955,
+          "operator": "return_to_none",
+          "original": "return \"DURATION\"",
+          "mutated": "return None",
+          "status": "survived"
+        },
+        {
+          "id": "M12",
+          "file": "src/click/types.py",
+          "line": 958,
+          "operator": "return_to_none",
+          "original": "return \"DURATION\"",
+          "mutated": "return None",
+          "status": "killed"
+        }
+      ],
+      "pass": true
+    },
+    "G5": {
+      "gate": "G5",
+      "solvers": {
+        "solver_a": {
+          "model": "gemini-3.5-flash-lite",
+          "applied": false,
+          "reward": 0.0,
+          "classification": "solver_error",
+          "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', '/private/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_bs_task_1_rgqrwu0z/solver_a.patch']' returned non-zero exit status 128."
+        },
+        "solver_b": {
+          "model": "gemini-3-flash",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 26,
+          "f2p_total": 26,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        }
+      },
+      "shared_f2p_failures": [],
+      "pass": true
+    },
+    "G6": {
+      "gate": "G6",
+      "scores": {
+        "idiomaticity": 5,
+        "clarity": 5,
+        "scope": 5,
+        "non_triviality": 5,
+        "distinctiveness": 5
+      },
+      "average": 5.0,
+      "min_score": 5,
+      "pass": true
+    }
+  },
+  "all_passed": true
+}

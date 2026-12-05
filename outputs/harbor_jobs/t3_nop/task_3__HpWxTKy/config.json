@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "outputs/task_3"
+    },
+    "trial_name": "task_3__HpWxTKy",
+    "trials_dir": "outputs/harbor_jobs/t3_nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "fe7a86b0-b65d-4aab-9a14-129641cf856d"
+}

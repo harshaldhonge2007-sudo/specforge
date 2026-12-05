@@ -1,0 +1,38 @@
+{
+  "task_id": "task_4",
+  "slug": "option_help_groups",
+  "title": "Named Help Option Sections (help_group=)",
+  "subsystem": "Help Formatting (click.formatting)",
+  "subsystem_key": "formatting",
+  "change_type": "help_section_grouping",
+  "target_files": [
+    "src/click/formatting.py",
+    "src/click/core.py"
+  ],
+  "public_names": [
+    "help_group",
+    "write_grouped_dl",
+    "click.Option",
+    "click.option",
+    "click.HelpFormatter"
+  ],
+  "requirements": {
+    "R1": "click.Option.__init__ accepts help_group: str | None = None (forwarded from @click.option), stored as self.help_group; if help_group is a string that is empty or whitespace-only (not help_group.strip()), Option.__init__ raises ValueError(\"'help_group' must be a non-empty string or None.\").",
+    "R2": "HelpFormatter.write_grouped_dl(self, sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]], col_max: int = 30, col_spacing: int = 2) -> None writes each non-empty (heading, rows) pair using with self.section(heading): self.write_dl(rows, col_max=col_max, col_spacing=col_spacing), skipping any section whose rows sequence is empty.",
+    "R3": "Command.format_options(self, ctx, formatter) partitions visible non-Argument parameter help records by getattr(param, 'help_group', None): options with help_group is None go into 'Options', and options with a string help_group go into a section titled with that exact help_group string.",
+    "R4": "Section rendering order in Command.format_options: 'Options' is rendered first (if non-empty), followed by named help_group sections in the order each group name is first encountered across self.get_params(ctx); within each section, options appear in declaration order.",
+    "R5": "Hidden options (hidden=True, where get_help_record(ctx) is None) are excluded; if every option in a named help_group is hidden, that group's heading does not appear in --help.",
+    "R6": "If 'Options' has zero visible records (e.g. add_help_option=False and all visible options specify a help_group), the 'Options' heading is omitted and only the non-empty named group sections are written.",
+    "R7": "Works seamlessly on click.Group: ungrouped options render under 'Options', named option groups render next, and subcommands render under 'Commands' afterward.",
+    "R8": "Option.to_info_dict() includes 'help_group': self.help_group when self.help_group is not None (omitted when None so default info_dict output is unchanged)."
+  },
+  "edge_cases": [
+    "help_group='' or help_group='   ' raises ValueError",
+    "Multiple non-contiguous options sharing help_group='Network' merge into one 'Network:' section at first-seen position",
+    "Group with all hidden=True options omits section header",
+    "add_help_option=False with only grouped options omits 'Options:' header"
+  ],
+  "error_messages": [
+    "'help_group' must be a non-empty string or None."
+  ]
+}

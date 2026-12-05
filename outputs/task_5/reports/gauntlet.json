@@ -1,0 +1,255 @@
+{
+  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_5",
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "files_touched": [
+        "src/click/testing.py"
+      ],
+      "clean_apply": true,
+      "apply_error": "",
+      "test_files_in_solution": [],
+      "outside_src_files": [],
+      "banned_network_imports": [],
+      "upstream_blacklist_hits": [],
+      "harbor_lint_clean": true,
+      "harbor_lint_output": "",
+      "pass": true
+    },
+    "G1": {
+      "gate": "G1",
+      "nop": {
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 32,
+        "f2p_failed_ids": [
+          "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects",
+          "tests/test_feature.py::test_r1_result_json_method_exists_and_is_callable",
+          "tests/test_feature.py::test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+          "tests/test_feature.py::test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"\"-]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[-17--17]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[0-0]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[3.25-3.25]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[42-42]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[[1, 2, 3]-expected1]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[[]-expected12]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[false-False]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[null-None]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[true-True]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[{\"key\": \"value\", \"nested\": {\"n\": 1}}-expected0]",
+          "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[{}-expected11]",
+          "tests/test_feature.py::test_r4_forwards_object_hook_kwarg",
+          "tests/test_feature.py::test_r4_forwards_parse_float_and_parse_int_kwargs",
+          "tests/test_feature.py::test_r5_empty_stdout_raises_value_error",
+          "tests/test_feature.py::test_r5_whitespace_only_stdout_raises_value_error[  \\n\\t ]",
+          "tests/test_feature.py::test_r5_whitespace_only_stdout_raises_value_error[ ]",
+          "tests/test_feature.py::test_r5_whitespace_only_stdout_raises_value_error[\\n]",
+          "tests/test_feature.py::test_r5_whitespace_only_stdout_raises_value_error[\\r\\n\\t]",
+          "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[[1, 2,]",
+          "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[not-json]",
+          "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[{\"a\": 1} trailing]",
+          "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[{bad json]",
+          "tests/test_feature.py::test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json",
+          "tests/test_feature.py::test_r7_nonzero_exit_via_sys_exit_still_parses_stdout_json",
+          "tests/test_feature.py::test_r8_decodes_custom_runner_charset_latin1",
+          "tests/test_feature.py::test_r8_decodes_utf8_non_ascii_characters"
+        ],
+        "p2p_passed": 1990,
+        "p2p_total": 1990,
+        "p2p_failed_ids": [],
+        "pytest_rc": 1
+      },
+      "oracle_runs": [
+        {
+          "reward": 1.0,
+          "f2p_passed": 32,
+          "f2p_total": 32,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 32,
+          "f2p_total": 32,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 32,
+          "f2p_total": 32,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        }
+      ],
+      "oracle_deterministic_3x": true,
+      "pass": true
+    },
+    "G2": {
+      "gate": "G2",
+      "new_identifiers_tested": [
+        "json"
+      ],
+      "hidden_identifiers": [],
+      "missing_contract_names": [],
+      "missing_error_phrases": [],
+      "pass": true
+    },
+    "G3": {
+      "gate": "G3",
+      "requirements_total": 8,
+      "test_functions_total": 14,
+      "uncovered_requirements": [],
+      "untagged_tests": [],
+      "unknown_tags": [],
+      "mapping": {
+        "R1": [
+          "test_r1_result_json_method_exists_and_is_callable",
+          "test_r1_r3_repeated_calls_return_independent_decoded_objects"
+        ],
+        "R2": [
+          "test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+          "test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+          "test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json"
+        ],
+        "R3": [
+          "test_r3_top_level_json_types_and_falsy_values",
+          "test_r1_r3_repeated_calls_return_independent_decoded_objects"
+        ],
+        "R4": [
+          "test_r4_forwards_parse_float_and_parse_int_kwargs",
+          "test_r4_forwards_object_hook_kwarg"
+        ],
+        "R5": [
+          "test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+          "test_r5_empty_stdout_raises_value_error",
+          "test_r5_whitespace_only_stdout_raises_value_error"
+        ],
+        "R6": [
+          "test_r6_malformed_json_propagates_json_decode_error"
+        ],
+        "R7": [
+          "test_r7_nonzero_exit_via_sys_exit_still_parses_stdout_json",
+          "test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json"
+        ],
+        "R8": [
+          "test_r8_decodes_utf8_non_ascii_characters",
+          "test_r8_decodes_custom_runner_charset_latin1"
+        ]
+      },
+      "pass": true
+    },
+    "G4": {
+      "gate": "G4",
+      "mutants_total": 5,
+      "killed": 5,
+      "survived": 0,
+      "kill_rate": 1.0,
+      "kill_pct": "100.0%",
+      "threshold": 0.85,
+      "survivors": [],
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/testing.py",
+          "line": 319,
+          "operator": "stdout_to_stderr",
+          "original": "text = self.stdout",
+          "mutated": "text = self.stderr",
+          "status": "killed"
+        },
+        {
+          "id": "M02",
+          "file": "src/click/testing.py",
+          "line": 320,
+          "operator": "not_strip_flip",
+          "original": "if not text.strip():",
+          "mutated": "if bool(text.strip()):",
+          "status": "killed"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/testing.py",
+          "line": 321,
+          "operator": "error_msg_mut",
+          "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+          "mutated": "raise ValueError(\"mutated_error\")",
+          "status": "killed"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/testing.py",
+          "line": 322,
+          "operator": "drop_kwargs",
+          "original": "return _json.loads(text, **kwargs)",
+          "mutated": "return _json.loads(text)",
+          "status": "killed"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/testing.py",
+          "line": 322,
+          "operator": "return_to_none",
+          "original": "return _json.loads(text, **kwargs)",
+          "mutated": "return None",
+          "status": "killed"
+        }
+      ],
+      "pass": true
+    },
+    "G5": {
+      "gate": "G5",
+      "solvers": {
+        "solver_a": {
+          "model": "gemini-3.5-flash-lite",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 32,
+          "f2p_total": 32,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        },
+        "solver_b": {
+          "model": "gemini-3-flash",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 32,
+          "f2p_total": 32,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        }
+      },
+      "shared_f2p_failures": [],
+      "pass": true
+    },
+    "G6": {
+      "gate": "G6",
+      "scores": {
+        "idiomaticity": 5,
+        "clarity": 5,
+        "scope": 4,
+        "non_triviality": 4,
+        "distinctiveness": 5
+      },
+      "average": 4.6,
+      "min_score": 4,
+      "pass": true
+    }
+  },
+  "all_passed": true
+}

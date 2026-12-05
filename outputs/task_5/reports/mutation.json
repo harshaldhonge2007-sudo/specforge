@@ -1,0 +1,58 @@
+{
+  "gate": "G4",
+  "mutants_total": 5,
+  "killed": 5,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "kill_pct": "100.0%",
+  "threshold": 0.85,
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/testing.py",
+      "line": 319,
+      "operator": "stdout_to_stderr",
+      "original": "text = self.stdout",
+      "mutated": "text = self.stderr",
+      "status": "killed"
+    },
+    {
+      "id": "M02",
+      "file": "src/click/testing.py",
+      "line": 320,
+      "operator": "not_strip_flip",
+      "original": "if not text.strip():",
+      "mutated": "if bool(text.strip()):",
+      "status": "killed"
+    },
+    {
+      "id": "M03",
+      "file": "src/click/testing.py",
+      "line": 321,
+      "operator": "error_msg_mut",
+      "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+      "mutated": "raise ValueError(\"mutated_error\")",
+      "status": "killed"
+    },
+    {
+      "id": "M04",
+      "file": "src/click/testing.py",
+      "line": 322,
+      "operator": "drop_kwargs",
+      "original": "return _json.loads(text, **kwargs)",
+      "mutated": "return _json.loads(text)",
+      "status": "killed"
+    },
+    {
+      "id": "M05",
+      "file": "src/click/testing.py",
+      "line": 322,
+      "operator": "return_to_none",
+      "original": "return _json.loads(text, **kwargs)",
+      "mutated": "return None",
+      "status": "killed"
+    }
+  ],
+  "pass": true
+}

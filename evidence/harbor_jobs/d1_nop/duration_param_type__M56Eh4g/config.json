@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "tasks/duration_param_type"
+    },
+    "trial_name": "duration_param_type__M56Eh4g",
+    "trials_dir": "evidence/harbor_jobs/d1_nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "76ab3cf5-70f1-4cd2-ae27-da3417ea874c"
+}

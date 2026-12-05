@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="SpecForge — Automated Harbor v0.25 task factory for pallets/click. Heat-verified specification forging.">
+  <meta property="og:title" content="SpecForge — Thermal Task Factory">
+  <meta property="og:description" content="Five verified feature tasks for pallets/click. Zero hand edits.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0b'/%3E%3Cpath d='M5 11h22l-3 5H8zM10 16h12v4l4 5H6l4-5z' fill='%23f3f1ec'/%3E%3Cpath d='M16 4v6M13 7h6' stroke='%23e8501a' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E">
+  <title>SpecForge — Thermal Task Factory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <div class="vignette-layer" aria-hidden="true"></div>
+  <div class="tour-dim-layer" id="tour-dim-layer" aria-hidden="true"></div>
+
+  <!-- Custom Fluid Motion-Blur Cursor (pointer: fine only) -->
+  <div class="thermal-cursor" id="thermal-cursor" aria-hidden="true">
+    <canvas class="cursor-canvas" id="cursor-canvas"></canvas>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Minimal Auto-Hiding Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#hero" aria-label="SpecForge home">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 11h22l-3 5H8zM10 16h12v4l4 5H6l4-5z" fill="currentColor" />
+          <path d="M16 4v6M13 7h6" stroke="var(--h2)" stroke-width="2.4" stroke-linecap="square" />
+        </svg>
+        <span class="wordmark-text">SpecForge</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#flow">Flow</a></li>
+          <li><a href="#tasks">Tasks</a></li>
+          <li><a href="#gauntlet">Gauntlet</a></li>
+          <li><a href="#matrix">Matrix</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <button class="pill-btn mono" id="cmd-palette-btn" type="button" aria-label="Open command palette (Cmd or Ctrl + K)">⌘K</button>
+        <button class="nav-menu-btn mono" id="nav-menu-btn" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2px Heat-Thread Left Section Index -->
+  <nav class="heat-thread" id="heat-thread" aria-label="Section progress index">
+    <div class="heat-thread-track" aria-hidden="true">
+      <div class="heat-thread-fill" id="heat-thread-fill"></div>
+    </div>
+    <ol class="heat-notches" id="heat-notches">
+      <li><a href="#hero" data-sec="hero" data-label="Hero" aria-label="Jump to Hero"></a></li>
+      <li><a href="#flow" data-sec="flow" data-label="01 Flow" aria-label="Jump to Flow"></a></li>
+      <li><a href="#tasks" data-sec="tasks" data-label="02 Tasks" aria-label="Jump to Tasks"></a></li>
+      <li><a href="#gauntlet" data-sec="gauntlet" data-label="03 Gauntlet" aria-label="Jump to Gauntlet"></a></li>
+      <li><a href="#matrix" data-sec="matrix" data-label="04 Matrix" aria-label="Jump to Matrix"></a></li>
+      <li><a href="#ledger" data-sec="ledger" data-label="05 Ledger" aria-label="Jump to Ledger"></a></li>
+      <li><a href="#replay" data-sec="replay" data-label="06 Replay" aria-label="Jump to Replay"></a></li>
+      <li><a href="#scope" data-sec="scope" data-label="07 Scope" aria-label="Jump to Scope"></a></li>
+    </ol>
+  </nav>
+
+  <!-- Fixed Bottom-Left Status Dot -->
+  <button class="status-float mono" id="status-float" type="button" aria-label="Verification status">
+    <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+    <span id="status-float-text">0/5 verified</span>
+  </button>
+
+  <main id="main-content">
+    <!-- 00 Hero: Heat-Reactive Wordmark + Tagline + Scroll Counter -->
+    <section class="hero-section" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <h1 class="hero-word" id="hero-title" aria-label="SpecForge">
+          <span class="row" aria-hidden="true">
+            <span class="ch" data-c="S"><span>S</span></span><span class="ch" data-c="P"><span>P</span></span><span class="ch" data-c="E"><span>E</span></span><span class="ch" data-c="C"><span>C</span></span>
+          </span>
+          <span class="row" aria-hidden="true">
+            <span class="ch" data-c="F"><span>F</span></span><span class="ch" data-c="O"><span>O</span></span><span class="ch" data-c="R"><span>R</span></span><span class="ch" data-c="G"><span>G</span></span><span class="ch" data-c="E"><span>E</span></span>
+          </span>
+        </h1>
+
+        <div class="hero-tagline">
+          <p class="tag-line tag-lead"><span class="tag-mask"><span>Vague ideas go in. Verified tasks come out.</span></span></p>
+          <p class="tag-line tag-sub"><span class="tag-mask"><span>Five features for pallets/click, hammered through seven gates.</span></span></p>
+          <p class="tag-line tag-sub"><span class="tag-mask"><span>No hand edits. Ever.</span></span></p>
+        </div>
+
+        <div class="hero-actions-row">
+          <div class="hero-ctas">
+            <a class="cta-pill" id="hero-enter-btn" href="#flow">Enter</a>
+            <button class="cta-text" id="hero-tour-btn" type="button">Tour</button>
+          </div>
+
+          <div class="hero-counter-col" aria-label="Baseline to Oracle verification target">
+            <span class="counter-tag mono">nop</span>
+            <span class="hero-counter mono" id="hero-counter">0.0</span>
+            <span class="counter-tag mono">oracle</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Flow: Pinned Scroll-Scrubbed Pipeline -->
+    <section class="flow-wrapper" id="flow" aria-labelledby="flow-heading">
+      <div class="flow-sticky">
+        <div class="container flow-stage">
+          <div class="sec-head">
+            <h2 class="line-heading" id="flow-heading"><span>Nine stages.</span></h2>
+            <button class="help-pill mono" type="button" data-pop="flow" aria-label="About the pipeline">?</button>
+          </div>
+
+          <div class="wire-stage" id="wire-stage">
+            <svg class="wire-svg" id="wire-svg" viewBox="0 0 1200 180" role="img" aria-label="Nine-stage pipeline wire with repair loop">
+              <!-- Base Horizontal Wire -->
+              <line class="wire-bg" x1="60" y1="68" x2="1140" y2="68"></line>
+              <line class="wire-hot" id="wire-hot" x1="60" y1="68" x2="1140" y2="68"></line>
+              <!-- Visible repair_loop drop & return arc between stage 8 (x=996) and stage 9 (x=1140) -->
+              <path class="wire-repair-arc" id="wire-repair-arc" d="M 996 68 C 996 138, 864 138, 864 68"></path>
+              <text class="wire-repair-tag" id="wire-repair-tag" x="930" y="134" text-anchor="middle">repair_loop</text>
+              <circle class="wire-packet" id="wire-packet" cx="60" cy="68" r="8"></circle>
+            </svg>
+            <ol class="wire-nodes" id="wire-nodes" aria-label="Pipeline stages"></ol>
+          </div>
+
+          <!-- Sample 6-line diff typing in when packet reaches node 5 -->
+          <div class="flow-sample" id="flow-sample" aria-live="off">
+            <div class="flow-sample-head mono">
+              <span>sample · src/click/types.py</span>
+              <span class="flow-sample-verdict" id="flow-sample-verdict">nop 0.0</span>
+            </div>
+            <pre class="flow-sample-code mono" id="flow-sample-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Tasks: Five Expanding Slabs -->
+    <section class="sec-full" id="tasks" aria-labelledby="tasks-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="tasks-heading"><span>Five tasks.</span></h2>
+          <button class="help-pill mono" type="button" data-pop="tasks" aria-label="About the five tasks">?</button>
+        </div>
+
+        <div class="slabs-row" id="slabs-row" role="tablist" aria-label="Five feature task slabs">
+          <noscript>
+            <p class="muted">Five tasks: Duration ParamType, Option requires/conflicts_with, prompt(max_attempts), Named Help Sections, Result.json().</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Gauntlet: Draggable Gauge + Borderless Mutation & Reward Toys -->
+    <section class="sec-full" id="gauntlet" aria-labelledby="gauntlet-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="gauntlet-heading"><span>Seven gates.</span></h2>
+          <button class="help-pill mono" type="button" data-pop="gauntlet" aria-label="About the Fairness Gauntlet">?</button>
+        </div>
+
+        <!-- Gate Gauge -->
+        <div class="gauge-area" id="gauge-area">
+          <div class="gauge-top">
+            <div class="gauge-active-title" id="gauge-active-title">G0 Static Integrity</div>
+            <div class="gauge-top-right mono">
+              <span class="gauge-repair-tag" id="gauge-repair-tag" hidden>spec_gap · attempt 1/3</span>
+              <button class="cta-text" id="gauge-reset-btn" type="button">Reset</button>
+            </div>
+          </div>
+
+          <div class="gauge-rail-wrap" id="gauge-rail-wrap">
+            <div class="gauge-track" id="gauge-track">
+              <div class="gauge-fill" id="gauge-fill"></div>
+              <svg class="gauge-crack-svg" id="gauge-crack-svg" viewBox="0 0 120 32" aria-hidden="true">
+                <path class="gauge-crack-path" id="gauge-crack-path" d="M 0 16 L 26 4 L 44 26 L 68 6 L 92 28 L 120 16"></path>
+              </svg>
+            </div>
+            <div class="gauge-notches" id="gauge-notches"></div>
+            <button class="gauge-thumb" id="gauge-thumb" type="button" aria-label="Drag gate gauge" tabindex="-1"></button>
+            <input class="sr-only" id="gauge-range" type="range" min="0" max="6" step="1" value="0" aria-label="Select Gauntlet gate G0 to G6">
+          </div>
+        </div>
+
+        <!-- Borderless Mutation & Reward Split (Bound to Real Measured Tasks) -->
+        <div class="gauntlet-task-bar mono" id="gauntlet-task-bar" role="tablist" aria-label="Inspect measured mutants by task"></div>
+
+        <div class="toys-split">
+          <div class="toy-col" id="mutation-toy">
+            <div class="toy-head">
+              <span class="toy-name">Mutants</span>
+              <button class="toy-stat mono" id="mut-pct" type="button" data-pop="mutation">90%</button>
+            </div>
+            <div class="mut-squares" id="mut-squares" role="group" aria-label="40 mutant squares"></div>
+            <div class="mut-controls">
+              <div class="mut-bar-wrap" aria-hidden="true">
+                <div class="mut-bar-fill" id="mut-bar-fill"></div>
+                <div class="mut-threshold"></div>
+              </div>
+              <label class="mut-slider-label mono" for="mut-total-slider">
+                <span>Total</span>
+                <input id="mut-total-slider" type="range" min="10" max="40" value="40">
+                <span id="mut-total-val">40</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="toy-col" id="reward-toy">
+            <div class="toy-head">
+              <span class="toy-name">Reward</span>
+              <button class="toy-stat mono" id="rew-val" type="button" data-pop="reward">1.00</button>
+            </div>
+            <div class="rew-pips" id="rew-pips" role="group" aria-label="Eight F2P test pips"></div>
+            <div class="rew-controls">
+              <button class="p2p-switch mono" id="p2p-switch" type="button" role="switch" aria-checked="false">
+                <span>P2P clean</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Matrix: 5x5 Circle Isolation Lens -->
+    <section class="sec-full" id="matrix" aria-labelledby="matrix-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="matrix-heading"><span>Isolation.</span></h2>
+          <button class="help-pill mono" type="button" data-pop="matrix" aria-label="About orthogonality matrix">?</button>
+        </div>
+
+        <div class="matrix-stage" id="matrix-stage">
+          <div class="matrix-lens-x" id="matrix-lens-x" aria-hidden="true"></div>
+          <div class="matrix-lens-y" id="matrix-lens-y" aria-hidden="true"></div>
+          <table class="matrix-circles" id="matrix-grid" role="grid" aria-label="5 by 5 orthogonality matrix"></table>
+        </div>
+        <div class="matrix-readout mono" id="matrix-readout" role="status" aria-live="polite">
+          oracle task_1 × tests task_1 → pending
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Ledger: Compact Typographic Rows -->
+    <section class="sec-full sec-compact" id="ledger" aria-labelledby="ledger-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="ledger-heading"><span>Ledger.</span></h2>
+          <button class="help-pill mono" type="button" data-pop="ledger" aria-label="About ledger rows">?</button>
+        </div>
+        <ol class="ledger-rows" id="ledger-rows"></ol>
+      </div>
+    </section>
+
+    <!-- 06 Replay: Single-Line Offline Cassette Command -->
+    <section class="sec-full sec-compact" id="replay" aria-labelledby="replay-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="replay-heading"><span>Replay offline.</span></h2>
+          <button class="help-pill mono" type="button" data-pop="replay" aria-label="About offline replay">?</button>
+        </div>
+
+        <div class="replay-tabs" role="tablist" aria-label="Replay CLI mode">
+          <button class="replay-tab is-active mono" id="tab-replay" type="button" role="tab" aria-selected="true">replay</button>
+          <button class="replay-tab mono" id="tab-live" type="button" role="tab" aria-selected="false">live</button>
+          <button class="replay-tab mono" id="tab-verify" type="button" role="tab" aria-selected="false">verify</button>
+        </div>
+
+        <div class="replay-cmd-line">
+          <span class="replay-dollar mono" aria-hidden="true">$</span>
+          <code class="replay-code mono" id="replay-code"></code>
+          <span class="replay-cursor" aria-hidden="true"></span>
+          <button class="cta-pill mono" id="replay-copy-btn" type="button">copy</button>
+        </div>
+        <p class="replay-sub mono" id="replay-sub">No API key. No network.</p>
+      </div>
+    </section>
+
+    <!-- 07 Scope: Collapsed Caveats Trigger -->
+    <section class="sec-scope" id="scope" aria-label="Verification scope">
+      <div class="container scope-row">
+        <button class="scope-trigger mono" id="scope-open-btn" type="button">
+          <span id="scope-trigger-label">Track 1 compliance &amp; scope</span> · <span id="scope-count">8/8</span> ↗
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-line mono">
+      <span class="footer-brand">
+        <svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M5 11h22l-3 5H8zM10 16h12v4l4 5H6l4-5z" fill="currentColor" />
+          <path d="M16 4v6M13 7h6" stroke="var(--h2)" stroke-width="2.4" stroke-linecap="square" />
+        </svg>
+        SpecForge
+      </span>
+      <span>BSD-3-Clause</span>
+      <a href="https://github.com/pallets/click" target="_blank" rel="noopener noreferrer">pallets/click</a>
+      <span class="footer-glyphs" aria-label="State glyphs">· pending  ● pass  ⁄ fail  ● running</span>
+    </div>
+  </footer>
+
+  <!-- Shared Anchored Popover (<=260px) -->
+  <div class="shared-popover" id="shared-popover" role="tooltip" hidden>
+    <div class="pop-title" id="pop-title"></div>
+    <p class="pop-body" id="pop-body"></p>
+    <dl class="pop-kv mono" id="pop-kv"></dl>
+  </div>
+
+  <!-- Right-Side Slide Drawer (Task Details / Scope Caveats) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-head">
+      <h3 id="drawer-title">Details</h3>
+      <button class="pill-btn mono" id="drawer-close-btn" type="button" aria-label="Close drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Command Palette (Cmd/Ctrl+K or /) -->
+  <dialog class="cmd-dialog" id="cmd-palette" aria-labelledby="cmd-label">
+    <div class="cmd-wrap">
+      <label class="sr-only" for="cmd-input" id="cmd-label">Command palette</label>
+      <input class="cmd-input" id="cmd-input" type="text" autocomplete="off" placeholder="Type section, task, tour, copy…" aria-autocomplete="list" aria-controls="cmd-list">
+      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
+    </div>
+  </dialog>
+
+  <!-- Single-Line Judge Tour Pill -->
+  <div class="tour-pill" id="tour-pill" hidden role="region" aria-label="Judge Tour">
+    <span class="tour-caption" id="tour-caption"></span>
+    <div class="tour-btns mono">
+      <button type="button" id="tour-prev" aria-label="Previous stop">←</button>
+      <button type="button" id="tour-pause" aria-label="Pause tour">❚❚</button>
+      <button type="button" id="tour-next" aria-label="Next stop">→</button>
+      <button type="button" id="tour-exit" aria-label="Exit tour">✕</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

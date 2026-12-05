@@ -1,0 +1,11 @@
+{
+    "job_name": "t5_oracle3x",
+    "jobs_dir": "outputs/harbor_jobs",
+    "n_attempts": 3,
+    "n_concurrent_trials": 3,
+    "tasks": [
+        {
+            "path": "outputs/task_5"
+        }
+    ]
+}

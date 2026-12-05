@@ -1,0 +1,9 @@
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends git less && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -s /bin/bash agent
+WORKDIR /app
+RUN git clone https://github.com/pallets/click.git . \
+ && git checkout 8b19813f2bfca99f1018a587a8cf54fc959f2e5d \
+ && git config user.email t@t && git config user.name t \
+ && pip install --no-cache-dir -e . pytest==8.4.1 \
+ && chown -R agent:agent /app

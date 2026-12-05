@@ -1,0 +1,849 @@
+{
+  "baseline": {
+    "repo": "pallets/click",
+    "commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+    "working_tree_clean": true,
+    "license": "BSD-3-Clause"
+  },
+  "base_commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "seams": [
+    {
+      "module": "src/click/types.py",
+      "subsystem": "types",
+      "classes": [
+        {
+          "name": "ParamTypeInfoDict",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "lineno": 49,
+          "public_methods": []
+        },
+        {
+          "name": "ParamType",
+          "bases": [
+            "t.Generic[_ValueT_co, _InputT_contra]",
+            "abc.ABC"
+          ],
+          "lineno": 54,
+          "public_methods": [
+            "to_info_dict",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "split_envvar_value",
+            "fail",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "CompositeParamType",
+          "bases": [
+            "ParamType[_ValueT_co]"
+          ],
+          "lineno": 231,
+          "public_methods": [
+            "arity"
+          ]
+        },
+        {
+          "name": "FuncParamType",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "lineno": 253,
+          "public_methods": [
+            "to_info_dict",
+            "convert"
+          ]
+        },
+        {
+          "name": "UnprocessedParamType",
+          "bases": [
+            "ParamType[t.Any]"
+          ],
+          "lineno": 281,
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "StringParamType",
+          "bases": [
+            "ParamType[str]"
+          ],
+          "lineno": 293,
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "Choice",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_co]"
+          ],
+          "lineno": 331,
+          "public_methods": [
+            "to_info_dict",
+            "_normalized_mapping",
+            "normalize_choice",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "get_invalid_choice_message",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 507,
+          "public_methods": []
+        },
+        {
+          "name": "DateTime",
+          "bases": [
+            "ParamType[datetime]"
+          ],
+          "lineno": 511,
+          "public_methods": [
+            "to_info_dict",
+            "get_metavar",
+            "_try_to_convert_date",
+            "convert"
+          ]
+        },
+        {
+          "name": "_NumberParamTypeBase",
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "lineno": 582,
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "_NumberRangeBase",
+          "bases": [
+            "_NumberParamTypeBase[_ValueT_contra, _FloatValueT_co]",
+            "t.Generic[_ValueT_contra, _FloatValueT_co]"
+          ],
+          "lineno": 621,
+          "public_methods": [
+            "to_info_dict",
+            "convert",
+            "_clamp",
+            "_describe_range"
+          ]
+        },
+        {
+          "name": "IntParamType",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+          ],
+          "lineno": 725,
+          "public_methods": []
+        },
+        {
+          "name": "IntRange",
+          "bases": [
+            "_NumberRangeBase[int, int]",
+            "IntParamType"
+          ],
+          "lineno": 733,
+          "public_methods": [
+            "_clamp"
+          ]
+        },
+        {
+          "name": "FloatParamType",
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+          ],
+          "lineno": 757,
+          "public_methods": []
+        },
+        {
+          "name": "FloatRange",
+          "bases": [
+            "_NumberRangeBase[float, float]",
+            "FloatParamType"
+          ],
+          "lineno": 765,
+          "public_methods": [
+            "_clamp"
+          ]
+        },
+        {
+          "name": "BoolParamType",
+          "bases": [
+            "ParamType[bool]"
+          ],
+          "lineno": 808,
+          "public_methods": [
+            "str_to_bool",
+            "convert"
+          ]
+        },
+        {
+          "name": "UUIDParameterType",
+          "bases": [
+            "ParamType[uuid.UUID]"
+          ],
+          "lineno": 877,
+          "public_methods": [
+            "convert"
+          ]
+        },
+        {
+          "name": "FileInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 899,
+          "public_methods": []
+        },
+        {
+          "name": "File",
+          "bases": [
+            "ParamType[t.IO[t.Any]]"
+          ],
+          "lineno": 904,
+          "public_methods": [
+            "to_info_dict",
+            "resolve_lazy_flag",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "PathInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 1039,
+          "public_methods": []
+        },
+        {
+          "name": "Path",
+          "bases": [
+            "ParamType[str | bytes | os.PathLike[str]]"
+          ],
+          "lineno": 1048,
+          "public_methods": [
+            "to_info_dict",
+            "coerce_path_result",
+            "convert",
+            "shell_complete"
+          ]
+        },
+        {
+          "name": "TupleInfoDict",
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "lineno": 1239,
+          "public_methods": []
+        },
+        {
+          "name": "Tuple",
+          "bases": [
+            "CompositeParamType[tuple[t.Any, ...]]"
+          ],
+          "lineno": 1243,
+          "public_methods": [
+            "to_info_dict",
+            "name",
+            "arity",
+            "convert"
+          ]
+        },
+        {
+          "name": "OptionHelpExtra",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "lineno": 1418,
+          "public_methods": []
+        }
+      ],
+      "functions": [
+        "convert_type",
+        "convert_type",
+        "convert_type",
+        "convert_type"
+      ]
+    },
+    {
+      "module": "src/click/core.py",
+      "subsystem": "core",
+      "classes": [
+        {
+          "name": "ParameterSource",
+          "bases": [
+            "enum.IntEnum"
+          ],
+          "lineno": 169,
+          "public_methods": []
+        },
+        {
+          "name": "Context",
+          "bases": [],
+          "lineno": 208,
+          "public_methods": [
+            "protected_args",
+            "to_info_dict",
+            "scope",
+            "meta",
+            "make_formatter",
+            "with_resource",
+            "call_on_close",
+            "close",
+            "_close_with_exception_info",
+            "command_path",
+            "find_root",
+            "find_object",
+            "ensure_object",
+            "_default_map_has",
+            "lookup_default"
+          ]
+        },
+        {
+          "name": "Command",
+          "bases": [],
+          "lineno": 959,
+          "public_methods": [
+            "to_info_dict",
+            "get_usage",
+            "get_params",
+            "format_usage",
+            "collect_usage_pieces",
+            "get_help_option_names",
+            "get_help_option",
+            "make_parser",
+            "get_help",
+            "get_short_help_str",
+            "format_help",
+            "format_help_text",
+            "format_options",
+            "format_arguments",
+            "format_epilog"
+          ]
+        },
+        {
+          "name": "_FakeSubclassCheck",
+          "bases": [
+            "type"
+          ],
+          "lineno": 1634,
+          "public_methods": []
+        },
+        {
+          "name": "_BaseCommand",
+          "bases": [
+            "Command"
+          ],
+          "lineno": 1642,
+          "public_methods": []
+        },
+        {
+          "name": "Group",
+          "bases": [
+            "Command"
+          ],
+          "lineno": 1649,
+          "public_methods": [
+            "to_info_dict",
+            "add_command",
+            "command",
+            "command",
+            "command",
+            "group",
+            "group",
+            "group",
+            "result_callback",
+            "get_command",
+            "list_commands",
+            "collect_usage_pieces",
+            "format_options",
+            "format_commands",
+            "parse_args"
+          ]
+        },
+        {
+          "name": "_MultiCommand",
+          "bases": [
+            "Group"
+          ],
+          "lineno": 2112,
+          "public_methods": []
+        },
+        {
+          "name": "CommandCollection",
+          "bases": [
+            "Group"
+          ],
+          "lineno": 2119,
+          "public_methods": [
+            "add_source",
+            "get_command",
+            "list_commands"
+          ]
+        },
+        {
+          "name": "Parameter",
+          "bases": [
+            "ABC"
+          ],
+          "lineno": 2187,
+          "public_methods": [
+            "_hide_unset",
+            "to_info_dict",
+            "_parse_decls",
+            "human_readable_name",
+            "make_metavar",
+            "get_default",
+            "get_default",
+            "get_default",
+            "add_to_parser",
+            "consume_value",
+            "type_cast_value",
+            "value_is_missing",
+            "process_value",
+            "resolve_envvar_value",
+            "value_from_envvar"
+          ]
+        },
+        {
+          "name": "Option",
+          "bases": [
+            "Parameter"
+          ],
+          "lineno": 2858,
+          "public_methods": [
+            "is_bool_flag",
+            "flag_activation_value",
+            "_infer_flag_kind",
+            "_pick_type",
+            "_resolve_lazy_default",
+            "_validate",
+            "to_info_dict",
+            "get_default",
+            "get_error_hint",
+            "_parse_decls",
+            "add_to_parser",
+            "get_help_record",
+            "get_help_extra",
+            "prompt_for_value",
+            "resolve_envvar_value"
+          ]
+        },
+        {
+          "name": "Argument",
+          "bases": [
+            "Parameter"
+          ],
+          "lineno": 3663,
+          "public_methods": [
+            "to_info_dict",
+            "human_readable_name",
+            "make_metavar",
+            "_parse_decls",
+            "get_usage_pieces",
+            "get_help_record",
+            "get_error_hint",
+            "add_to_parser"
+          ]
+        }
+      ],
+      "functions": [
+        "batch",
+        "augment_usage_errors",
+        "iter_params_for_processing"
+      ]
+    },
+    {
+      "module": "src/click/termui.py",
+      "subsystem": "termui",
+      "classes": [],
+      "functions": [
+        "hidden_prompt_func",
+        "prompt",
+        "prompt",
+        "prompt",
+        "confirm",
+        "get_pager_file",
+        "echo_via_pager",
+        "progressbar",
+        "progressbar",
+        "progressbar",
+        "clear",
+        "style",
+        "unstyle",
+        "secho",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "launch",
+        "getchar",
+        "raw_terminal",
+        "pause"
+      ]
+    },
+    {
+      "module": "src/click/formatting.py",
+      "subsystem": "formatting",
+      "classes": [
+        {
+          "name": "HelpFormatter",
+          "bases": [],
+          "lineno": 110,
+          "public_methods": [
+            "write",
+            "indent",
+            "dedent",
+            "write_usage",
+            "write_heading",
+            "write_paragraph",
+            "write_text",
+            "write_dl",
+            "section",
+            "indentation",
+            "getvalue"
+          ]
+        }
+      ],
+      "functions": [
+        "measure_table",
+        "iter_rows",
+        "wrap_text",
+        "join_options"
+      ]
+    },
+    {
+      "module": "src/click/testing.py",
+      "subsystem": "testing",
+      "classes": [
+        {
+          "name": "EchoingStdin",
+          "bases": [],
+          "lineno": 32,
+          "public_methods": [
+            "_echo",
+            "read",
+            "read1",
+            "readline",
+            "readlines"
+          ]
+        },
+        {
+          "name": "_FDCapture",
+          "bases": [],
+          "lineno": 80,
+          "public_methods": [
+            "start",
+            "stop"
+          ]
+        },
+        {
+          "name": "BytesIOCopy",
+          "bases": [
+            "io.BytesIO"
+          ],
+          "lineno": 117,
+          "public_methods": [
+            "flush",
+            "write"
+          ]
+        },
+        {
+          "name": "StreamMixer",
+          "bases": [],
+          "lineno": 138,
+          "public_methods": []
+        },
+        {
+          "name": "_NamedTextIOWrapper",
+          "bases": [
+            "io.TextIOWrapper"
+          ],
+          "lineno": 156,
+          "public_methods": [
+            "close",
+            "fileno",
+            "name",
+            "mode"
+          ]
+        },
+        {
+          "name": "Result",
+          "bases": [],
+          "lineno": 231,
+          "public_methods": [
+            "output",
+            "stdout",
+            "stderr"
+          ]
+        },
+        {
+          "name": "CliRunner",
+          "bases": [],
+          "lineno": 317,
+          "public_methods": [
+            "get_default_prog_name",
+            "make_env",
+            "isolation",
+            "invoke",
+            "isolated_filesystem"
+          ]
+        }
+      ],
+      "functions": [
+        "make_input_stream"
+      ]
+    },
+    {
+      "module": "src/click/decorators.py",
+      "subsystem": "decorators",
+      "classes": [],
+      "functions": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ]
+    },
+    {
+      "module": "src/click/shell_completion.py",
+      "subsystem": "shell_completion",
+      "classes": [
+        {
+          "name": "CompletionItem",
+          "bases": [
+            "t.Generic[_ValueT_co]"
+          ],
+          "lineno": 67,
+          "public_methods": []
+        },
+        {
+          "name": "_SourceVarsDict",
+          "bases": [
+            "t.TypedDict"
+          ],
+          "lineno": 272,
+          "public_methods": []
+        },
+        {
+          "name": "ShellComplete",
+          "bases": [],
+          "lineno": 278,
+          "public_methods": [
+            "func_name",
+            "source_vars",
+            "source",
+            "get_completion_args",
+            "get_completions",
+            "format_completion",
+            "complete"
+          ]
+        },
+        {
+          "name": "BashComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 389,
+          "public_methods": [
+            "_check_version",
+            "source",
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "ZshComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 448,
+          "public_methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "FishComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 484,
+          "public_methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        },
+        {
+          "name": "PowerShellComplete",
+          "bases": [
+            "ShellComplete"
+          ],
+          "lineno": 521,
+          "public_methods": [
+            "get_completion_args",
+            "format_completion"
+          ]
+        }
+      ],
+      "functions": [
+        "shell_complete",
+        "add_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "split_arg_string"
+      ]
+    }
+  ],
+  "upstream_blacklist": {
+    "banned_features": [
+      "powershell shell completion",
+      "Argument(help=...)",
+      "Positional arguments help section",
+      "custom_version_option",
+      "_click_default_help",
+      "Option.get_help_spec",
+      "click.Path generic path_type",
+      "unstyle full CSI grammar"
+    ],
+    "recent_changelog_identifiers": [
+      "Any",
+      "Argument",
+      "BytesWarning",
+      "COMMAND",
+      "Choice",
+      "CliRunner",
+      "CliRunner.invoke",
+      "CliRunner.isolated_filesystem",
+      "Command.get_help_option_names",
+      "Command.to_info_dict",
+      "CompositeParamType",
+      "Context.invoke()",
+      "DeprecationWarning",
+      "Enum",
+      "FuncParamType",
+      "Group",
+      "HelpFormatter.write_usage",
+      "INT",
+      "KeepOpenFile",
+      "LazyFile",
+      "NoSuchCommand",
+      "None",
+      "Option",
+      "Option.__init__",
+      "PAGER",
+      "PIL",
+      "PacifyFlushWrapper",
+      "ParamType",
+      "Parameter",
+      "Parameter.get_error_hint",
+      "Parameter.name",
+      "Parameter.to_info_dict",
+      "ParameterSource",
+      "ParameterSource.DEFAULT",
+      "Path",
+      "Pillow",
+      "PyJWT",
+      "RuntimeError",
+      "STRING",
+      "Sentinel.UNSET",
+      "StreamMixer",
+      "True",
+      "Tuple",
+      "TypeError",
+      "ValueError",
+      "_",
+      "_NamedTextIOWrapper",
+      "_click_default_help",
+      "_guess_type",
+      "allow_dash=True",
+      "args",
+      "argv",
+      "bash",
+      "bg",
+      "bool",
+      "breakpoint()",
+      "capture",
+      "click.get_pager_file",
+      "click.utils",
+      "color"
+    ],
+    "post_base_commits": [
+      "00aca23 Add `Option.get_help_spec` to extract the help's left part of an hidden option (#3821)",
+      "00f257b Fix race condition on `KeyboardInterrupt` in `Command.main()` (#3818)",
+      "05f6fd0 Always return a help record for an `Argument`",
+      "06b2a67 Deprecate parameter names that are: not a Python identifier, or a Python Keyword, or not lower-cased (#3866)",
+      "08a7bc6 Add `shtab` to third-party contrib list (#3793)",
+      "08b803c Python 3.11 cleanups (#3921)",
+      "16da191 Add a standalone application guide for Nuitka (#3897)",
+      "1ff766d Remove documentation changelog entry.",
+      "22177f8 `path_type` narrows the converted value's type for `convert` and `prompt`",
+      "2247b35 Add `Parameter.spec` and deprecate `human_readable_name` (#3877)",
+      "271effb Add `Option.get_help_spec` to return the option's help left part",
+      "2e2fcd5 Document Click UI scope and direction (#3898)",
+      "34e513b Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values",
+      "36baa15 Start 8.5.1. (#3801)",
+      "394088a Test frozen types; Documents type conversion",
+      "3cbaa76 Merge stable into main (#3876)",
+      "3cbcf9b Add FAQ entry about `edit()` returning immediately (#3780)",
+      "40134e1 Add Python 3.15 to the test matrix",
+      "405a548 Move common `help` argument from `Option` and `Argument` to `Parameter`",
+      "420c8fb Merge main into stable (#3800)",
+      "4295457 Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members (#3805)",
+      "473f652 Remove issue and PR references outside the changelog (#3905)",
+      "4fd4206 Bump `pypa/gh-action-pypi-publish` to `v1.14.3` (#3906)",
+      "5125851 Stop passing a deprecated command's help text through `gettext` (#3901)",
+      "57d9ac6 Release 8.5.1 (#3908)",
+      "5c1963a Document `less` interruption behavior",
+      "5e7cf6b Document `less` interruption behavior (#3900)",
+      "685dadf Add more round-trip tests for `unstyle()`",
+      "68e7ea7 Release version 8.5.0 (#3787)",
+      "6aabf09 Stable (#3851)",
+      "6d34602 Additional round-trip tests for `unstyle()` (#3899)",
+      "6d5bac5 Move common `help` argument from `Option` and `Argument` to `Parameter` (#3861)",
+      "7068985 Fix short help abbreviation (#3865)",
+      "7944461 Merge branch 'main' into stable",
+      "7996a89 Help pages no longer break a line within a hyphenated word",
+      "7ecc8d7 Split out types tests. (#3850)",
+      "831a687 Merge branch 'main' into stable",
+      "86949d1 Make `click.Path` generic on `path_type` (#3858)",
+      "87f7a31 Add missing a reference for Windows and use the `kbd` role (#3829)",
+      "8847720 Use `t.Self` and `catch_warnings()` filter arguments"
+    ]
+  }
+}

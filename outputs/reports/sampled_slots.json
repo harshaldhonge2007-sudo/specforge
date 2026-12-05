@@ -1,0 +1,79 @@
+[
+  {
+    "task_id": "task_1",
+    "number": "01",
+    "slug": "duration_param_type",
+    "subsystem": "Parameter Types (click.types)",
+    "subsystem_key": "types",
+    "change_type": "new_param_type",
+    "slot_label": "Parameter type \u00d7 Duration parser",
+    "title": "Duration ParamType (click.DURATION)",
+    "target_files": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "seam_anchor": "ParamType.convert / UUIDParameterType",
+    "seed_brief": "Add a human-friendly Duration parameter type (`click.types.DurationParamType` and `click.DURATION`) converting strings such as '1h30m' or '2d 4h' into `datetime.timedelta`, rejecting duplicate/unknown/bare units via `ParamType.fail`."
+  },
+  {
+    "task_id": "task_2",
+    "number": "02",
+    "slug": "option_dependencies",
+    "subsystem": "Core Validation (click.core)",
+    "subsystem_key": "core",
+    "change_type": "declarative_validation",
+    "slot_label": "Validation rule \u00d7 Option dependencies",
+    "title": "Option requires= / conflicts_with=",
+    "target_files": [
+      "src/click/core.py"
+    ],
+    "seam_anchor": "Option.__init__ / Option.handle_parse_result",
+    "seed_brief": "Add declarative `requires` and `conflicts_with` parameters on `click.Option` (accepting a parameter name `str` or sequence of names) validated after parsing explicit CLI/envvar values (ignoring pure defaults) and raising `click.UsageError`."
+  },
+  {
+    "task_id": "task_3",
+    "number": "03",
+    "slug": "prompt_max_attempts",
+    "subsystem": "Interactive Prompts (click.termui)",
+    "subsystem_key": "termui",
+    "change_type": "bounded_retry_flow",
+    "slot_label": "Prompt behaviour \u00d7 Bounded retries",
+    "title": "prompt(max_attempts=N)",
+    "target_files": [
+      "src/click/termui.py"
+    ],
+    "seam_anchor": "prompt() interactive retry loop",
+    "seed_brief": "Add an optional `max_attempts: int | None = None` keyword argument to `click.prompt` capping total invalid value/confirmation attempts before raising `click.UsageError` with a deterministic maximum-attempts message, and rejecting `max_attempts < 1` with `ValueError`."
+  },
+  {
+    "task_id": "task_4",
+    "number": "04",
+    "slug": "option_help_groups",
+    "subsystem": "Help Formatting (click.formatting)",
+    "subsystem_key": "formatting",
+    "change_type": "help_section_grouping",
+    "slot_label": "Help formatting \u00d7 Option grouping",
+    "title": "Named Help Option Sections (help_group=)",
+    "target_files": [
+      "src/click/core.py",
+      "src/click/formatting.py"
+    ],
+    "seam_anchor": "Option.__init__ + Command.format_options + HelpFormatter.write_section",
+    "seed_brief": "Add `help_group: str | None = None` on `click.Option` so `Command.format_options` renders ungrouped options under the standard `Options` heading first, followed by each named group heading in first-seen registration order, skipping empty/hidden-only groups."
+  },
+  {
+    "task_id": "task_5",
+    "number": "05",
+    "slug": "testing_result_json",
+    "subsystem": "Testing Utilities (click.testing)",
+    "subsystem_key": "testing",
+    "change_type": "testing_helper_api",
+    "slot_label": "Testing utility \u00d7 Output parser",
+    "title": "CliRunner Result.json() Helper",
+    "target_files": [
+      "src/click/testing.py"
+    ],
+    "seam_anchor": "Result.stdout / Result",
+    "seed_brief": "Add a `Result.json(**kwargs)` method on `click.testing.Result` that parses captured `stdout` (avoiding stderr contamination when streams are separated) via `json.loads`, forwarding keyword arguments to `json.loads` and raising `ValueError` with clear diagnostics on empty or invalid output."
+  }
+]

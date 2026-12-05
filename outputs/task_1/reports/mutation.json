@@ -1,0 +1,131 @@
+{
+  "gate": "G4",
+  "mutants_total": 12,
+  "killed": 11,
+  "survived": 1,
+  "kill_rate": 0.9167,
+  "kill_pct": "91.7%",
+  "threshold": 0.85,
+  "survivors": [
+    {
+      "id": "M11",
+      "file": "src/click/types.py",
+      "line": 955,
+      "operator": "return_to_none",
+      "original": "return \"DURATION\"",
+      "mutated": "return None",
+      "status": "survived"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/types.py",
+      "line": 924,
+      "operator": "return_to_none",
+      "original": "return value",
+      "mutated": "return None",
+      "status": "killed"
+    },
+    {
+      "id": "M02",
+      "file": "src/click/types.py",
+      "line": 930,
+      "operator": "lt_to_lte",
+      "original": "while pos < len(text):",
+      "mutated": "while pos <= len(text):",
+      "status": "killed"
+    },
+    {
+      "id": "M03",
+      "file": "src/click/types.py",
+      "line": 933,
+      "operator": "is_none_flip",
+      "original": "if match is None:",
+      "mutated": "if match is not None:",
+      "status": "killed"
+    },
+    {
+      "id": "M04",
+      "file": "src/click/types.py",
+      "line": 934,
+      "operator": "break_to_pass",
+      "original": "break",
+      "mutated": "pass",
+      "status": "killed"
+    },
+    {
+      "id": "M05",
+      "file": "src/click/types.py",
+      "line": 938,
+      "operator": "in_to_not_in",
+      "original": "if unit in fields:",
+      "mutated": "if unit not in fields:",
+      "status": "killed"
+    },
+    {
+      "id": "M06",
+      "file": "src/click/types.py",
+      "line": 939,
+      "operator": "break_to_pass",
+      "original": "break",
+      "mutated": "pass",
+      "status": "killed"
+    },
+    {
+      "id": "M07",
+      "file": "src/click/types.py",
+      "line": 944,
+      "operator": "lt_to_lte",
+      "original": "while pos < len(text) and text[pos].isspace():",
+      "mutated": "while pos <= len(text) and text[pos].isspace():",
+      "status": "killed"
+    },
+    {
+      "id": "M08",
+      "file": "src/click/types.py",
+      "line": 944,
+      "operator": "and_to_or",
+      "original": "while pos < len(text) and text[pos].isspace():",
+      "mutated": "while pos < len(text) or text[pos].isspace():",
+      "status": "killed"
+    },
+    {
+      "id": "M09",
+      "file": "src/click/types.py",
+      "line": 945,
+      "operator": "inc_1_to_2",
+      "original": "pos += 1",
+      "mutated": "pos += 2",
+      "status": "killed"
+    },
+    {
+      "id": "M10",
+      "file": "src/click/types.py",
+      "line": 948,
+      "operator": "return_to_none",
+      "original": "return timedelta(**fields)",
+      "mutated": "return None",
+      "status": "killed"
+    },
+    {
+      "id": "M11",
+      "file": "src/click/types.py",
+      "line": 955,
+      "operator": "return_to_none",
+      "original": "return \"DURATION\"",
+      "mutated": "return None",
+      "status": "survived"
+    },
+    {
+      "id": "M12",
+      "file": "src/click/types.py",
+      "line": 958,
+      "operator": "return_to_none",
+      "original": "return \"DURATION\"",
+      "mutated": "return None",
+      "status": "killed"
+    }
+  ],
+  "pass": true
+}

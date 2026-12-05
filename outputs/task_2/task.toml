@@ -1,0 +1,43 @@
+schema_version = "1.4"
+artifacts = ["/app/src"]
+
+[task]
+name = "specforge/option_dependencies"
+version = "1.0.0"
+description = "Option requires= / conflicts_with="
+authors = [{ name = "SpecForge" }]
+keywords = ["click", "python", "feature-development", "core"]
+
+[metadata]
+task_id = "task_2"
+slug = "option_dependencies"
+repo = "pallets/click"
+license = "BSD-3-Clause"
+base_tag = "8.5.0"
+base_commit = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+subsystem = "Core Validation (click.core)"
+change_type = "declarative_validation"
+generated_by = "SpecForge"
+models = ["gemini-4-carbon"]
+tools = ["harbor==0.25.0", "pytest==8.4.1", "docker", "git", "specforge==1.0.0"]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

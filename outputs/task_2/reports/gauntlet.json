@@ -1,0 +1,424 @@
+{
+  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_2",
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "files_touched": [
+        "src/click/core.py"
+      ],
+      "clean_apply": true,
+      "apply_error": "",
+      "test_files_in_solution": [],
+      "outside_src_files": [],
+      "banned_network_imports": [],
+      "upstream_blacklist_hits": [],
+      "harbor_lint_clean": true,
+      "harbor_lint_output": "",
+      "pass": true
+    },
+    "G1": {
+      "gate": "G1",
+      "nop": {
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 24,
+        "f2p_failed_ids": [
+          "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding",
+          "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]",
+          "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires2-expected_requires2-raw_conflicts2-expected_conflicts2]",
+          "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires3-expected_requires3-raw_conflicts3-expected_conflicts3]",
+          "tests/test_feature.py::test_r2_normalization_str_and_sequences[token-expected_requires0-basic-expected_conflicts0]",
+          "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]",
+          "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls1-kwargs1-token]",
+          "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls2-kwargs2-auth_token]",
+          "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls3-kwargs3-auth_token]",
+          "tests/test_feature.py::test_r3_self_reference_via_option_decorator_raises_value_error",
+          "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt",
+          "tests/test_feature.py::test_r5_unknown_target_in_conflicts_with_raises_type_error",
+          "tests/test_feature.py::test_r5_unknown_target_in_requires_raises_type_error",
+          "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires",
+          "tests/test_feature.py::test_r6_conflicts_with_validation_mutual_and_asymmetric",
+          "tests/test_feature.py::test_r6_multiple_targets_preserve_declaration_order",
+          "tests/test_feature.py::test_r6_option_first_opt_display_and_argument_target_fallback",
+          "tests/test_feature.py::test_r6_requires_validation_and_error_message",
+          "tests/test_feature.py::test_r7_default_map_values_do_not_count_as_active",
+          "tests/test_feature.py::test_r7_envvar_values_count_as_active",
+          "tests/test_feature.py::test_r7_parameter_defaults_do_not_count_as_active",
+          "tests/test_feature.py::test_r8_eager_help_bypasses_dependency_and_target_checks",
+          "tests/test_feature.py::test_r8_resilient_parsing_bypasses_dependency_and_target_checks",
+          "tests/test_feature.py::test_r8_to_info_dict_includes_requires_and_conflicts_with"
+        ],
+        "p2p_passed": 1990,
+        "p2p_total": 1990,
+        "p2p_failed_ids": [],
+        "pytest_rc": 1
+      },
+      "oracle_runs": [
+        {
+          "reward": 1.0,
+          "f2p_passed": 24,
+          "f2p_total": 24,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 24,
+          "f2p_total": 24,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 24,
+          "f2p_total": 24,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        }
+      ],
+      "oracle_deterministic_3x": true,
+      "pass": true
+    },
+    "G2": {
+      "gate": "G2",
+      "new_identifiers_tested": [
+        "conflicts_with"
+      ],
+      "hidden_identifiers": [],
+      "missing_contract_names": [],
+      "missing_error_phrases": [],
+      "pass": true
+    },
+    "G3": {
+      "gate": "G3",
+      "requirements_total": 8,
+      "test_functions_total": 18,
+      "uncovered_requirements": [],
+      "untagged_tests": [],
+      "unknown_tags": [],
+      "mapping": {
+        "R1": [
+          "test_r1_option_init_defaults_and_decorator_forwarding",
+          "test_r2_normalization_str_and_sequences",
+          "test_r3_self_reference_via_option_decorator_raises_value_error",
+          "test_r8_to_info_dict_includes_requires_and_conflicts_with"
+        ],
+        "R2": [
+          "test_r2_normalization_str_and_sequences",
+          "test_r6_multiple_targets_preserve_declaration_order"
+        ],
+        "R3": [
+          "test_r3_self_reference_in_init_raises_value_error",
+          "test_r3_self_reference_via_option_decorator_raises_value_error"
+        ],
+        "R4": [
+          "test_r4_active_sources_cli_env_and_prompt",
+          "test_r7_parameter_defaults_do_not_count_as_active",
+          "test_r7_default_map_values_do_not_count_as_active",
+          "test_r7_envvar_values_count_as_active"
+        ],
+        "R5": [
+          "test_r5_unknown_target_in_requires_raises_type_error",
+          "test_r5_unknown_target_in_conflicts_with_raises_type_error",
+          "test_r8_eager_help_bypasses_dependency_and_target_checks",
+          "test_r8_resilient_parsing_bypasses_dependency_and_target_checks"
+        ],
+        "R6": [
+          "test_r4_active_sources_cli_env_and_prompt",
+          "test_r6_requires_validation_and_error_message",
+          "test_r6_conflicts_with_validation_mutual_and_asymmetric",
+          "test_r6_conflicts_with_checked_before_requires",
+          "test_r6_multiple_targets_preserve_declaration_order",
+          "test_r6_option_first_opt_display_and_argument_target_fallback",
+          "test_r8_eager_help_bypasses_dependency_and_target_checks",
+          "test_r8_resilient_parsing_bypasses_dependency_and_target_checks"
+        ],
+        "R7": [
+          "test_r4_active_sources_cli_env_and_prompt",
+          "test_r7_parameter_defaults_do_not_count_as_active",
+          "test_r7_default_map_values_do_not_count_as_active",
+          "test_r7_envvar_values_count_as_active"
+        ],
+        "R8": [
+          "test_r8_eager_help_bypasses_dependency_and_target_checks",
+          "test_r8_resilient_parsing_bypasses_dependency_and_target_checks",
+          "test_r8_to_info_dict_includes_requires_and_conflicts_with"
+        ]
+      },
+      "pass": true
+    },
+    "G4": {
+      "gate": "G4",
+      "mutants_total": 21,
+      "killed": 19,
+      "survived": 2,
+      "kill_rate": 0.9048,
+      "kill_pct": "90.5%",
+      "threshold": 0.85,
+      "survivors": [
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 1397,
+          "operator": "and_to_or",
+          "original": "if isinstance(p, Option) and p.opts:",
+          "mutated": "if isinstance(p, Option) or p.opts:",
+          "status": "survived"
+        },
+        {
+          "id": "M09",
+          "file": "src/click/core.py",
+          "line": 1403,
+          "operator": "continue_to_break",
+          "original": "continue",
+          "mutated": "break",
+          "status": "survived"
+        }
+      ],
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/core.py",
+          "line": 1390,
+          "operator": "is_not_none_flip",
+          "original": "params_by_name = {p.name: p for p in all_params if p.name is not None}",
+          "mutated": "params_by_name = {p.name: p for p in all_params if p.name is None}",
+          "status": "killed"
+        },
+        {
+          "id": "M02",
+          "file": "src/click/core.py",
+          "line": 1394,
+          "operator": "lt_to_lte",
+          "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+          "mutated": "return src is not None and src <= ParameterSource.DEFAULT_MAP",
+          "status": "killed"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/core.py",
+          "line": 1394,
+          "operator": "is_not_none_flip",
+          "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+          "mutated": "return src is None and src < ParameterSource.DEFAULT_MAP",
+          "status": "killed"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/core.py",
+          "line": 1394,
+          "operator": "and_to_or",
+          "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+          "mutated": "return src is not None or src < ParameterSource.DEFAULT_MAP",
+          "status": "killed"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/core.py",
+          "line": 1394,
+          "operator": "return_to_none",
+          "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+          "mutated": "return None",
+          "status": "killed"
+        },
+        {
+          "id": "M06",
+          "file": "src/click/core.py",
+          "line": 1397,
+          "operator": "and_to_or",
+          "original": "if isinstance(p, Option) and p.opts:",
+          "mutated": "if isinstance(p, Option) or p.opts:",
+          "status": "survived"
+        },
+        {
+          "id": "M07",
+          "file": "src/click/core.py",
+          "line": 1398,
+          "operator": "return_to_none",
+          "original": "return p.opts[0]",
+          "mutated": "return None",
+          "status": "killed"
+        },
+        {
+          "id": "M08",
+          "file": "src/click/core.py",
+          "line": 1399,
+          "operator": "return_to_none",
+          "original": "return fallback",
+          "mutated": "return None",
+          "status": "killed"
+        },
+        {
+          "id": "M09",
+          "file": "src/click/core.py",
+          "line": 1403,
+          "operator": "continue_to_break",
+          "original": "continue",
+          "mutated": "break",
+          "status": "survived"
+        },
+        {
+          "id": "M10",
+          "file": "src/click/core.py",
+          "line": 1405,
+          "operator": "not_in_to_in",
+          "original": "if target not in params_by_name:",
+          "mutated": "if target in params_by_name:",
+          "status": "killed"
+        },
+        {
+          "id": "M11",
+          "file": "src/click/core.py",
+          "line": 1409,
+          "operator": "is_none_flip",
+          "original": "if param.name is None or not _is_active(param.name):",
+          "mutated": "if param.name is not None or not _is_active(param.name):",
+          "status": "killed"
+        },
+        {
+          "id": "M12",
+          "file": "src/click/core.py",
+          "line": 1409,
+          "operator": "or_to_and",
+          "original": "if param.name is None or not _is_active(param.name):",
+          "mutated": "if param.name is None and not _is_active(param.name):",
+          "status": "killed"
+        },
+        {
+          "id": "M13",
+          "file": "src/click/core.py",
+          "line": 1410,
+          "operator": "continue_to_break",
+          "original": "continue",
+          "mutated": "break",
+          "status": "killed"
+        },
+        {
+          "id": "M14",
+          "file": "src/click/core.py",
+          "line": 3070,
+          "operator": "is_none_flip",
+          "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
+          "mutated": "() if requires is not None else (requires,) if isinstance(requires, str) else tuple(requires)",
+          "status": "killed"
+        },
+        {
+          "id": "M15",
+          "file": "src/click/core.py",
+          "line": 3074,
+          "operator": "is_none_flip",
+          "original": "if conflicts_with is None",
+          "mutated": "if conflicts_with is not None",
+          "status": "killed"
+        },
+        {
+          "id": "M16",
+          "file": "src/click/core.py",
+          "line": 3079,
+          "operator": "is_not_none_flip",
+          "original": "if self.name is not None and (",
+          "mutated": "if self.name is None and (",
+          "status": "killed"
+        },
+        {
+          "id": "M17",
+          "file": "src/click/core.py",
+          "line": 3079,
+          "operator": "and_to_or",
+          "original": "if self.name is not None and (",
+          "mutated": "if self.name is not None or (",
+          "status": "killed"
+        },
+        {
+          "id": "M18",
+          "file": "src/click/core.py",
+          "line": 3080,
+          "operator": "in_to_not_in",
+          "original": "self.name in self.requires or self.name in self.conflicts_with",
+          "mutated": "self.name not in self.requires or self.name in self.conflicts_with",
+          "status": "killed"
+        },
+        {
+          "id": "M19",
+          "file": "src/click/core.py",
+          "line": 3080,
+          "operator": "or_to_and",
+          "original": "self.name in self.requires or self.name in self.conflicts_with",
+          "mutated": "self.name in self.requires and self.name in self.conflicts_with",
+          "status": "killed"
+        },
+        {
+          "id": "M20",
+          "file": "src/click/core.py",
+          "line": 3083,
+          "operator": "in_to_not_in",
+          "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
+          "mutated": "f\"Option {self.name!r} cannot reference itself not in requires or conflicts_with.\"",
+          "status": "killed"
+        },
+        {
+          "id": "M21",
+          "file": "src/click/core.py",
+          "line": 3083,
+          "operator": "or_to_and",
+          "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
+          "mutated": "f\"Option {self.name!r} cannot reference itself in requires and conflicts_with.\"",
+          "status": "killed"
+        }
+      ],
+      "pass": true
+    },
+    "G5": {
+      "gate": "G5",
+      "solvers": {
+        "solver_a": {
+          "model": "gemini-3.5-flash-lite",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 24,
+          "f2p_total": 24,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        },
+        "solver_b": {
+          "model": "gemini-3-flash",
+          "applied": true,
+          "reward": 1.0,
+          "f2p_passed": 24,
+          "f2p_total": 24,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1990,
+          "p2p_total": 1990,
+          "classification": "pass"
+        }
+      },
+      "shared_f2p_failures": [],
+      "pass": true
+    },
+    "G6": {
+      "gate": "G6",
+      "scores": {
+        "idiomaticity": 5,
+        "clarity": 5,
+        "scope": 5,
+        "non_triviality": 5,
+        "distinctiveness": 5
+      },
+      "average": 5.0,
+      "min_score": 5,
+      "pass": true
+    }
+  },
+  "all_passed": true
+}

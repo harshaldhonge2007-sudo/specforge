@@ -1,0 +1,89 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index e1315f2..3205c98 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -232,6 +235,13 @@ def prompt(
+ 
+     """
+ 
++    if max_attempts is not None and (
++        isinstance(max_attempts, bool)
++        or not isinstance(max_attempts, int)
++        or max_attempts < 1
++    ):
++        raise ValueError("'max_attempts' must be a positive integer or None.")
++
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+         try:
+@@ -257,22 +267,35 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    attempts = 0
++
++    def _check_exhausted() -> None:
++        nonlocal attempts
++        attempts += 1
++        if max_attempts is not None and attempts >= max_attempts:
++            raise UsageError(f"Maximum number of attempts ({max_attempts}) exceeded.")
++
+     while True:
++        empty_exhausted = False
+         while True:
+             value = prompt_func(prompt)
+             if value:
+                 break
+             elif default is not None:
+-                # Defaults of any type are accepted and round trip through
+-                # value_proc like typed input, so the annotation is only
+-                # accurate for typed input.
+                 value = t.cast("str", default)
+                 break
++            elif max_attempts is not None:
++                _check_exhausted()
++                empty_exhausted = True
++                break
++        if empty_exhausted:
++            continue
+         try:
+             result = value_proc(value)
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
++            _check_exhausted()
+             continue
+         if not confirmation_prompt:
+             return result
+@@ -284,6 +307,7 @@ def prompt(
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        _check_exhausted()
+ 
+ 
+ def confirm(

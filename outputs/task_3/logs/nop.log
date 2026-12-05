@@ -1,0 +1,557 @@
+..................................................................................................................................................................................................................................x................................................................. [ 14%]
+.................................................................................................................................................................................................................................................................................................... [ 28%]
+.....................................FFFFFFFFFFFFFFFFFFFFFFFFFFF.................................................................................................................................................................................................................................... [ 42%]
+.................................................................................................................................................................................................................................................................................................... [ 57%]
+.................................................................................................................................................................................................................................................................................................... [ 71%]
+................................................sssssssssssssssssssss..................ss........................................................................................................................................................................................................... [ 85%]
+...............s................................................s..................................................................................................................................................................................................................................  [100%]
+================================================================================================================================================= FAILURES =================================================================================================================================================
+___________________________________________________________________________________________________________________________________ test_r1_signature_and_module_export ____________________________________________________________________________________________________________________________________
+
+    def test_r1_signature_and_module_export():  # R1
+        import click
+        import click.termui
+    
+        assert click.prompt is click.termui.prompt
+        sig = inspect.signature(click.prompt)
+>       assert "max_attempts" in sig.parameters
+E       assert 'max_attempts' in mappingproxy(OrderedDict({'text': <Parameter "text: 'str'">, 'default': <Parameter "default: 'V | str | None' = None">...| str' = True">, 'err': <Parameter "err: 'bool' = False">, 'show_choices': <Parameter "show_choices: 'bool' = True">}))
+E        +  where mappingproxy(OrderedDict({'text': <Parameter "text: 'str'">, 'default': <Parameter "default: 'V | str | None' = None">...| str' = True">, 'err': <Parameter "err: 'bool' = False">, 'show_choices': <Parameter "show_choices: 'bool' = True">})) = <Signature (text: 'str', default: 'V | str | None' = None, hide_input: 'bool' = False, confirmation_prompt: 'bool | st...ompt_suffix: 'str' = ': ', show_default: 'bool | str' = True, err: 'bool' = False, show_choices: 'bool' = True) -> 'V'>.parameters
+
+tests/test_feature.py:14: AssertionError
+______________________________________________________________________________________________________________________________ test_r1_default_none_allows_unbounded_retries _______________________________________________________________________________________________________________________________
+
+    def test_r1_default_none_allows_unbounded_retries():  # R1
+        import click
+        from click.testing import CliRunner
+    
+        runner = CliRunner()
+        many_invalid_then_valid = "a\nb\nc\nd\ne\nf\n42\n"
+    
+        with runner.isolation(input=many_invalid_then_valid):
+            assert click.prompt("Value", type=int) == 42
+    
+        with runner.isolation(input=many_invalid_then_valid):
+>           assert click.prompt("Value", type=int, max_attempts=None) == 42
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:30: TypeError
+______________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[0] ______________________________________________________________________________________________________________________
+
+bad_value = 0, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b64b540>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+_____________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[-1] ______________________________________________________________________________________________________________________
+
+bad_value = -1, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5b7850>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+_____________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[-10] _____________________________________________________________________________________________________________________
+
+bad_value = -10, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5b40c0>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+____________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[True] _____________________________________________________________________________________________________________________
+
+bad_value = True, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5b79a0>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+____________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[False] ____________________________________________________________________________________________________________________
+
+bad_value = False, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5b6f20>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+_____________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[1.5] _____________________________________________________________________________________________________________________
+
+bad_value = 1.5, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5b4c20>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+______________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[3] ______________________________________________________________________________________________________________________
+
+bad_value = '3', monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b5b5780>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+_________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[bad_value7] __________________________________________________________________________________________________________________
+
+bad_value = [], monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b896ac0>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+_________________________________________________________________________________________________________________ test_r2_invalid_max_attempts_raises_value_error_immediately[bad_value8] __________________________________________________________________________________________________________________
+
+bad_value = {}, monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b6735b0>
+
+    @pytest.mark.parametrize("bad_value", [0, -1, -10, True, False, 1.5, "3", [], {}])
+    def test_r2_invalid_max_attempts_raises_value_error_immediately(bad_value, monkeypatch):  # R2
+        import click
+        import click.termui
+    
+        def fail_if_called(prompt: str) -> str:
+            raise AssertionError("Input should not be read when max_attempts is invalid")
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fail_if_called)
+        monkeypatch.setattr(click.termui, "hidden_prompt_func", fail_if_called)
+    
+        with pytest.raises(ValueError) as exc_info:
+>           click.prompt("Enter value", max_attempts=bad_value)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:45: TypeError
+____________________________________________________________________________________________________________________________ test_r3_single_attempt_failure_raises_usage_error _____________________________________________________________________________________________________________________________
+
+    def test_r3_single_attempt_failure_raises_usage_error():  # R3
+        import click
+        from click.testing import CliRunner
+    
+        runner = CliRunner()
+        with runner.isolation(input="not_an_int\n99\n"):
+            with pytest.raises(click.UsageError) as exc_info:
+>               click.prompt("Number", type=int, max_attempts=1)
+E               TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:57: TypeError
+_____________________________________________________________________________________________________________________________ test_r3_exact_n_attempts_prompts_at_most_n_times _____________________________________________________________________________________________________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b671d30>
+
+    def test_r3_exact_n_attempts_prompts_at_most_n_times(monkeypatch):  # R3
+        import click
+        import click.termui
+    
+        prompts_seen: list[str] = []
+        answers = iter(["bad1", "bad2", "bad3", "42"])
+    
+        def fake_prompt(text: str) -> str:
+            prompts_seen.append(text)
+            return next(answers)
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", fake_prompt)
+    
+        with pytest.raises(click.UsageError) as exc_info:
+>           click.prompt("Age", type=int, max_attempts=3)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:76: TypeError
+__________________________________________________________________________________________________________________________ test_r4_value_proc_failure_echoes_error_before_raising __________________________________________________________________________________________________________________________
+
+    def test_r4_value_proc_failure_echoes_error_before_raising():  # R4
+        import click
+        from click.testing import CliRunner
+    
+        def parse_code(raw: str) -> str:
+            if not raw.startswith("OK-"):
+                raise click.UsageError("Code must start with 'OK-'.")
+            return raw
+    
+        @click.command()
+        def cli() -> None:
+            click.prompt("Code", value_proc=parse_code, max_attempts=2)
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, input="bad1\nbad2\nOK-123\n")
+    
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature.py:98: AssertionError
+___________________________________________________________________________________________________________________________ test_r4_err_flag_routes_conversion_errors_to_stderr ____________________________________________________________________________________________________________________________
+
+    def test_r4_err_flag_routes_conversion_errors_to_stderr():  # R4
+        import click
+        from click.testing import CliRunner
+    
+        def parse_even(raw: str) -> int:
+            try:
+                num = int(raw)
+            except ValueError as exc:
+                raise click.UsageError("Not an integer.") from exc
+            if num % 2 != 0:
+                raise click.UsageError("Must be even.")
+            return num
+    
+        @click.command()
+        @click.option("--to-err", is_flag=True)
+        def cli(to_err: bool) -> None:
+            val = click.prompt("Even", value_proc=parse_even, err=to_err, max_attempts=3)
+            click.echo(f"RESULT={val}")
+    
+        runner = CliRunner()
+    
+        res_stdout = runner.invoke(cli, [], input="3\n4\n")
+>       assert res_stdout.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature.py:127: AssertionError
+________________________________________________________________________________________________________________________ test_r4_hide_input_masks_entered_value_on_failed_attempts _________________________________________________________________________________________________________________________
+
+    def test_r4_hide_input_masks_entered_value_on_failed_attempts():  # R4
+        import click
+        from click.testing import CliRunner
+    
+        def validate_token(raw: str) -> str:
+            if len(raw) < 12:
+                raise click.UsageError("Token too short.")
+            return raw
+    
+        @click.command()
+        def cli() -> None:
+            click.prompt(
+                "Secret",
+                hide_input=True,
+                value_proc=validate_token,
+                max_attempts=2,
+            )
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, input="secret1\nsecret2\nvalid_long_secret\n")
+    
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature.py:160: AssertionError
+_________________________________________________________________________________________________________________________ test_r5_confirmation_mismatch_counts_toward_max_attempts _________________________________________________________________________________________________________________________
+
+    def test_r5_confirmation_mismatch_counts_toward_max_attempts():  # R5
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        def cli() -> None:
+            click.prompt("Passphrase", confirmation_prompt=True, max_attempts=2)
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, input="alpha\nbeta\ngamma\ndelta\nsame\nsame\n")
+    
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature.py:178: AssertionError
+______________________________________________________________________________________________________________________ test_r5_confirmation_mismatch_respects_err_and_mixed_failures _______________________________________________________________________________________________________________________
+
+    def test_r5_confirmation_mismatch_respects_err_and_mixed_failures():  # R5, R4
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        def cli() -> None:
+            click.prompt(
+                "Pin",
+                type=int,
+                confirmation_prompt="Repeat Pin",
+                err=True,
+                max_attempts=2,
+            )
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, input="not_a_pin\n1234\n9999\n1234\n1234\n")
+    
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature.py:202: AssertionError
+_______________________________________________________________________________________________________________________ test_r6_empty_input_without_default_counts_as_failed_attempt _______________________________________________________________________________________________________________________
+
+    def test_r6_empty_input_without_default_counts_as_failed_attempt():  # R6
+        import click
+        from click.testing import CliRunner
+    
+        runner = CliRunner()
+        with runner.isolation(input="\n\n\nshould_not_be_reached\n"):
+            with pytest.raises(click.UsageError) as exc_info:
+>               click.prompt("Username", default=None, max_attempts=3)
+E               TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:216: TypeError
+____________________________________________________________________________________________________________________________ test_r6_empty_input_recovery_and_non_none_default _____________________________________________________________________________________________________________________________
+
+    def test_r6_empty_input_recovery_and_non_none_default():  # R6, R7
+        import click
+        from click.testing import CliRunner
+    
+        runner = CliRunner()
+        with runner.isolation(input="\n\nalice\n"):
+>           assert click.prompt("Username", default=None, max_attempts=3) == "alice"
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:227: TypeError
+______________________________________________________________________________________________________________________ test_r7_valid_input_on_kth_attempt_returns_converted_value[1] _______________________________________________________________________________________________________________________
+
+attempt_idx = 1
+
+    @pytest.mark.parametrize("attempt_idx", [1, 2, 3])
+    def test_r7_valid_input_on_kth_attempt_returns_converted_value(attempt_idx):  # R7
+        import click
+        from click.testing import CliRunner
+    
+        lines = ["invalid"] * (attempt_idx - 1) + ["256"]
+        runner = CliRunner()
+        with runner.isolation(input="\n".join(lines) + "\n"):
+>           result = click.prompt("Port", type=int, max_attempts=3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:241: TypeError
+______________________________________________________________________________________________________________________ test_r7_valid_input_on_kth_attempt_returns_converted_value[2] _______________________________________________________________________________________________________________________
+
+attempt_idx = 2
+
+    @pytest.mark.parametrize("attempt_idx", [1, 2, 3])
+    def test_r7_valid_input_on_kth_attempt_returns_converted_value(attempt_idx):  # R7
+        import click
+        from click.testing import CliRunner
+    
+        lines = ["invalid"] * (attempt_idx - 1) + ["256"]
+        runner = CliRunner()
+        with runner.isolation(input="\n".join(lines) + "\n"):
+>           result = click.prompt("Port", type=int, max_attempts=3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:241: TypeError
+______________________________________________________________________________________________________________________ test_r7_valid_input_on_kth_attempt_returns_converted_value[3] _______________________________________________________________________________________________________________________
+
+attempt_idx = 3
+
+    @pytest.mark.parametrize("attempt_idx", [1, 2, 3])
+    def test_r7_valid_input_on_kth_attempt_returns_converted_value(attempt_idx):  # R7
+        import click
+        from click.testing import CliRunner
+    
+        lines = ["invalid"] * (attempt_idx - 1) + ["256"]
+        runner = CliRunner()
+        with runner.isolation(input="\n".join(lines) + "\n"):
+>           result = click.prompt("Port", type=int, max_attempts=3)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:241: TypeError
+___________________________________________________________________________________________________________________________ test_r7_valid_confirmation_on_final_attempt_succeeds ___________________________________________________________________________________________________________________________
+
+    def test_r7_valid_confirmation_on_final_attempt_succeeds():  # R7, R5
+        import click
+        from click.testing import CliRunner
+    
+        runner = CliRunner()
+        # Attempt 1: bad int; Attempt 2: confirmation mismatch; Attempt 3: matching ints.
+        user_input = "nope\n10\n20\n77\n77\n"
+        with runner.isolation(input=user_input):
+>           value = click.prompt(
+                "Code",
+                type=int,
+                confirmation_prompt=True,
+                max_attempts=3,
+            )
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:255: TypeError
+_______________________________________________________________________________________________________________________________ test_r8_eof_before_max_attempts_raises_abort _______________________________________________________________________________________________________________________________
+
+    def test_r8_eof_before_max_attempts_raises_abort():  # R8
+        import click
+        from click.testing import CliRunner
+    
+        runner = CliRunner()
+        with runner.isolation(input=""):
+            with pytest.raises(click.Abort):
+>               click.prompt("Name", max_attempts=3)
+E               TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:273: TypeError
+_______________________________________________________________________________________________________________________ test_r8_keyboard_interrupt_before_max_attempts_raises_abort ________________________________________________________________________________________________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b4b5e80>
+
+    def test_r8_keyboard_interrupt_before_max_attempts_raises_abort(monkeypatch):  # R8
+        import click
+        import click.termui
+    
+        calls = 0
+    
+        def interrupting_prompt(text: str) -> str:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                return "invalid_int"
+            raise KeyboardInterrupt()
+    
+        monkeypatch.setattr(click.termui, "visible_prompt_func", interrupting_prompt)
+    
+        with pytest.raises(click.Abort):
+>           click.prompt("Count", type=int, max_attempts=3)
+E           TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+
+tests/test_feature.py:296: TypeError
+________________________________________________________________________________________________________________________ test_r8_clirunner_command_exits_code_2_with_error_message _________________________________________________________________________________________________________________________
+
+    def test_r8_clirunner_command_exits_code_2_with_error_message():  # R8, R3
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        def cli() -> None:
+            val = click.prompt("Retries", type=int, max_attempts=2)
+            click.echo(f"Got {val}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, input="first_bad\nsecond_bad\n")
+    
+>       assert result.exit_code == 2
+E       assert 1 == 2
+E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argument 'max_attempts'")>.exit_code
+
+tests/test_feature.py:313: AssertionError
+========================================================================================================================================= short test summary info ==========================================================================================================================================
+FAILED tests/test_feature.py::test_r1_signature_and_module_export - assert 'max_attempts' in mappingproxy(OrderedDict({'text': <Parameter "text: 'str'">, 'default': <Parameter "default: 'V | str | None' = None">...| str' = True">, 'err': <Parameter "err: 'bool' = False">, 'show_choices': <Paramet...
+FAILED tests/test_feature.py::test_r1_default_none_allows_unbounded_retries - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[0] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-1] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[True] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[False] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[3] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[bad_value7] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[bad_value8] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r3_single_attempt_failure_raises_usage_error - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r4_value_proc_failure_echoes_error_before_raising - assert 1 == 2
+FAILED tests/test_feature.py::test_r4_err_flag_routes_conversion_errors_to_stderr - assert 1 == 0
+FAILED tests/test_feature.py::test_r4_hide_input_masks_entered_value_on_failed_attempts - assert 1 == 2
+FAILED tests/test_feature.py::test_r5_confirmation_mismatch_counts_toward_max_attempts - assert 1 == 2
+FAILED tests/test_feature.py::test_r5_confirmation_mismatch_respects_err_and_mixed_failures - assert 1 == 2
+FAILED tests/test_feature.py::test_r6_empty_input_without_default_counts_as_failed_attempt - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r7_valid_input_on_kth_attempt_returns_converted_value[1] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r7_valid_input_on_kth_attempt_returns_converted_value[2] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r7_valid_input_on_kth_attempt_returns_converted_value[3] - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r7_valid_confirmation_on_final_attempt_succeeds - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r8_eof_before_max_attempts_raises_abort - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r8_keyboard_interrupt_before_max_attempts_raises_abort - TypeError: prompt() got an unexpected keyword argument 'max_attempts'
+FAILED tests/test_feature.py::test_r8_clirunner_command_exits_code_2_with_error_message - assert 1 == 2
+27 failed, 1990 passed, 25 skipped, 31000 deselected, 1 xfailed in 2.63s

@@ -1,0 +1,221 @@
+{
+  "gate": "G4",
+  "mutants_total": 21,
+  "killed": 19,
+  "survived": 2,
+  "kill_rate": 0.9048,
+  "kill_pct": "90.5%",
+  "threshold": 0.85,
+  "survivors": [
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1397,
+      "operator": "and_to_or",
+      "original": "if isinstance(p, Option) and p.opts:",
+      "mutated": "if isinstance(p, Option) or p.opts:",
+      "status": "survived"
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 1403,
+      "operator": "continue_to_break",
+      "original": "continue",
+      "mutated": "break",
+      "status": "survived"
+    }
+  ],
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/core.py",
+      "line": 1390,
+      "operator": "is_not_none_flip",
+      "original": "params_by_name = {p.name: p for p in all_params if p.name is not None}",
+      "mutated": "params_by_name = {p.name: p for p in all_params if p.name is None}",
+      "status": "killed"
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
+      "line": 1394,
+      "operator": "lt_to_lte",
+      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+      "mutated": "return src is not None and src <= ParameterSource.DEFAULT_MAP",
+      "status": "killed"
+    },
+    {
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 1394,
+      "operator": "is_not_none_flip",
+      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+      "mutated": "return src is None and src < ParameterSource.DEFAULT_MAP",
+      "status": "killed"
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 1394,
+      "operator": "and_to_or",
+      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+      "mutated": "return src is not None or src < ParameterSource.DEFAULT_MAP",
+      "status": "killed"
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 1394,
+      "operator": "return_to_none",
+      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+      "mutated": "return None",
+      "status": "killed"
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1397,
+      "operator": "and_to_or",
+      "original": "if isinstance(p, Option) and p.opts:",
+      "mutated": "if isinstance(p, Option) or p.opts:",
+      "status": "survived"
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 1398,
+      "operator": "return_to_none",
+      "original": "return p.opts[0]",
+      "mutated": "return None",
+      "status": "killed"
+    },
+    {
+      "id": "M08",
+      "file": "src/click/core.py",
+      "line": 1399,
+      "operator": "return_to_none",
+      "original": "return fallback",
+      "mutated": "return None",
+      "status": "killed"
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 1403,
+      "operator": "continue_to_break",
+      "original": "continue",
+      "mutated": "break",
+      "status": "survived"
+    },
+    {
+      "id": "M10",
+      "file": "src/click/core.py",
+      "line": 1405,
+      "operator": "not_in_to_in",
+      "original": "if target not in params_by_name:",
+      "mutated": "if target in params_by_name:",
+      "status": "killed"
+    },
+    {
+      "id": "M11",
+      "file": "src/click/core.py",
+      "line": 1409,
+      "operator": "is_none_flip",
+      "original": "if param.name is None or not _is_active(param.name):",
+      "mutated": "if param.name is not None or not _is_active(param.name):",
+      "status": "killed"
+    },
+    {
+      "id": "M12",
+      "file": "src/click/core.py",
+      "line": 1409,
+      "operator": "or_to_and",
+      "original": "if param.name is None or not _is_active(param.name):",
+      "mutated": "if param.name is None and not _is_active(param.name):",
+      "status": "killed"
+    },
+    {
+      "id": "M13",
+      "file": "src/click/core.py",
+      "line": 1410,
+      "operator": "continue_to_break",
+      "original": "continue",
+      "mutated": "break",
+      "status": "killed"
+    },
+    {
+      "id": "M14",
+      "file": "src/click/core.py",
+      "line": 3070,
+      "operator": "is_none_flip",
+      "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
+      "mutated": "() if requires is not None else (requires,) if isinstance(requires, str) else tuple(requires)",
+      "status": "killed"
+    },
+    {
+      "id": "M15",
+      "file": "src/click/core.py",
+      "line": 3074,
+      "operator": "is_none_flip",
+      "original": "if conflicts_with is None",
+      "mutated": "if conflicts_with is not None",
+      "status": "killed"
+    },
+    {
+      "id": "M16",
+      "file": "src/click/core.py",
+      "line": 3079,
+      "operator": "is_not_none_flip",
+      "original": "if self.name is not None and (",
+      "mutated": "if self.name is None and (",
+      "status": "killed"
+    },
+    {
+      "id": "M17",
+      "file": "src/click/core.py",
+      "line": 3079,
+      "operator": "and_to_or",
+      "original": "if self.name is not None and (",
+      "mutated": "if self.name is not None or (",
+      "status": "killed"
+    },
+    {
+      "id": "M18",
+      "file": "src/click/core.py",
+      "line": 3080,
+      "operator": "in_to_not_in",
+      "original": "self.name in self.requires or self.name in self.conflicts_with",
+      "mutated": "self.name not in self.requires or self.name in self.conflicts_with",
+      "status": "killed"
+    },
+    {
+      "id": "M19",
+      "file": "src/click/core.py",
+      "line": 3080,
+      "operator": "or_to_and",
+      "original": "self.name in self.requires or self.name in self.conflicts_with",
+      "mutated": "self.name in self.requires and self.name in self.conflicts_with",
+      "status": "killed"
+    },
+    {
+      "id": "M20",
+      "file": "src/click/core.py",
+      "line": 3083,
+      "operator": "in_to_not_in",
+      "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
+      "mutated": "f\"Option {self.name!r} cannot reference itself not in requires or conflicts_with.\"",
+      "status": "killed"
+    },
+    {
+      "id": "M21",
+      "file": "src/click/core.py",
+      "line": 3083,
+      "operator": "or_to_and",
+      "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
+      "mutated": "f\"Option {self.name!r} cannot reference itself in requires and conflicts_with.\"",
+      "status": "killed"
+    }
+  ],
+  "pass": true
+}

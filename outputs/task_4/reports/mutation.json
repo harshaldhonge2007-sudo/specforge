@@ -1,0 +1,85 @@
+{
+  "gate": "G4",
+  "mutants_total": 8,
+  "killed": 8,
+  "survived": 0,
+  "kill_rate": 1.0,
+  "kill_pct": "100.0%",
+  "threshold": 0.85,
+  "survivors": [],
+  "mutants": [
+    {
+      "id": "M01",
+      "file": "src/click/core.py",
+      "line": 1303,
+      "operator": "is_none_flip",
+      "original": "if group is None:",
+      "mutated": "if group is not None:",
+      "status": "killed"
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
+      "line": 3038,
+      "operator": "and_to_or",
+      "original": "if isinstance(help_group, str) and not help_group.strip():",
+      "mutated": "if isinstance(help_group, str) or not help_group.strip():",
+      "status": "killed"
+    },
+    {
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 3038,
+      "operator": "not_strip_flip",
+      "original": "if isinstance(help_group, str) and not help_group.strip():",
+      "mutated": "if isinstance(help_group, str) and bool(help_group.strip()):",
+      "status": "killed"
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 3039,
+      "operator": "or_to_and",
+      "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
+      "mutated": "raise ValueError(\"'help_group' must be a non-empty string and None.\")",
+      "status": "killed"
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 3039,
+      "operator": "error_msg_mut",
+      "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
+      "mutated": "raise ValueError(\"mutated_error\")",
+      "status": "killed"
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 3206,
+      "operator": "is_not_none_flip",
+      "original": "if self.help_group is not None:",
+      "mutated": "if self.help_group is None:",
+      "status": "killed"
+    },
+    {
+      "id": "M07",
+      "file": "src/click/formatting.py",
+      "line": 308,
+      "operator": "col_max_const",
+      "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
+      "mutated": "self.write_dl(row_list, col_max=1, col_spacing=col_spacing)",
+      "status": "killed"
+    },
+    {
+      "id": "M08",
+      "file": "src/click/formatting.py",
+      "line": 308,
+      "operator": "col_spacing_const",
+      "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
+      "mutated": "self.write_dl(row_list, col_max=col_max, col_spacing=0)",
+      "status": "killed"
+    }
+  ],
+  "pass": true
+}

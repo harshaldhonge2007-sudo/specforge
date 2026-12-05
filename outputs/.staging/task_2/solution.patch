@@ -1,0 +1,93 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..2a11534 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1385,6 +1385,45 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            all_params = self.get_params(ctx)
++            params_by_name = {p.name: p for p in all_params if p.name is not None}
++
++            def _is_active(pname: str) -> bool:
++                src = ctx.get_parameter_source(pname)
++                return src is not None and src < ParameterSource.DEFAULT_MAP
++
++            def _display_opt(p: Parameter | None, fallback: str) -> str:
++                if isinstance(p, Option) and p.opts:
++                    return p.opts[0]
++                return fallback
++
++            for param in all_params:
++                if not isinstance(param, Option):
++                    continue
++                for target in (*param.conflicts_with, *param.requires):
++                    if target not in params_by_name:
++                        raise TypeError(
++                            f"Unknown parameter {target!r} referenced by option {param.name!r}."
++                        )
++                if param.name is None or not _is_active(param.name):
++                    continue
++                opt_label = _display_opt(param, param.name)
++                for other_name in param.conflicts_with:
++                    if _is_active(other_name):
++                        other_label = _display_opt(params_by_name.get(other_name), other_name)
++                        raise UsageError(
++                            f"Option '{opt_label}' cannot be used together with '{other_label}'.",
++                            ctx=ctx,
++                        )
++                for req_name in param.requires:
++                    if not _is_active(req_name):
++                        req_label = _display_opt(params_by_name.get(req_name), req_name)
++                        raise UsageError(
++                            f"Option '{opt_label}' requires '{req_label}' to also be provided.",
++                            ctx=ctx,
++                        )
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2967,6 +3006,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] | None = None,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -3025,6 +3066,22 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.requires: tuple[str, ...] = (
++            () if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)
++        )
++        self.conflicts_with: tuple[str, ...] = (
++            ()
++            if conflicts_with is None
++            else (conflicts_with,)
++            if isinstance(conflicts_with, str)
++            else tuple(conflicts_with)
++        )
++        if self.name is not None and (
++            self.name in self.requires or self.name in self.conflicts_with
++        ):
++            raise ValueError(
++                f"Option {self.name!r} cannot reference itself in requires or conflicts_with."
++            )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3190,6 +3247,10 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(
