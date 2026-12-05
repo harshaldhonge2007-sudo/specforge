@@ -1,0 +1,30 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..14271f2 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import contextlib
+ import io
++import json
+ import os
+ import pdb
+ import shlex
+@@ -309,6 +310,17 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def json(self, **kwargs: t.Any) -> t.Any:
++        """Parse the standard output as JSON and return the decoded Python value.
++
++        :param kwargs: Keyword arguments passed directly to :func:`json.loads`.
++
++        .. versionadded:: 8.5.0
++        """
++        if not self.stdout.strip():
++            raise ValueError("Cannot decode JSON from empty stdout.")
++        return json.loads(self.stdout, **kwargs)
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

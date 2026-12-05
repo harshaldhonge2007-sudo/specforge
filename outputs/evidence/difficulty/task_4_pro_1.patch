@@ -1,0 +1,136 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..9b17b6b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,15 +1294,28 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        default_heading = _("Options")
++        default_opts: list[tuple[str, str]] = []
++        grouped_opts: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            help_group = getattr(param, "help_group", None)
++            if help_group is None or help_group == default_heading:
++                default_opts.append(rv)
++            else:
++                grouped_opts.setdefault(help_group, []).append(rv)
+ 
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++        sections: list[tuple[str, cabc.Sequence[tuple[str, str]]]] = []
++        if default_opts:
++            sections.append((default_heading, default_opts))
++        sections.extend(grouped_opts.items())
++
++        if sections:
++            formatter.write_grouped_dl(sections)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the arguments that have a help record into the formatter."""
+@@ -2899,8 +2912,13 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: Group this option under a named section heading
++        in help output instead of the default ``"Options"`` section.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.5.0
++        Added the ``help_group`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2944,6 +2962,7 @@ class Option(Parameter):
+     count: bool
+     allow_from_autoenv: bool
+     help: str | None
++    help_group: str | None
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
+@@ -2967,8 +2986,12 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if isinstance(help_group, str) and not help_group.strip():
++            raise ValueError("'help_group' must be a non-empty string or None.")
++
+         if help:
+             help = inspect.cleandoc(help)
+ 
+@@ -3022,6 +3045,7 @@ class Option(Parameter):
+ 
+         self.allow_from_autoenv = allow_from_autoenv
+         self.help = help
++        self.help_group = help_group
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+@@ -3172,6 +3196,7 @@ class Option(Parameter):
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
+         .. versionchanged:: 8.5.0
++            Added ``help_group`` when set.
+             ``default`` and ``flag_value`` reflect the auto-derived values (``False``
+             for unset boolean-flag defaults, ``True`` for unset boolean-flag activation
+             values, etc.) when no explicit value was passed, matching what the function
+@@ -3190,6 +3215,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.help_group is not None:
++            info_dict["help_group"] = self.help_group
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..78142ff 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -270,6 +270,32 @@ class HelpFormatter:
+             else:
+                 self.write("\n")
+ 
++    def write_grouped_dl(
++        self,
++        sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]],
++        col_max: int = 30,
++        col_spacing: int = 2,
++    ) -> None:
++        """Writes multiple titled definition list sections into the buffer.
++
++        Each entry in ``sections`` is a ``(heading, rows)`` pair. Sections
++        with an empty ``rows`` sequence are skipped without opening a
++        section or writing a heading.
++
++        :param sections: a sequence of ``(heading, rows)`` pairs where each
++            ``rows`` sequence is passed to :meth:`write_dl`.
++        :param col_max: the maximum width of the first column.
++        :param col_spacing: the number of spaces between the first and
++                            second column.
++
++        .. versionadded:: 8.5.0
++        """
++        for heading, rows in sections:
++            if not rows:
++                continue
++            with self.section(heading):
++                self.write_dl(rows, col_max=col_max, col_spacing=col_spacing)
++
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,

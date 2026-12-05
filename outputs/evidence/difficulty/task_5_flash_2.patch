@@ -1,0 +1,42 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..2e110a7 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import contextlib
+ import io
++import json
+ import os
+ import pdb
+ import shlex
+@@ -309,6 +310,29 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def json(self, **kwargs: t.Any) -> t.Any:
++        """Parse :attr:`stdout` as JSON and return the decoded value.
++
++        Reads exclusively from :attr:`stdout` (ignoring :attr:`stderr`
++        and :attr:`output`), using :attr:`runner.charset` decoding,
++        regardless of :attr:`exit_code`.
++
++        :param kwargs: Additional keyword arguments passed directly to
++            :func:`json.loads`.
++        :raises ValueError: If :attr:`stdout` is empty or contains only
++            whitespace.
++        :raises json.JSONDecodeError: If :attr:`stdout` contains invalid
++            JSON.
++
++        .. versionadded:: 8.5.0
++        """
++        stdout = self.stdout
++
++        if not stdout.strip():
++            raise ValueError("Cannot decode JSON from empty stdout.")
++
++        return json.loads(stdout, **kwargs)
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

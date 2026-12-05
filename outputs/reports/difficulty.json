@@ -1,0 +1,630 @@
+{
+  "protocol": {
+    "sample_1_source": "Recorded G5 cassettes (08_blind_solver_a for flash-lite, 08_blind_solver_b for flash)",
+    "additional_samples": "Fresh blind-solver runs inside isolated /tmp/sf_diff_* Click 8.5.0 worktrees",
+    "evaluator": "specforge.validate.evaluate_patch_on_task (full F2P + P2P suite)"
+  },
+  "model_summary": {
+    "gemini-3.5-flash-lite": {
+      "total_trials": 15,
+      "passed": 12,
+      "mean_pass_at_1": 0.8
+    },
+    "gemini-3-flash": {
+      "total_trials": 15,
+      "passed": 15,
+      "mean_pass_at_1": 1.0
+    },
+    "gemini-4-pro": {
+      "total_trials": 5,
+      "passed": 5,
+      "mean_pass_at_1": 1.0
+    }
+  },
+  "tasks": {
+    "task_1": {
+      "per_model": {
+        "gemini-3.5-flash-lite": {
+          "k_samples": 3,
+          "passed": 2,
+          "pass_at_1": 0.6667,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "lite_1",
+              "applied": false,
+              "passed": false,
+              "reward": 0.0,
+              "f2p": "0/?",
+              "p2p": "0/?",
+              "f2p_failed_ids": [],
+              "error": "Command '['git', 'apply', '--whitespace=nowarn', '/Users/harshaldhonge/Documents/InnoData/outputs/evidence/difficulty/task_1_lite_1.patch']' returned non-zero exit status 128.",
+              "diff_lines": 106,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "26/26",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 114,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "26/26",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 127,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-3-flash": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "flash_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "26/26",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 110,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "26/26",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 103,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "26/26",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 106,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-4-pro": {
+          "k_samples": 1,
+          "passed": 1,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "pro_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "26/26",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 107,
+              "untracked_in_src": []
+            }
+          ]
+        }
+      },
+      "total_samples": 7,
+      "total_passed": 6,
+      "overall_pass_at_1": 0.8571,
+      "difficulty_tier": "easy_to_moderate (most samples pass; occasional edge-case or formatting miss)"
+    },
+    "task_2": {
+      "per_model": {
+        "gemini-3.5-flash-lite": {
+          "k_samples": 3,
+          "passed": 2,
+          "pass_at_1": 0.6667,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "lite_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "24/24",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 96,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_2",
+              "applied": true,
+              "passed": false,
+              "reward": 0.0,
+              "f2p": "24/24",
+              "p2p": "1983/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 97,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "24/24",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 84,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-3-flash": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "flash_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "24/24",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 157,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "24/24",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 157,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "24/24",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 174,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-4-pro": {
+          "k_samples": 1,
+          "passed": 1,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "pro_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "24/24",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 171,
+              "untracked_in_src": []
+            }
+          ]
+        }
+      },
+      "total_samples": 7,
+      "total_passed": 6,
+      "overall_pass_at_1": 0.8571,
+      "difficulty_tier": "easy_to_moderate (most samples pass; occasional edge-case or formatting miss)"
+    },
+    "task_3": {
+      "per_model": {
+        "gemini-3.5-flash-lite": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "lite_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 110,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 91,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 96,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-3-flash": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "flash_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 98,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 98,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 96,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-4-pro": {
+          "k_samples": 1,
+          "passed": 1,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "pro_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "27/27",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 114,
+              "untracked_in_src": []
+            }
+          ]
+        }
+      },
+      "total_samples": 7,
+      "total_passed": 7,
+      "overall_pass_at_1": 1.0,
+      "difficulty_tier": "easy_well_specified (100% pass@1 across all models)"
+    },
+    "task_4": {
+      "per_model": {
+        "gemini-3.5-flash-lite": {
+          "k_samples": 3,
+          "passed": 2,
+          "pass_at_1": 0.6667,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "lite_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "25/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 94,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "25/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 112,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_3",
+              "applied": true,
+              "passed": false,
+              "reward": 0.08,
+              "f2p": "2/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [
+                "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]",
+                "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[\\t\\n]",
+                "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[]",
+                "tests/test_feature.py::test_r1_option_decorator_forwards_help_group",
+                "tests/test_feature.py::test_r1_option_help_group_default_none",
+                "tests/test_feature.py::test_r1_option_help_group_stores_string",
+                "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[   ]",
+                "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[ \\t\\r\\n ]",
+                "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[ ]",
+                "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[\\n]",
+                "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[\\t]",
+                "tests/test_feature.py::test_r1_option_rejects_empty_or_whitespace_help_group[]",
+                "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title",
+                "tests/test_feature.py::test_r3_custom_parameter_without_help_group_uses_options_section",
+                "tests/test_feature.py::test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order",
+                "tests/test_feature.py::test_r4_options_section_rendered_first_when_grouped_declared_earlier",
+                "tests/test_feature.py::test_r5_all_hidden_named_group_heading_omitted",
+                "tests/test_feature.py::test_r5_hidden_options_excluded_from_ungrouped_and_named_groups",
+                "tests/test_feature.py::test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped",
+                "tests/test_feature.py::test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden",
+                "tests/test_feature.py::test_r7_group_omits_empty_options_and_renders_groups_before_commands",
+                "tests/test_feature.py::test_r7_group_renders_options_then_named_groups_then_commands",
+                "tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group"
+              ],
+              "error": null,
+              "diff_lines": 23,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-3-flash": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "flash_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "25/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 118,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "25/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 114,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "25/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 108,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-4-pro": {
+          "k_samples": 1,
+          "passed": 1,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "pro_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "25/25",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 136,
+              "untracked_in_src": []
+            }
+          ]
+        }
+      },
+      "total_samples": 7,
+      "total_passed": 6,
+      "overall_pass_at_1": 0.8571,
+      "difficulty_tier": "easy_to_moderate (most samples pass; occasional edge-case or formatting miss)"
+    },
+    "task_5": {
+      "per_model": {
+        "gemini-3.5-flash-lite": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "lite_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 25,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 30,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "lite_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 28,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-3-flash": {
+          "k_samples": 3,
+          "passed": 3,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "flash_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 35,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_2",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 42,
+              "untracked_in_src": []
+            },
+            {
+              "tag": "flash_3",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 38,
+              "untracked_in_src": []
+            }
+          ]
+        },
+        "gemini-4-pro": {
+          "k_samples": 1,
+          "passed": 1,
+          "pass_at_1": 1.0,
+          "pass_at_k": 1.0,
+          "samples": [
+            {
+              "tag": "pro_1",
+              "applied": true,
+              "passed": true,
+              "reward": 1.0,
+              "f2p": "32/32",
+              "p2p": "1991/1991",
+              "f2p_failed_ids": [],
+              "error": null,
+              "diff_lines": 39,
+              "untracked_in_src": []
+            }
+          ]
+        }
+      },
+      "total_samples": 7,
+      "total_passed": 7,
+      "overall_pass_at_1": 1.0,
+      "difficulty_tier": "easy_well_specified (100% pass@1 across all models)"
+    }
+  }
+}

@@ -1,0 +1,98 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index e1315f2..21bf0b6 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_attempts: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +208,12 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param max_attempts: Maximum number of prompt attempts before raising
++        :exc:`UsageError`. If ``None`` (the default), retry until valid
++        input is provided or aborted.
++
++    .. versionadded:: 8.5.0
++        Added the ``max_attempts`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -231,6 +240,12 @@ def prompt(
+         Added the `err` parameter.
+ 
+     """
++    if max_attempts is not None and (
++        isinstance(max_attempts, bool)
++        or not isinstance(max_attempts, int)
++        or max_attempts < 1
++    ):
++        raise ValueError("'max_attempts' must be a positive integer or None.")
+ 
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+@@ -257,6 +272,20 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    failed_attempts = 0
++
++    def _record_failed_attempt() -> None:
++        nonlocal failed_attempts
++        if max_attempts is None:
++            return
++        failed_attempts += 1
++        if failed_attempts >= max_attempts:
++            raise UsageError(
++                _("Maximum number of attempts ({max_attempts}) exceeded.").format(
++                    max_attempts=max_attempts
++                )
++            )
++
+     while True:
+         while True:
+             value = prompt_func(prompt)
+@@ -268,11 +297,14 @@ def prompt(
+                 # accurate for typed input.
+                 value = t.cast("str", default)
+                 break
++            else:
++                _record_failed_attempt()
+         try:
+             result = value_proc(value)
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
++            _record_failed_attempt()
+             continue
+         if not confirmation_prompt:
+             return result
+@@ -284,6 +316,7 @@ def prompt(
+         if value == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
++        _record_failed_attempt()
+ 
+ 
+ def confirm(

@@ -1,0 +1,11 @@
+# Difficulty Calibration Summary
+
+- **gemini-3.5-flash-lite**: 12/15 passed (mean pass@1 = 0.8)
+- **gemini-3-flash**: 15/15 passed (mean pass@1 = 1.0)
+- **gemini-4-pro**: 5/5 passed (mean pass@1 = 1.0)
+
+- **task_1**: flash-lite 2/3 (0.6667), flash 3/3 (1.0), pro 1/1 (1.0) -> easy_to_moderate (most samples pass; occasional edge-case or formatting miss)
+- **task_2**: flash-lite 2/3 (0.6667), flash 3/3 (1.0), pro 1/1 (1.0) -> easy_to_moderate (most samples pass; occasional edge-case or formatting miss)
+- **task_3**: flash-lite 3/3 (1.0), flash 3/3 (1.0), pro 1/1 (1.0) -> easy_well_specified (100% pass@1 across all models)
+- **task_4**: flash-lite 2/3 (0.6667), flash 3/3 (1.0), pro 1/1 (1.0) -> easy_to_moderate (most samples pass; occasional edge-case or formatting miss)
+- **task_5**: flash-lite 3/3 (1.0), flash 3/3 (1.0), pro 1/1 (1.0) -> easy_well_specified (100% pass@1 across all models)

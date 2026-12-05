@@ -1,0 +1,112 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..ea17c8f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import collections
+ import collections.abc as cabc
+ import enum
+ import errno
+@@ -1294,15 +1295,32 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        sections: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
++        group_order: list[str] = []
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
+-
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++                group = getattr(param, "help_group", None)
++                if group is None:
++                    heading = _("Options")
++                else:
++                    heading = group
++                if heading not in sections:
++                    group_order.append(heading)
++                sections[heading].append(rv)
++
++        # Ensure "Options" is always rendered first if present.
++        default_heading = _("Options")
++        ordered_sections = []
++        if default_heading in group_order:
++            ordered_sections.append((default_heading, sections[default_heading]))
++        for heading in group_order:
++            if heading != default_heading:
++                ordered_sections.append((heading, sections[heading]))
++
++        if ordered_sections:
++            formatter.write_grouped_dl(ordered_sections)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the arguments that have a help record into the formatter."""
+@@ -2967,8 +2985,12 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if isinstance(help_group, str) and not help_group.strip():
++            raise ValueError("'help_group' must be a non-empty string or None.")
++
+         if help:
+             help = inspect.cleandoc(help)
+ 
+@@ -3025,6 +3047,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.help_group = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3190,6 +3213,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.help_group is not None:
++            info_dict["help_group"] = self.help_group
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..09f9c83 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -285,6 +285,27 @@ class HelpFormatter:
+         finally:
+             self.dedent()
+ 
++    def write_grouped_dl(
++        self,
++        sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]],
++        col_max: int = 30,
++        col_spacing: int = 2,
++    ) -> None:
++        """Writes grouped definition lists into the buffer under named sections.
++
++        :param sections: a sequence of (heading, rows) pairs.
++        :param col_max: the maximum width of the first column.
++        :param col_spacing: the number of spaces between columns.
++
++        .. versionadded:: 8.5.0
++        """
++        for heading, rows in sections:
++            rows = list(rows)
++            if not rows:
++                continue
++            with self.section(heading):
++                self.write_dl(rows, col_max=col_max, col_spacing=col_spacing)
++
+     @contextmanager
+     def indentation(self) -> cabc.Generator[None]:
+         """A context manager that increases the indentation."""

@@ -1,0 +1,108 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..bb2598c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,15 +1294,21 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        default_heading = _("Options")
++        sections_map: dict[str, list[tuple[str, str]]] = {default_heading: []}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++            if rv is None or isinstance(param, Argument):
++                continue
+ 
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++            group = getattr(param, "help_group", None)
++            heading = default_heading if group is None else group
++            sections_map.setdefault(heading, []).append(rv)
++
++        sections = [(heading, rows) for heading, rows in sections_map.items() if rows]
++        if sections:
++            formatter.write_grouped_dl(sections)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the arguments that have a help record into the formatter."""
+@@ -2899,6 +2905,7 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: the heading to group this option under in help output.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2947,6 +2954,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2967,8 +2975,12 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if isinstance(help_group, str) and not help_group.strip():
++            raise ValueError("'help_group' must be a non-empty string or None.")
++
+         if help:
+             help = inspect.cleandoc(help)
+ 
+@@ -3025,6 +3037,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.help_group = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3190,6 +3203,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.help_group is not None:
++            info_dict["help_group"] = self.help_group
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..5c74bd0 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -270,6 +270,25 @@ class HelpFormatter:
+             else:
+                 self.write("\n")
+ 
++    def write_grouped_dl(
++        self,
++        sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]],
++        col_max: int = 30,
++        col_spacing: int = 2,
++    ) -> None:
++        """Writes multiple titled definition-list sections into the buffer.
++
++        :param sections: a sequence of ``(heading, rows)`` pairs where each
++            non-empty ``rows`` sequence is written under its ``heading``.
++        :param col_max: the maximum width of the first column.
++        :param col_spacing: the number of spaces between the first and
++                            second column.
++        """
++        for heading, rows in sections:
++            if rows:
++                with self.section(heading):
++                    self.write_dl(rows, col_max=col_max, col_spacing=col_spacing)
++
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,

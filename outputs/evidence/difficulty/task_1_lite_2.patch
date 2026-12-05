@@ -1,0 +1,114 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..f9debac 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,8 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DURATION as DURATION
++from .types import DurationParamType as DurationParamType
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index 0eb8462..bbc6653 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -8,7 +8,7 @@ import stat
+ import sys
+ import typing as t
+ import uuid
+-from datetime import datetime
++from datetime import datetime, timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -896,6 +896,77 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class DurationParamType(ParamType[timedelta]):
++    name = "duration"
++
++    def convert(
++        self, value: timedelta | str, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        s = value.strip()
++        if not s:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        import re
++
++        pattern = re.compile(r"(\d+)([wdhms])")
++        matches = list(pattern.finditer(s))
++        if not matches:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        s_no_ws = "".join(s.split())
++        concat_matches = "".join(m.group(0) for m in matches)
++        if s_no_ws != concat_matches:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        seen = set()
++        kwargs = {"weeks": 0, "days": 0, "hours": 0, "minutes": 0, "seconds": 0}
++        unit_map = {
++            "w": "weeks",
++            "d": "days",
++            "h": "hours",
++            "m": "minutes",
++            "s": "seconds",
++        }
++
++        for m in matches:
++            val_str, unit = m.groups()
++            if unit in seen:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++            seen.add(unit)
++            kwargs[unit_map[unit]] += int(val_str)
++
++        return timedelta(**kwargs)
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1414,6 +1485,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A Duration parameter.
++DURATION: t.Final[DurationParamType] = DurationParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

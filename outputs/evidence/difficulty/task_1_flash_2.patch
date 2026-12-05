@@ -1,0 +1,103 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c2add84 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import DURATION as DURATION
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index 0eb8462..6a77481 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -896,6 +898,62 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class DurationParamType(ParamType[timedelta]):
++    """Convert human-friendly duration strings such as ``1h30m`` into
++    :class:`datetime.timedelta` objects.
++    """
++
++    name = "duration"
++
++    _unit_map: t.ClassVar[dict[str, str]] = {
++        "w": "weeks",
++        "d": "days",
++        "h": "hours",
++        "m": "minutes",
++        "s": "seconds",
++    }
++    _full_re: t.ClassVar[re.Pattern[str]] = re.compile(r"\s*(?:[0-9]+[wdhms]\s*)+")
++    _part_re: t.ClassVar[re.Pattern[str]] = re.compile(r"([0-9]+)([wdhms])")
++
++    def _parse(self, value: str) -> timedelta | None:
++        if self._full_re.fullmatch(value) is None:
++            return None
++
++        kwargs: dict[str, int] = {}
++
++        for amount_str, unit in self._part_re.findall(value):
++            key = self._unit_map[unit]
++            if key in kwargs:
++                return None
++            kwargs[key] = int(amount_str)
++
++        return timedelta(**kwargs)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        if isinstance(value, str):
++            try:
++                result = self._parse(value)
++            except (OverflowError, ValueError):
++                result = None
++
++            if result is not None:
++                return result
++
++        self.fail(
++            _("{value!r} is not a valid duration.").format(value=value),
++            param,
++            ctx,
++        )
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1414,6 +1472,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A duration parameter converting spans like ``1h30m`` to ``timedelta``.
++DURATION: t.Final[DurationParamType] = DurationParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

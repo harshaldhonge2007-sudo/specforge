@@ -1,0 +1,28 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..41d6489 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,9 +309,20 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
+-    def __repr__(self) -> str:
+-        exc_str = repr(self.exception) if self.exception else "okay"
+-        return f"<{type(self).__name__} {exc_str}>"
++    def json(self, **kwargs: t.Any) -> t.Any:
++        """Parse standard output as JSON.
++
++        :param kwargs: Additional keyword arguments passed directly to
++            :func:`json.loads`.
++
++        .. versionadded:: 8.5.0
++        """
++        import json
++
++        if not self.stdout.strip():
++            raise ValueError("Cannot decode JSON from empty stdout.")
++
++        return json.loads(self.stdout, **kwargs)
+ 
+ 
+ class CliRunner:

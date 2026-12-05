@@ -1,0 +1,25 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..c623fbc 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -279,6 +279,20 @@ class Result:
+         self.exception = exception
+         self.exc_info = exc_info
+ 
++    def json(self, **kwargs: t.Any) -> t.Any:
++        """Parse standard output as JSON.
++
++        :param kwargs: Keyword arguments passed directly to ``json.loads``.
++
++        .. versionadded:: 8.5.0
++        """
++        import json
++
++        if not self.stdout.strip():
++            raise ValueError("Cannot decode JSON from empty stdout.")
++
++        return json.loads(self.stdout, **kwargs)
++
+     @property
+     def output(self) -> str:
+         """The terminal output as unicode string, as the user would see it.

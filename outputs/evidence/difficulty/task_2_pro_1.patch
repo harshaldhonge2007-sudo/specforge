@@ -1,0 +1,171 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..b256ec1 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -205,6 +205,68 @@ class ParameterSource(enum.IntEnum):
+     """Used the default specified by the parameter."""
+ 
+ 
++_ACTIVE_PARAMETER_SOURCES = frozenset(
++    (
++        ParameterSource.COMMANDLINE,
++        ParameterSource.ENVIRONMENT,
++        ParameterSource.PROMPT,
++    )
++)
++
++
++def _normalize_param_refs(value: str | cabc.Sequence[str] | None) -> tuple[str, ...]:
++    """Normalize a parameter name or sequence of names to a tuple."""
++    if value is None:
++        return ()
++    if isinstance(value, str):
++        return (value,)
++    return tuple(value)
++
++
++def _is_param_active(ctx: Context, param: Parameter) -> bool:
++    """Return whether ``param`` received an explicit value in ``ctx``."""
++    return (
++        param.name is not None
++        and ctx.get_parameter_source(param.name) in _ACTIVE_PARAMETER_SOURCES
++    )
++
++
++def _format_param_display_name(param: Parameter, fallback: str) -> str:
++    """Return the primary flag for an :class:`Option`, or ``fallback``."""
++    if isinstance(param, Option) and param.opts:
++        return param.opts[0]
++    return fallback
++
++
++def _validate_active_option_constraints(
++    ctx: Context,
++    option: Option,
++    params_by_name: cabc.Mapping[str, Parameter],
++) -> None:
++    """Check ``conflicts_with`` and ``requires`` for an active option."""
++    opt = _format_param_display_name(option, option.name)
++    rules = (
++        (
++            option.conflicts_with,
++            True,
++            "Option '{opt}' cannot be used together with '{target}'.",
++        ),
++        (
++            option.requires,
++            False,
++            "Option '{opt}' requires '{target}' to also be provided.",
++        ),
++    )
++    for targets, fail_when_active, message in rules:
++        for target in targets:
++            target_param = params_by_name[target]
++            if _is_param_active(ctx, target_param) is fail_when_active:
++                target_display = _format_param_display_name(target_param, target)
++                raise UsageError(
++                    message.format(opt=opt, target=target_display), ctx=ctx
++                )
++
++
+ class Context:
+     """The context is a special internal object that holds state relevant
+     for the script execution at every single level.  It's normally invisible
+@@ -1385,6 +1447,9 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._validate_param_dependencies(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1398,6 +1463,27 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _validate_param_dependencies(self, ctx: Context) -> None:
++        """Validate ``conflicts_with`` and ``requires`` constraints on options."""
++        params = self.get_params(ctx)
++        params_by_name: dict[str, Parameter] = {}
++        for param in params:
++            if param.name is not None:
++                params_by_name.setdefault(param.name, param)
++
++        options = [param for param in params if isinstance(param, Option)]
++        for param in options:
++            for target in (*param.conflicts_with, *param.requires):
++                if target not in params_by_name:
++                    raise TypeError(
++                        f"Unknown parameter {target!r} referenced by option"
++                        f" {param.name!r}."
++                    )
++
++        for param in options:
++            if _is_param_active(ctx, param):
++                _validate_active_option_constraints(ctx, param, params_by_name)
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2899,8 +2985,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param requires: Name or sequence of parameter names that must also be
++        provided when this option is supplied.
++    :param conflicts_with: Name or sequence of parameter names that cannot be
++        used together with this option.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.5.0
++        Added the ``requires`` and ``conflicts_with`` parameters.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2947,6 +3040,8 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    requires: tuple[str, ...]
++    conflicts_with: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -2967,6 +3062,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] | None = None,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -3025,6 +3122,14 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.requires = _normalize_param_refs(requires)
++        self.conflicts_with = _normalize_param_refs(conflicts_with)
++
++        if self.name in self.requires or self.name in self.conflicts_with:
++            raise ValueError(
++                f"Option {self.name!r} cannot reference itself in requires or"
++                " conflicts_with."
++            )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3190,6 +3295,10 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         return info_dict
+ 
+     def get_default(

@@ -1,0 +1,106 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index 4567891..1234567 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -57,6 +57,7 @@ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+ from .types import FLOAT as FLOAT
++from .types import DURATION as DURATION
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
+@@ -66,7 +67,6 @@ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+-from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+diff --git a/src/click/types.py b/src/click/types.py
+index 4567891..1234567 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -10,6 +10,7 @@ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -877,6 +878,57 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+     def __repr__(self) -> str:
+         return "UUID"
+ 
++
++class DurationParamType(ParamType[timedelta]):
++    name = "duration"
++
++    def convert(
++        self, value: timedelta | str, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            return value
++
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value), param, ctx
++            )
++
++        raw_value = value
++        value = value.strip()
++        if not value:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=raw_value), param, ctx
++            )
++
++        import re
++        # Match all parts: e.g. 1w, 2d, 3h, 4m, 5s
++        # We want to ensure the entire string is covered by valid parts separated by whitespace.
++        # Or we can split by whitespace and validate each part.
++        parts = value.split()
++        if not parts:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=raw_value), param, ctx
++            )
++
++        total_seconds = 0
++        seen_units = set()
++        unit_multipliers = {"w": 604800, "d": 86400, "h": 3600, "m": 60, "s": 1}
++        part_re = re.compile(r"^(\d+)([wdhms])$")
++
++        for part in parts:
++            match = part_re.match(part)
++            if not match:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=raw_value), param, ctx
++                )
++            num_str, unit = match.groups()
++            if unit in seen_units:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=raw_value), param, ctx
++                )
++            seen_units.add(unit)
++            total_seconds += int(num_str) * unit_multipliers[unit]
++
++        return timedelta(seconds=total_seconds)
++
++    def __repr__(self) -> str:
++        return "DURATION"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None
+@@ -1415,6 +1467,9 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A Duration parameter.
++DURATION: t.Final[DurationParamType] = DurationParamType()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

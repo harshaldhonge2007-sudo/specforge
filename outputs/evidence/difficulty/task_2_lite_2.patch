@@ -1,0 +1,97 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..671dba8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1372,6 +1372,37 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        if not ctx.resilient_parsing:
++            params = self.get_params(ctx)
++            param_names = {p.name for p in params if p.name is not None}
++            param_map = {p.name: p for p in params if p.name is not None}
++
++            for p in params:
++                if isinstance(p, Option):
++                    for target in (*p.conflicts_with, *p.requires):
++                        if target not in param_names:
++                            raise TypeError(f"Unknown parameter {target!r} referenced by option {p.name!r}.")
++
++            active_sources = {
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++            }
++
++            for p in params:
++                if isinstance(p, Option) and p.name is not None and ctx.get_parameter_source(p.name) in active_sources:
++                    opt_str = p.opts[0] if p.opts else p.name
++                    for target in p.conflicts_with:
++                        target_param = param_map.get(target)
++                        if target_param is not None and target_param.name is not None and ctx.get_parameter_source(target_param.name) in active_sources:
++                            other_str = target_param.opts[0] if isinstance(target_param, Option) and target_param.opts else target
++                            raise UsageError(f"Option '{opt_str}' cannot be used together with '{other_str}'.", ctx=ctx)
++                    for target in p.requires:
++                        target_param = param_map.get(target)
++                        if target_param is None or target_param.name is None or ctx.get_parameter_source(target_param.name) not in active_sources:
++                            req_str = target_param.opts[0] if isinstance(target_param, Option) and target_param.opts else target
++                            raise UsageError(f"Option '{opt_str}' requires '{req_str}' to also be provided.", ctx=ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2967,6 +2998,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] | None = None,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -3026,6 +3059,23 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        if requires is None:
++            self.requires = ()
++        elif isinstance(requires, str):
++            self.requires = (requires,)
++        else:
++            self.requires = tuple(requires)
++
++        if conflicts_with is None:
++            self.conflicts_with = ()
++        elif isinstance(conflicts_with, str):
++            self.conflicts_with = (conflicts_with,)
++        else:
++            self.conflicts_with = tuple(conflicts_with)
++
++        if self.name is not None and (self.name in self.requires or self.name in self.conflicts_with):
++            raise ValueError(f"Option {self.name!r} cannot reference itself in requires or conflicts_with.")
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
+@@ -3181,6 +3231,10 @@ class Option(Parameter):
+             Returns ``None`` for the :attr:`flag_value` if it was not set.
+         """
+         info_dict = super().to_info_dict()
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         info_dict.update(
+             default=self._hide_unset(self._resolve_lazy_default(self.default)),
+             help=self.help,
+@@ -3710,6 +3764,10 @@ class Argument(Parameter):
+ 
+     def to_info_dict(self) -> dict[str, t.Any]:
+         info_dict = super().to_info_dict()
++        if self.requires:
++            info_dict["requires"] = list(self.requires)
++        if self.conflicts_with:
++            info_dict["conflicts_with"] = list(self.conflicts_with)
+         info_dict.update(help=self.help)
+         return info_dict
+ 

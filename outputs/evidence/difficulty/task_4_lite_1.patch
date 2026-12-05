@@ -1,0 +1,94 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index de129ec..795a147 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,15 +1294,29 @@ class Command:
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+-        opts = []
++        default_opts: list[tuple[str, str]] = []
++        groups: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+             if rv is not None and not isinstance(param, Argument):
+-                opts.append(rv)
++                group = getattr(param, "help_group", None)
++                if group is None:
++                    default_opts.append(rv)
++                else:
++                    if group not in groups:
++                        groups[group] = []
++                    groups[group].append(rv)
+ 
+-        if opts:
+-            with formatter.section(_("Options")):
+-                formatter.write_dl(opts)
++        sections: list[tuple[str, list[tuple[str, str]]]] = []
++        if default_opts:
++            sections.append((_("Options"), default_opts))
++        for group_name, group_opts in groups.items():
++            if group_opts:
++                sections.append((group_name, group_opts))
++
++        if sections:
++            formatter.write_grouped_dl(sections)
+ 
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the arguments that have a help record into the formatter."""
+@@ -2966,9 +2980,14 @@ class Option(Parameter):
+         hidden: bool = False,
+         show_choices: bool = True,
+         show_envvar: bool = False,
++        help_group: str | None = None,
+         deprecated: bool | str = False,
+         **attrs: t.Any,
+     ) -> None:
++        if help_group is not None:
++            if isinstance(help_group, str) and not help_group.strip():
++                raise ValueError("'help_group' must be a non-empty string or None.")
++
+         if help:
+             help = inspect.cleandoc(help)
+ 
+@@ -3025,6 +3044,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.help_group = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3190,6 +3210,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.help_group is not None:
++            info_dict["help_group"] = self.help_group
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..04bb167 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -270,6 +270,18 @@ class HelpFormatter:
+             else:
+                 self.write("\n")
+ 
++    def write_grouped_dl(
++        self,
++        sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]],
++        col_max: int = 30,
++        col_spacing: int = 2,
++    ) -> None:
++        for heading, rows in sections:
++            rows_list = list(rows)
++            if rows_list:
++                with self.section(heading):
++                    self.write_dl(rows_list, col_max=col_max, col_spacing=col_spacing)
++
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,

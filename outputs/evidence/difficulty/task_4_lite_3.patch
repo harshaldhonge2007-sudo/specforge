@@ -1,0 +1,23 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..f01dba4 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -270,6 +270,18 @@ class HelpFormatter:
+             else:
+                 self.write("\n")
+ 
++    def write_grouped_dl(
++        self,
++        sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]],
++        col_max: int = 30,
++        col_spacing: int = 2,
++    ) -> None:
++        for heading, rows in sections:
++            rows = list(rows)
++            if rows:
++                with self.section(heading):
++                    self.write_dl(rows, col_max=col_max, col_spacing=col_spacing)
++
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+         """Helpful context manager that writes a paragraph, a heading,
