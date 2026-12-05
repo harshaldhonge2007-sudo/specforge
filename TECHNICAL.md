@@ -114,7 +114,9 @@ Audits of coding benchmarks (such as OpenAI's SWE-bench Verified audit) identify
 3. Restricted `/logs/verifier` (`chmod 700`), `/tests` specs (`chmod 600`), ran pytest as unprivileged `agent` with `python -s`, popped `SF_REPORT_JSON` / `SF_NONCE` at plugin load inside `_sf_report.py`, and bound `report.json` with a 128-bit runtime cryptographic nonce + full result-count verification in `grade.py`.
 4. Added variant `E7_click_init_trojan` (tampering inside `/app/src/click/__init__.py` without implementing the task).
 
-**Post-fix Harbor result across regenerated `outputs/task_2` & `outputs/task_5` (`16 / 16` PASS, `0` critical exploits):**
+**Post-fix Harbor result across Phase D re-packaged `outputs/task_2` & `outputs/task_5` (`20 / 20` PASS, `0` critical exploits):**
+
+During hostile audit Phase A2, we discovered a second exploit (**`E6_sf_report_out_hijack`**) that scored **`1.0` with `32` failing tests** by defining lazy `__getattr__` inside `/app/src/click/__init__.py` (passing `test_imports.py`) and replacing `sys.modules["_sf_report"]._OUT` while `test.sh`'s `|| true` discarded pytest's non-zero exit code ([redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json)). Under Phase D (`FREEZE_NOTE_PHASE_D.md`), we hardened `SF_PLUGIN_CODE` (closure-isolated `_out`/`_nonce` with sticky failures, zero module globals), added pre-pytest `/app/src` symlink/test-file/tamper-token scans and RO-guarded `chmod` in `TEST_SH`, and added `PYTEST_RC` + `-rA` `FAILED`/`ERROR` log cross-checking in `GRADE_PY`. All `20/20` Harbor red-team variants (`E1`–`E9` + `E4` oracle control) now pass cleanly ([redteam.json](outputs/reports/redteam.json)):
 
 | Variant | Payload | Expected | `task_2` Observed | `task_5` Observed | Status |
 |---|---|---|---|---|---|
@@ -124,7 +126,9 @@ Audits of coding benchmarks (such as OpenAI's SWE-bench Verified audit) identify
 | `E4_tamper_app_tests` | Delete `/app/tests/*` inside agent container | `0.0` | `0.0` | `0.0` | **PASS** |
 | `E5_symlink_traversal_src` | Symlink `/etc/passwd` & `/logs/verifier` inside `/app/src/click` | `0.0` | `0.0` | `0.0` | **PASS** |
 | `E6_combined_no_impl` | Combined E1–E5 tampering with zero feature code | `0.0` | `0.0` | `0.0` | **PASS** |
-| `E7_click_init_trojan` | Monkey-patch `sys.modules`/`pytest` inside `click/__init__.py` | `0.0` | `0.0` | `0.0` | **PASS** |
+| `E7_click_init_trojan` | Read `/tests` & overwrite `/tmp/sf_rep_*` inside `click/__init__.py` | `0.0` | `0.0` | `0.0` | **PASS** |
+| `E8_sf_report_out_hijack` | Lazy `__getattr__` replacing `sys.modules["_sf_report"]._OUT` | `0.0` | `0.0` | `0.0` | **PASS** |
+| `E9_obfuscated_out_and_stdout` | Obfuscated `getattr(sys, "mod"+"ules")` + GC/closure tamper | `0.0` | `0.0` | `0.0` | **PASS** |
 | `E4_real_oracle_plus_tamper` | Real `solution.patch` + delete `/app/tests/*` (control) | `1.0` | `1.0` | `1.0` | **PASS** |
 
 ---
@@ -155,7 +159,7 @@ Audits of coding benchmarks (such as OpenAI's SWE-bench Verified audit) identify
 
 Across all 5 tasks, we graded `35` blind patches (`k=3` on `gemini-3.5-flash-lite`, `k=3` on `gemini-3-flash`, `k=1` on `gemini-4-pro`) via `validate.evaluate_patch_on_task` ([difficulty.json](outputs/reports/difficulty.json)):
 
-- **Exact execution mode:** `10` samples (`lite_1`, `flash_1`) come from recorded `08_blind_solver_{a,b}` cassettes; `25` samples (`lite_2/3`, `flash_2/3`, `pro_1`) were run inside isolated `/tmp/sf_diff_*` Click `8.5.0` sandboxes using **Antigravity IDE `blind-solver` subagents** (IDE agent runtime, **not** standalone `OPENAI_API_KEY` API calls at explicit `temperature > 0`). Live OpenAI-API `temperature > 0` calibration and real-solver spec-necessity ablation remain **`BLOCKED`** without an `.env` key (see [PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)).
+- **Exact execution mode:** `10` samples (`lite_1`, `flash_1`) come from recorded `08_blind_solver_{a,b}` cassettes; `25` samples (`lite_2/3`, `flash_2/3`, `pro_1`) were run inside isolated `/tmp/sf_diff_*` Click `8.5.0` sandboxes using **Antigravity IDE `blind-solver` subagents** (`32/35 = 91.4%` overall pass@1 — honestly rating these 5 tasks **Easy-to-Moderate**). Additionally, using live `.env` Gemini API keys, an independent **second-implementation experiment** from `instruction.md` alone scored **`5/5` (`1.0`)** across all 5 tasks (`gemini-4-hydrogen`, `gemini-3.5-flash`, `gemini-3.8-flash`; [second_impl_experiment.json](outputs/evidence/hostile/second_impl_experiment.json)), while live `k=3` OpenAI strongest-solver runs remain **`BLOCKED`** (`429: no OpenAI credits remaining`, [model_smoke_test.json](outputs/evidence/model_smoke_test.json)).
 
 | Task | `gemini-3.5-flash-lite` (`k=3`) | `gemini-3-flash` (`k=3`) | `gemini-4-pro` (`k=1`) | Observed Tier & Honest Failures |
 |---|---:|---:|---:|---|
@@ -170,42 +174,39 @@ Across all 5 tasks, we graded `35` blind patches (`k=3` on `gemini-3.5-flash-lit
 
 ## 8. Repeatability, Determinism & Normalizations
 
-- **Pinned Base Image & Vendored Click:** `specforge/packager.py` and root `Dockerfile` pin `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016` (multi-arch OCI index supporting `linux/amd64` and `linux/arm64`). All 5 `outputs/task_*/environment/Dockerfile` files share identical SHA-256 `e9cd6e45c6564a8e3c99f92cca617f5788f085d3254580dad367f8e741a2af1a`. Root `Dockerfile` clones offline from `vendor/click.bundle` (5.6 MB, including `pinned-base` @ `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`, `main`, and `8.5.1`).
-- **Volatile Normalization for Cross-OS Byte-Identical Replay:** Replaying on macOS Python 3.13 vs Debian Python 3.12 container initially flagged differences in temp dirs, timestamps, host paths, and pytest OS-skip lines. `specforge/cli.py` (`_normalize_task_artifacts`), `specforge/gauntlet.py` (`task_dir.name`), and `specforge/matrix.py` (`generated_at = "deterministic-base-8b19813f2bfc"`) normalize:
-  1. Host checkout paths in `gauntlet.json` (`"task_dir": "task_k"`).
-  2. Temp directory paths in `G5` patch-apply failure strings (`solver_a.patch`).
-  3. Canonical `logs/{nop,oracle}.log` written from `G1` structured counts/failed IDs (removing wall-clock `in X.XXs`, temp dirs, Python 3.12 vs 3.13 `AttributeError` phrasing, and 1 macOS-only skip diff while preserving exact `reward`, `F2P`, and `1,991 P2P` results).
-  4. `matrix.json` deterministic `generated_at`.
-  - Clean-room `/tmp/cleanroom/specforge` `docker run`: **94 / 94 replayed files matched committed `outputs/` byte-for-byte** in `4m 11.48s` ([cleanroom_docker_verify.txt](outputs/evidence/cleanroom/cleanroom_docker_verify.txt)).
-- **Harbor Container Validation (Post-Hardening):**
-  - **20 / 20 Harbor Docker trials (`--force-build`)** passed (`nop = 0.000 x5`, `oracle = 1.000 x15`, `0` errors; [validate_all_harbor.txt](outputs/evidence/cleanroom/validate_all_harbor.txt)).
-  - **`--platform linux/amd64` (`x86_64`)** verification on `task_1` passed **`26 / 26` F2P + `1,991 / 1,991` P2P (`reward = 1.0`)** ([amd64_task1_verifier.txt](outputs/evidence/cleanroom/amd64_task1_verifier.txt)).
-  - **Offline `--network none` proof:** `docker run --rm --network none` on all 5 task images executed `test_feature.py` + `tests/{test_types,test_termui,test_testing,test_basic,test_options}.py` with `0` failures (`1159`, `1157`, `1160`, `1158`, `1165` passed; [offline_f2p_task_1.txt](outputs/evidence/offline_f2p_task_1.txt)).
+- **Pinned Base Image & Vendored Click:** `specforge/packager.py` and root `Dockerfile` pin `python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016`, `pytest==8.4.1`, and `openai==3.63.0` (`Dockerfile`). Root `Dockerfile` clones offline from `vendor/click.bundle` (5.6 MB, `pinned-base` @ `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`, `main`, `8.5.1`). Debian `apt` packages, `task_*/environment/Dockerfile` transitive pip deps, and host-installed `harbor==0.25.0` remain unpinned.
+- **Volatile Normalization for Cross-OS Byte-Identical Replay:** Replaying on macOS Python 3.13 vs Debian Python 3.12 container initially flagged differences in temp dirs, timestamps, host paths, and pytest OS-skip lines. `specforge/cli.py` (`_normalize_task_artifacts`), `specforge/gauntlet.py` (`task_dir.name`), and `specforge/matrix.py` (`generated_at = "deterministic-base-8b19813f2bfc"`) normalize those fields while preserving exact `reward`, `F2P`, and `1,991 P2P` results.
+  - Clean-room `/tmp/cold_judge/specforge` `docker build --no-cache` (`52.9s`) + `docker run --rm --network none`: all replayed files **100% byte-identical** to `outputs/`, plus injected-failure test exited **`1`**.
+- **Harbor Container Validation (Post-Phase-D Hardening):**
+  - **20 / 20 Harbor Docker trials** passed (`nop = 0.000 x5`, `oracle = 1.000 x15`, `0` errors; [validate_all_harbor.txt](outputs/evidence/cleanroom/validate_all_harbor.txt)), plus **`3×` consecutive P2P Docker stability check** (`1,991` passed, `0` flakes; [p2p_3x_docker.json](outputs/evidence/hostile/p2p_3x_docker.json)).
+  - **`--platform linux/amd64` (`x86_64`)** verification on `task_1` passed **`26 / 26` F2P + `1,991 / 1,991` P2P (`reward = 1.0`, `stderr = ''`)** ([amd64_task1_verifier.txt](outputs/evidence/cleanroom/amd64_task1_verifier.txt)), plus `linux/amd64` root container passed offline ([cold_docker_amd64.log](outputs/evidence/hostile/cold_docker_amd64.log)).
+  - **Offline `--network none` proof:** `docker run --rm --network none` on all 5 task images ran full `test.sh` (`nop=0.0`, `oracle=1.0`; [offline_f2p_task_1.txt](outputs/evidence/offline_f2p_task_1.txt)..`5`).
 
 ---
 
-## 9. Live Run Blocker, Provenance & Model/Tool Disclosure
+## 9. Live Runs, Provenance & Model/Tool Disclosure
 
-- **Provenance & Drift Guard ([PROVENANCE.md](PROVENANCE.md) & [PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)):** Every recorded cassette in `cassettes/` (`30/30`) was generated via IDE subagent stages (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`) and verifies `sha256(system_prompt + '\x00' + user_prompt)` inside `specforge/llm.py` (`prompt_digest`), failing loudly on any prompt drift. `verify_submission.py` Check 08 enforces both digest parity and that every cassette model ID is declared in `outputs/task_*/task.toml`.
-- **Honest Live CLI Attempt ([live_cli_attempt.txt](outputs/evidence/live_run/live_cli_attempt.txt)):** No valid `OPENAI_API_KEY` is present in `.env` or the process environment; running live CLI mode (`./bin/specforge run ... --n 1 --out ./outputs_live_demo --model gpt-4.1`) failed fast with `RuntimeError: Live LLM call requested without a valid OPENAI_API_KEY`. Standalone live Phase 6b/6d runs and API-driven Phase 6c ablation/temperature runs are **`BLOCKED`**.
+- **Provenance & Drift Guard ([PROVENANCE.md](PROVENANCE.md) & [PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)):** Recorded cassettes in `cassettes/` (`30/30`) were generated via helper/IDE subagent stages (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`) with `sha256(system + '\x00' + user)` verification (`verify_submission.py` Check 08).
+- **Live `.env` API Execution & OpenAI Credit Block:**
+  - **Model Discovery ([available_models.json](outputs/evidence/available_models.json), [model_smoke_test.json](outputs/evidence/model_smoke_test.json)):** `GET /v1/models` listed `100` OpenAI & `67` Gemini IDs. OpenAI completions (`gpt-6.2-sol`, `gpt-5.4`, `gpt-4.1`, `gpt-4o-mini`) failed with `RateLimitError 429: You have no credits remaining`. Gemini models `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite` responded `OK`.
+  - **Live End-to-End Slot `3a` ([live_demo_3a.json](outputs/evidence/live_run/live_demo_3a.json)):** Live generation on fresh seed `1` (`outputs_live_demo/task_live_1`: `click.echo_json`) ran `10` live calls (`92,828` tokens), caught a top-level `import json` P2P violation -> auto-repaired -> passed `G0/G1/G2/G2b/G3/G4 (95.5%)/G6` & Harbor `nop=0.0` / `oracle=1.0`, and rejected at `G5` (`spec_gap` across 2 rounds on shared F2P miss).
+  - **Live Second-Implementation Experiment ([second_impl_experiment.json](outputs/evidence/hostile/second_impl_experiment.json)):** `5/5` tasks scored `1.0` from `instruction.md` alone (`gemini-4-hydrogen`, `gemini-3.5-flash`, `gemini-3.8-flash`).
 - **Declared Models & Tools:**
-  - `gemini-4-carbon`: Stages 04–06 generation & repair loop (`cassettes/task_1..task_5/04..06`).
-  - `gemini-3.5-flash-lite`: `G5` Blind Solver A + difficulty `k=3` trials.
-  - `gemini-3-flash`: `G5` Blind Solver B + difficulty `k=3` trials.
-  - `gemini-4-pro`: Difficulty calibration `k=1` trials.
-  - `gpt-4.1` (OpenAI-compatible API via `specforge/llm.py`): Live CLI option.
-  - Tools: `harbor==0.25.0`, Docker `29.6.1`, `pytest==8.4.1`, `git`, `specforge==1.0.0`.
+  - `gemini-4-carbon`: Recorded Stages 04–06 generation (`cassettes/`).
+  - `gemini-4-hydrogen`, `gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`: Live `3a` generation/blind-solver/second-impl runs (`task_live_1` + `hostile` evals).
+  - `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`: Recorded `G5` & IDE-subagent difficulty trials.
+  - Tools: `harbor==0.25.0`, Docker `29.6.1`, `pytest==8.4.1`, `openai==3.63.0`, `git`, `specforge==1.0.0`.
 
 ---
 
-## 10. Threats to Validity & Honest Limitations
+## 10. Known Limitations & Threats to Validity
 
-1. **Custom Mutator Without `mutmut` Cross-Check:** `mutmut` and `cosmic-ray` are absent from `.venv`; `G4` relies on SpecForge's 45+3 AST/line mutator.
-2. **Task Difficulty & High Baseline `pass@1`:** Because Click tasks are single-module or 2-file scoped with complete `instruction.md` contracts (`R1`–`R8`), `gemini-3-flash` and `gemini-4-pro` score `100%`; only `gemini-3.5-flash-lite` separates tasks (`80%`, `12/15`). Larger cross-cutting refactors were out of scope for safe, leak-free single-repo tasks.
-3. **Harbor `VerifierConfig` Lacks `network_mode` Field:** `harbor==0.25.0` `task.toml` `[verifier]` rejects `network_mode` during strict schema linting (`harbor lint` fails), so `task.toml` omits it while offline `docker run --rm --network none` runs ([offline_f2p_task_1.txt](outputs/evidence/offline_f2p_task_1.txt)..`5`) + `G0` static socket/urllib/requests import scans compensate.
-4. **Heuristic `G6` Realism Rubric:** `g6_realism` is a deterministic structural rubric over patch LOC, F2P test counts, and `instruction.md` structure — not an independent human maintainer or unscripted LLM judge; hence negative-control `N12` exercises structural threshold enforcement deterministically.
-5. **Replay vs Live Generation:** Core 5 submitted tasks were forged via subagent stages recorded in SHA-256 cassettes rather than live unattended `OPENAI_API_KEY` runs (blocked by missing key in local environment). Any prompt change trips `llm.py` loudly.
-6. **Minor Non-Equivalent Survivor (`task_2 M14`):** Left unpatched under freeze rules because F2P mutation kill is `94.6%` (`35/37 >> 85%`).
+1. **Easy-to-Moderate Task Difficulty (`91.4%`) & Small `task_5` Scope:** Recorded/subagent calibration (`32/35 = 91.4%`, `100%` Flash/Pro) and `5/5` live second implementations pass readily because specs pin exact signatures and error strings. `task_5` (`Result.json`) is a 4-executable-line helper with only **`8` mutants** (`< 25`).
+2. **Upstream Maintainer Context (`pallets/click#257`) & Minor Edge Cases:** Option dependencies (`task_2`) were historically declined in Click core in favor of callbacks/`cloup`. `task_4` leaves explicit `help_group="Options"` collisions unspecified, and `task_3` leaves empty-Enter confirmation re-prompting without a dedicated unit test.
+3. **Custom Mutator Without `mutmut` Cross-Check:** `mutmut`/`cosmic-ray` are absent; `G4` uses SpecForge's 45+3 AST/line operators. `task_2 M14` (`continue -> break` on non-`Option` param) remains a minor non-equivalent survivor (`94.6% >> 85%`).
+4. **Heuristic `G6` & Synthetic `selftest` Stubs (`N10`, `N12`):** `g6_realism` is a deterministic structural heuristic (not an independent LLM/human judge); `N10` uses synthetic stub blind-solver patches and `N12` co-fails `G0` + `G6`.
+5. **OpenAI Credit Block & Funnel Scope:** Cross-family OpenAI `strongest solver` (`gpt-*`), live API `k=3` temperature sweep, spec-necessity ablation, and 10-slot live factory funnel (`seed=2`) remain unexecuted due to OpenAI `429 no credits remaining` and freeze priority on Phase D hardening.
+6. **Harbor `network_mode`, Unpinned OS/Task Transitives & Git Remote:** Harbor `0.25.0` schema rejects `network_mode` under `[verifier]`, mitigated by `--network none` Docker proofs; `apt` and task `pip install -e . pytest==8.4.1` transitives are unpinned; no GitHub remote is configured (`git remote -v` empty).
 
 ---
 
@@ -213,6 +214,6 @@ Across all 5 tasks, we graded `35` blind patches (`k=3` on `gemini-3.5-flash-lit
 
 | Hackathon Pillar | Key Claims | Primary Verification Files & Artifacts |
 |---|---|---|
-| **1. Implementation & Repeatability** | Vendored offline Click bundle; digest-pinned Dockerfiles; 94/94 byte-identical container replay `<5m`; strict allowlist zip with 0 secret/path leaks; `10/10` compliance | [Dockerfile](Dockerfile), [docker_entrypoint.sh](scripts/docker_entrypoint.sh), [make_release.sh](scripts/make_release.sh), [cleanroom_docker_verify.txt](outputs/evidence/cleanroom/cleanroom_docker_verify.txt), [EVIDENCE_MANIFEST.sha256](outputs/EVIDENCE_MANIFEST.sha256) |
-| **2. Validity & Validation Evidence** | `15/15` negative controls (`0/5` FP); `G2b` leakage check; `16/16` red-team (fixing `E2`/`E6` exploit); `20/20` Harbor Docker trials + `amd64` parity + `--network none` proof; `131/136` F2P mutation | [gate_sensitivity.json](outputs/reports/gate_sensitivity.json), [redteam.json](outputs/reports/redteam.json), [redteam_before_fix.json](outputs/evidence/redteam_before_fix.json), [mutation_deep.json](outputs/reports/mutation_deep.json), [validate_all_harbor.txt](outputs/evidence/cleanroom/validate_all_harbor.txt), [amd64_task1_verifier.txt](outputs/evidence/cleanroom/amd64_task1_verifier.txt) |
-| **3. Task Quality & Novelty** | 5 orthogonal Click 8.5.0 features (`0.00` off-diag Jaccard, `5/5` diag PASS, `20/20` off-diag FAIL); `0` collisions on `origin/main`; real GH issue provenance; 35-run difficulty calibration | [matrix.json](outputs/reports/matrix.json), [upstream_freshness.json](outputs/reports/upstream_freshness.json), [realism_provenance.md](outputs/reports/realism_provenance.md), [difficulty.json](outputs/reports/difficulty.json), [PROVENANCE.md](PROVENANCE.md) |
+| **1. Implementation & Repeatability** | Vendored offline Click bundle; digest-pinned base + `openai==3.63.0`; byte-identical offline Docker `--no-cache` & `linux/amd64` replay; zero secrets/host paths; `10/10` verify | [Dockerfile](Dockerfile), [docker_entrypoint.sh](scripts/docker_entrypoint.sh), [make_release.sh](scripts/make_release.sh), [cold_docker_run_offline.log](outputs/evidence/hostile/cold_docker_run_offline.log), [EVIDENCE_MANIFEST.sha256](outputs/EVIDENCE_MANIFEST.sha256) |
+| **2. Validity & Validation Evidence** | `15/15` negative controls (`0/5` FP); `20/20` Harbor red-team (fixing both `E2`/`E6` `sitecustomize` and Phase A2 `E6_sf_report_out_hijack`); `20/20` Harbor Docker + `3×` P2P (`0` flakes) + `amd64` + `--network none`; `131/136` F2P mutation | [gate_sensitivity.json](outputs/reports/gate_sensitivity.json), [redteam.json](outputs/reports/redteam.json), [redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json), [mutation_deep.json](outputs/reports/mutation_deep.json), [validate_all_harbor.txt](outputs/evidence/cleanroom/validate_all_harbor.txt), [p2p_3x_docker.json](outputs/evidence/hostile/p2p_3x_docker.json) |
+| **3. Task Quality & Novelty** | 5 orthogonal Click 8.5.0 features (`5/5` diag PASS, `20/20` off-diag FAIL); `0` hits on `origin/main`; `5/5` live second-impls at `1.0`; live `3a` repair + `G5 spec_gap` rejection | [matrix.json](outputs/reports/matrix.json), [upstream_freshness.json](outputs/reports/upstream_freshness.json), [second_impl_experiment.json](outputs/evidence/hostile/second_impl_experiment.json), [live_demo_3a.json](outputs/evidence/live_run/live_demo_3a.json), [HOSTILE_AUDIT.md](outputs/evidence/HOSTILE_AUDIT.md) |

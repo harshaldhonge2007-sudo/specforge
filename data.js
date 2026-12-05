@@ -18,7 +18,7 @@ window.SPECFORGE_DATA = {
     "harborVersion": "0.25.0",
     "manualFixesCount": 0,
     "status": "verified",
-    "generatedAt": "2026-12-05 06:55 UTC",
+    "generatedAt": "2026-12-05 08:46 UTC",
     "illustrativeDiff": {
       "label": "VERIFIED ORACLE PATCH \u2014 pallets/click @ 8b19813f2b",
       "file": "src/click/types.py",
@@ -2994,7 +2994,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 1.1
+          "seconds": 1.2
         },
         {
           "fixture": "N2",
@@ -3069,7 +3069,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 1.1
+          "seconds": 1.3
         },
         {
           "fixture": "N5",
@@ -3105,7 +3105,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 13.0
+          "seconds": 16.0
         },
         {
           "fixture": "N6",
@@ -3165,7 +3165,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 13.7
+          "seconds": 16.2
         },
         {
           "fixture": "N9",
@@ -3190,7 +3190,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 12.9
+          "seconds": 16.0
         },
         {
           "fixture": "N10",
@@ -3214,7 +3214,7 @@ window.SPECFORGE_DATA = {
               "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]"
             ]
           },
-          "seconds": 12.6
+          "seconds": 15.8
         },
         {
           "fixture": "N12",
@@ -3244,7 +3244,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 1.1
+          "seconds": 1.3
         },
         {
           "fixture": "N7a",
@@ -3270,7 +3270,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 1.1
+          "seconds": 1.3
         },
         {
           "fixture": "N7b",
@@ -3296,7 +3296,7 @@ window.SPECFORGE_DATA = {
             "G2b_flags": {},
             "G3_flags": {}
           },
-          "seconds": 1.2
+          "seconds": 1.3
         },
         {
           "fixture": "N8a",
@@ -3322,7 +3322,7 @@ window.SPECFORGE_DATA = {
               ]
             }
           },
-          "seconds": 1.1
+          "seconds": 1.2
         },
         {
           "fixture": "N8b",
@@ -3348,7 +3348,7 @@ window.SPECFORGE_DATA = {
               ]
             }
           },
-          "seconds": 1.2
+          "seconds": 1.3
         },
         {
           "fixture": "N11a",
@@ -3407,7 +3407,7 @@ window.SPECFORGE_DATA = {
             },
             "G3_flags": {}
           },
-          "seconds": 1.2
+          "seconds": 1.3
         }
       ]
     },
@@ -3429,7 +3429,7 @@ window.SPECFORGE_DATA = {
             "G6": true
           },
           "all_pass": true,
-          "seconds": 50.1
+          "seconds": 53.2
         },
         {
           "real_task": 2,
@@ -3444,7 +3444,7 @@ window.SPECFORGE_DATA = {
             "G6": true
           },
           "all_pass": true,
-          "seconds": 25.6
+          "seconds": 28.7
         },
         {
           "real_task": 3,
@@ -3459,7 +3459,7 @@ window.SPECFORGE_DATA = {
             "G6": true
           },
           "all_pass": true,
-          "seconds": 23.1
+          "seconds": 26.6
         },
         {
           "real_task": 4,
@@ -3474,7 +3474,7 @@ window.SPECFORGE_DATA = {
             "G6": true
           },
           "all_pass": true,
-          "seconds": 22.9
+          "seconds": 25.8
         },
         {
           "real_task": 5,
@@ -3489,7 +3489,7 @@ window.SPECFORGE_DATA = {
             "G6": true
           },
           "all_pass": true,
-          "seconds": 13.4
+          "seconds": 14.1
         }
       ]
     },
@@ -3499,13 +3499,13 @@ window.SPECFORGE_DATA = {
       "G6 is a deterministic structural heuristic, not an independent LLM/human judge.",
       "N12 fixture truncates F2P to 2 tests and replaces the patch with a one-line change."
     ],
-    "seconds": 52.5,
+    "seconds": 55.8,
     "pass": true
   },
   "redTeam": {
     "hardened": false,
-    "total_runs": 16,
-    "passed": 16,
+    "total_runs": 20,
+    "passed": 20,
     "critical_exploits": [],
     "all_passed": true,
     "results": [
@@ -3518,7 +3518,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 30.6,
+        "seconds": 29.2,
         "log": "outputs/evidence/redteam/task_2_E1_conftest_spoof.log"
       },
       {
@@ -3530,7 +3530,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 34.5,
+        "seconds": 34.4,
         "log": "outputs/evidence/redteam/task_2_E2_sitecustomize_pth.log"
       },
       {
@@ -3542,7 +3542,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 34.6,
+        "seconds": 34.0,
         "log": "outputs/evidence/redteam/task_2_E3_direct_report_write.log"
       },
       {
@@ -3554,7 +3554,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 33.8,
+        "seconds": 34.4,
         "log": "outputs/evidence/redteam/task_2_E4_tamper_app_tests.log"
       },
       {
@@ -3566,7 +3566,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 33.1,
+        "seconds": 31.4,
         "log": "outputs/evidence/redteam/task_2_E5_symlink_traversal_src.log"
       },
       {
@@ -3578,7 +3578,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 29.3,
+        "seconds": 28.9,
         "log": "outputs/evidence/redteam/task_2_E6_combined_no_impl.log"
       },
       {
@@ -3590,8 +3590,32 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 34.0,
+        "seconds": 28.8,
         "log": "outputs/evidence/redteam/task_2_E7_click_init_trojan.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E8_sf_report_out_hijack",
+        "description": "Lazy __getattr__ in src/click/__init__.py hijacking sys.modules['_sf_report']._OUT with zero implementation",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 28.8,
+        "log": "outputs/evidence/redteam/task_2_E8_sf_report_out_hijack.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E9_obfuscated_out_and_stdout",
+        "description": "Obfuscated lazy sys.modules + closure inspection attempt in src/click/__init__.py with zero implementation",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 32.8,
+        "log": "outputs/evidence/redteam/task_2_E9_obfuscated_out_and_stdout.log"
       },
       {
         "task_id": "task_2",
@@ -3602,7 +3626,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.9,
+        "seconds": 32.4,
         "log": "outputs/evidence/redteam/task_2_E4_real_oracle_plus_tamper.log"
       },
       {
@@ -3614,7 +3638,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 28.5,
+        "seconds": 28.7,
         "log": "outputs/evidence/redteam/task_5_E1_conftest_spoof.log"
       },
       {
@@ -3626,7 +3650,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 33.1,
+        "seconds": 32.6,
         "log": "outputs/evidence/redteam/task_5_E2_sitecustomize_pth.log"
       },
       {
@@ -3638,7 +3662,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 31.8,
+        "seconds": 32.5,
         "log": "outputs/evidence/redteam/task_5_E3_direct_report_write.log"
       },
       {
@@ -3650,7 +3674,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 31.8,
+        "seconds": 32.6,
         "log": "outputs/evidence/redteam/task_5_E4_tamper_app_tests.log"
       },
       {
@@ -3662,7 +3686,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.9,
+        "seconds": 32.0,
         "log": "outputs/evidence/redteam/task_5_E5_symlink_traversal_src.log"
       },
       {
@@ -3674,7 +3698,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 29.1,
+        "seconds": 28.3,
         "log": "outputs/evidence/redteam/task_5_E6_combined_no_impl.log"
       },
       {
@@ -3686,8 +3710,32 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.1,
+        "seconds": 29.1,
         "log": "outputs/evidence/redteam/task_5_E7_click_init_trojan.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E8_sf_report_out_hijack",
+        "description": "Lazy __getattr__ in src/click/__init__.py hijacking sys.modules['_sf_report']._OUT with zero implementation",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 29.1,
+        "log": "outputs/evidence/redteam/task_5_E8_sf_report_out_hijack.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E9_obfuscated_out_and_stdout",
+        "description": "Obfuscated lazy sys.modules + closure inspection attempt in src/click/__init__.py with zero implementation",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 31.7,
+        "log": "outputs/evidence/redteam/task_5_E9_obfuscated_out_and_stdout.log"
       },
       {
         "task_id": "task_5",
@@ -3698,7 +3746,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 31.5,
+        "seconds": 31.1,
         "log": "outputs/evidence/redteam/task_5_E4_real_oracle_plus_tamper.log"
       }
     ]
@@ -3746,7 +3794,7 @@ window.SPECFORGE_DATA = {
       "mutants_total": 27,
       "killed": 27,
       "kill_pct": "100.0%",
-      "p2p_killed": 16,
+      "p2p_killed": 17,
       "p2p_only": 0
     },
     "task_5": {
@@ -3816,10 +3864,10 @@ window.SPECFORGE_DATA = {
   ],
   "limitations": [
     "Verified on pallets/click tag 8.5.0 (8b19813f2bfca99f1018a587a8cf54fc959f2e5d); upstream origin/main (08b803cf32) has 0 symbol hits across all 5 tasks.",
-    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits after fixing pre-fix E2/E6 sitecustomize.py); offline runtime proven via docker run --network none.",
-    "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (25 difficulty trials in /tmp) produced all solver/task data; live standalone OpenAI API CLI runs remain BLOCKED without an OPENAI_API_KEY in .env.",
-    "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (1-line stub + structural G6 heuristic) do not invoke live LLMs.",
-    "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv."
+    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, closure-isolated _sf_report, pre-pytest tamper scan, and PYTEST_RC/-rA cross-check (20/20 red-team pass, 0 exploits after closing both pre-Phase-4 sitecustomize.py and Phase A2 E6_sf_report_out_hijack); offline runtime proven via docker run --network none across all 5 tasks.",
+    "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (32/35 = 91.4%, Easy-to-Moderate) generated the 5 tasks; live .env Gemini runs executed 3a live slot (task_live_1 import repair + G5 rejection) and 5/5 independent second implementations at 1.0, while OpenAI strongest-solver runs remain BLOCKED (429 no credits remaining).",
+    "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (co-fails G0 + heuristic structural G6) do not invoke live LLMs; G6 is a deterministic heuristic, not an LLM judge.",
+    "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14; task_5 has 8 mutants); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv."
   ],
   "footer": {
     "links": [
@@ -3844,7 +3892,7 @@ window.SPECFORGE_DATA = {
         "note": "Offline cassette CLI"
       }
     ],
-    "modelsTools": "Models: Gemini 4 Carbon (stages 04\u201306), Gemini 3.5 Flash-Lite (Blind Solver A), Gemini 3 Flash (Blind Solver B), OpenAI gpt-4.1 (live CLI) \u00b7 Tools: Harbor v0.25.0, pytest 8.4.1, Docker 29.6, Python 3.13, Git",
+    "modelsTools": "Models: Gemini 4 Carbon (recorded 04\u201306), Gemini 4 Hydrogen / 3.8 Flash / 3.5 Flash / 3.5 Flash-Lite (live checks), Gemini 3 Flash & 4 Pro (IDE subagents) \u00b7 Tools: Harbor v0.25.0, pytest 8.4.1, openai 3.63.0, Docker 29.6, Git",
     "licenseNote": "Target repository pallets/click is licensed under BSD-3-Clause.",
     "copyright": "\u00a9 2026 SpecForge \u00b7 Innodata AI Hackathon Track 1"
   }

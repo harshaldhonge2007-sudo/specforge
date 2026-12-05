@@ -18,7 +18,7 @@ COPY cassettes ./cassettes
 COPY outputs ./outputs
 COPY scripts ./scripts
 
-RUN pip install --no-cache-dir -e ./click pytest==8.4.1 "openai>=1.40.0" \
+RUN pip install --no-cache-dir -e ./click pytest==8.4.1 openai==3.63.0 \
  && pip install --no-cache-dir --no-deps -e . \
  && chmod +x /workspace/bin/specforge /workspace/scripts/docker_entrypoint.sh
 

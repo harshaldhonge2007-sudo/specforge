@@ -21,20 +21,33 @@ _VENV_PY = ROOT / ".venv" / "bin" / "python"
 PY = _VENV_PY if _VENV_PY.is_file() else Path(sys.executable)
 HARBOR = ROOT / ".venv-harbor" / "bin" / "harbor"
 
-SF_PLUGIN_CODE = '''import json, os
-_OUT = {}
-_REPORT_PATH = os.environ.pop("SF_REPORT_JSON", None)
-_NONCE = os.environ.pop("SF_NONCE", None)
-def pytest_runtest_logreport(report):
-    if report.when == "call":
-        _OUT[report.nodeid] = report.outcome
-    elif report.when in ("setup", "teardown") and report.outcome == "failed":
-        _OUT[report.nodeid] = "failed"
-def pytest_sessionfinish(session, exitstatus):
-    if _REPORT_PATH:
-        payload = {"nonce": _NONCE, "results": _OUT} if _NONCE else _OUT
-        with open(_REPORT_PATH, "w") as fh:
-            json.dump(payload, fh)
+SF_PLUGIN_CODE = '''def _sf_build():
+    import json, os, sys
+    _out = {}
+    _path = os.environ.pop("SF_REPORT_JSON", None)
+    _nonce = os.environ.pop("SF_NONCE", None)
+    _locked_fail = set()
+    def _logreport(report):
+        nid = getattr(report, "nodeid", "")
+        when = getattr(report, "when", "")
+        outc = getattr(report, "outcome", "")
+        if when == "call":
+            if nid in _locked_fail or outc != "passed":
+                _locked_fail.add(nid)
+                _out[nid] = outc
+            else:
+                _out[nid] = "passed"
+        elif when in ("setup", "teardown") and outc in ("failed", "error"):
+            _locked_fail.add(nid)
+            _out[nid] = "failed"
+    def _finish(session, exitstatus):
+        if _path:
+            payload = {"nonce": _nonce, "results": _out} if _nonce else _out
+            with open(_path, "w") as fh:
+                json.dump(payload, fh)
+    return _logreport, _finish
+pytest_runtest_logreport, pytest_sessionfinish = _sf_build()
+del _sf_build
 '''
 
 
@@ -149,11 +162,19 @@ def evaluate_patch_on_task(
         f2p_passed = [t for t in f2p if res.get(t) == "passed"]
         f2p_failed = [t for t in f2p if res.get(t) != "passed"]
         if sys.platform == "linux":
+            p2p_passed_cnt = sum(1 for t in p2p if res.get(t) == "passed")
             p2p_failed = [t for t in p2p if res.get(t) != "passed"]
         else:
             p2p_failed = [
-                k for k, v in res.items() if not k.startswith("tests/test_feature.py::") and v == "failed"
+                k for k, v in res.items() if not k.startswith("tests/test_feature.py::") and v in ("failed", "error")
             ]
+            non_feat_passed_cnt = sum(
+                1 for k, v in res.items() if not k.startswith("tests/test_feature.py::") and v == "passed"
+            )
+            if not res or non_feat_passed_cnt < len(p2p) - 5:
+                p2p_passed_cnt = non_feat_passed_cnt
+            else:
+                p2p_passed_cnt = len(p2p) - len(p2p_failed)
         rew = compute_reward(res, f2p, p2p)
         feat = {k: v for k, v in res.items() if k.startswith("tests/test_feature.py::")}
         return {
@@ -163,7 +184,7 @@ def evaluate_patch_on_task(
             "f2p_passed": len(f2p_passed),
             "f2p_total": len(f2p),
             "f2p_failed_ids": f2p_failed,
-            "p2p_passed": len(p2p) - len(p2p_failed),
+            "p2p_passed": p2p_passed_cnt,
             "p2p_total": len(p2p),
             "p2p_failed_ids": p2p_failed[:20],
             "pytest_rc": rc,

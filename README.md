@@ -7,9 +7,10 @@
 No API keys or live GitHub clones required (`vendor/click.bundle` is included and SHA-verified):
 
 ```bash
-# 1. Full Docker Clean-Room Check (zero host Python/Harbor deps; ~4m12s)
+# 1. Unpack archive and run full Docker Clean-Room Check (zero host Python/Harbor deps; ~4m53s runtime, ~53s build)
 #    Clones vendored click.bundle -> --replay -> 94/94 byte-identical diff -> 10/10 verify -> 15/15 selftest
-docker build -t specforge . && docker run --rm specforge
+unzip -q specforge_submission_final.zip -d /tmp/judge && cd /tmp/judge/specforge
+docker build -t specforge . && docker run --rm --network none specforge
 
 # 2. Local Host Compliance + Negative-Control Audit (requires Python >=3.11 + pytest==8.4.1; auto-clones ./click)
 #    Note: Check 05 runs live `harbor lint` only when `harbor` is installed; otherwise validates task.toml isolation.
@@ -23,10 +24,13 @@ bash scripts/validate_all_harbor.sh
 - `OK: 94/94 replayed files are 100% byte-identical to committed /workspace/outputs`
 - `verify-submission`: `all_passed: true` (`10/10` checks including `G2b` leakage & `selftest`)
 - `selftest`: `sensitivity 15/15, false positives 0/5` (`N10` uses mutant-derived stub patches; `N12` uses a 1-line stub + `G6` structural heuristic)
-- Harbor Docker: `nop = 0.000` (`5/5`), `oracle = 1.000` (`15/15`, `0` errors), `--platform linux/amd64` (`1,991` P2P + `26` F2P on `task_1`)
-- Security red-team: `16/16 PASS`, `0` critical exploits (fixing initial `E2`/`E6` `sitecustomize.py` vulnerability in `outputs/evidence/redteam_before_fix.json`)
+- Harbor Docker: `nop = 0.000` (`5/5`), `oracle = 1.000` (`15/15`, `0` errors), `3×` Docker P2P flakiness (`1,991` passed, `0` flakes), `--platform linux/amd64` (`1,991` P2P + `26` F2P on `task_1`)
+- Security red-team: **`20/20 PASS`, `0` critical exploits** ([redteam.json](outputs/reports/redteam.json)), closing BOTH pre-Phase-4 `E2`/`E6` `sitecustomize.py` ([redteam_before_fix.json](outputs/evidence/redteam_before_fix.json)) AND post-freeze hostile-audit `E6`/`E8`/`E9` `_sf_report._OUT` dict-hijack ([redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json))
 
-> **Provenance & Blocked-Item Disclosure ([PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)):** Task generation & G5 cassettes (`30/30` SHA-256 prompt-verified) and the `25` additional difficulty calibration runs (`35` total) were produced by Antigravity IDE subagents (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`) and replayed/graded offline. Standalone `OPENAI_API_KEY` live runs (Phase 6b single live slot, Phase 6c explicit `temperature > 0` API calibration & real-solver spec-necessity ablation, Phase 6d 10-slot live funnel) remain **`BLOCKED`** without an `OPENAI_API_KEY` in `.env` / environment.
+> **Provenance, Live Runs & OpenAI Block Disclosure ([PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md), [HOSTILE_AUDIT.md](outputs/evidence/HOSTILE_AUDIT.md)):**
+> - **Recorded Cassettes & Difficulty:** Task generation & G5 cassettes (`30/30` SHA-256 prompt-verified) and `25` additional difficulty trials (`32/35 = 91.4%` pass@1; tasks are **Easy-to-Moderate**) were recorded via helper script & IDE subagents (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`) and replayed/graded offline.
+> - **Live `.env` Gemini Runs (Executed):** Live single-slot generation (`outputs_live_demo/task_live_1` with `gemini-4-hydrogen` + `gemini-3.5-flash-lite` / `gemini-3.5-flash`) repaired an import regression and cleanly rejected `G5 spec_gap` ([live_demo_3a.json](outputs/evidence/live_run/live_demo_3a.json)). Live independent second-implementation validation scored **`5/5` at `1.0`** from `instruction.md` alone ([second_impl_experiment.json](outputs/evidence/hostile/second_impl_experiment.json)).
+> - **Blocked Items:** OpenAI strongest-solver calls (`gpt-6.2-sol`, `gpt-5.4`, `gpt-4.1`, `gpt-4o-mini`) remain **`BLOCKED`** (`RateLimitError 429: You have no credits remaining` in [model_smoke_test.json](outputs/evidence/model_smoke_test.json)); explicit API `k=3` temperature sweep & 10-slot live factory funnel (`seed=2`) were not run before freeze.
 
 ---
 

@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-05T07:34:21.931122+00:00",
+  "seed": 1,
+  "n_slots": 1,
+  "out_dir": "/workspace/outputs_live_demo",
+  "llm_stats": {
+    "calls": 10,
+    "prompt_tokens": 60403,
+    "completion_tokens": 10561,
+    "total_tokens": 92828,
+    "errors": 2,
+    "consecutive_errors": 0,
+    "by_role": {
+      "CONTRACT": {
+        "calls": 1,
+        "prompt_tokens": 2647,
+        "completion_tokens": 1235,
+        "total_tokens": 6491
+      },
+      "SOLUTION": {
+        "calls": 1,
+        "prompt_tokens": 8641,
+        "completion_tokens": 701,
+        "total_tokens": 12055
+      },
+      "TESTS": {
+        "calls": 1,
+        "prompt_tokens": 1441,
+        "completion_tokens": 2406,
+        "total_tokens": 5716
+      },
+      "INSTRUCTION": {
+        "calls": 1,
+        "prompt_tokens": 1402,
+        "completion_tokens": 1440,
+        "total_tokens": 3014
+      },
+      "REPAIR": {
+        "calls": 2,
+        "prompt_tokens": 10680,
+        "completion_tokens": 2361,
+        "total_tokens": 21775
+      },
+      "BLIND_SOLVER_A": {
+        "calls": 2,
+        "prompt_tokens": 17796,
+        "completion_tokens": 1343,
+        "total_tokens": 19139
+      },
+      "BLIND_SOLVER_B": {
+        "calls": 2,
+        "prompt_tokens": 17796,
+        "completion_tokens": 1075,
+        "total_tokens": 24638
+      }
+    },
+    "by_model": {
+      "gemini-4-hydrogen": {
+        "calls": 6,
+        "prompt_tokens": 24811,
+        "completion_tokens": 8143,
+        "total_tokens": 49051
+      },
+      "gemini-3.5-flash-lite": {
+        "calls": 2,
+        "prompt_tokens": 17796,
+        "completion_tokens": 1343,
+        "total_tokens": 19139
+      },
+      "gemini-3.5-flash": {
+        "calls": 2,
+        "prompt_tokens": 17796,
+        "completion_tokens": 1075,
+        "total_tokens": 24638
+      }
+    }
+  },
+  "results": [
+    {
+      "task_id": "task_live_1",
+      "slug": "utils_echo_json",
+      "subsystem": "Utilities (click.utils)",
+      "change_type": "structured_output_helper",
+      "attempts": [
+        {
+          "stage": "04_contract",
+          "model": "gemini-4-hydrogen",
+          "ok": true
+        },
+        {
+          "stage": "05a_solution",
+          "model": "gemini-4-hydrogen",
+          "ok": true,
+          "error": null
+        },
+        {
+          "stage": "05b_tests",
+          "model": "gemini-4-hydrogen",
+          "ok": true
+        },
+        {
+          "stage": "06_instruction",
+          "model": "gemini-4-hydrogen",
+          "ok": true
+        },
+        {
+          "stage": "07_package_round_0",
+          "ok": false,
+          "error": "cutable, \"-\"], stdin=subprocess.PIPE, stdout=subprocess.PIPE\n        )\n        rv = c.communicate(IMPORT_TEST)[0]\n        rv = rv.decode(\"utf-8\")\n        imported = json.loads(rv)\n    \n        for module in imported:\n            if module == \"click\" or module.startswith(\"click.\"):\n                continue\n>           assert module in ALLOWED_IMPORTS\nE           AssertionError: assert 'json' in {'_"
+        },
+        {
+          "stage": "05a_solution_repair_pkg_1",
+          "model": "gemini-4-hydrogen",
+          "ok": true,
+          "error": null
+        },
+        {
+          "stage": "08_blind_solver_a",
+          "model": "gemini-3.5-flash-lite",
+          "patch_valid": true,
+          "error": null
+        },
+        {
+          "stage": "08_blind_solver_b",
+          "model": "gemini-3.5-flash",
+          "patch_valid": true,
+          "error": null
+        },
+        {
+          "stage": "08_gauntlet_round_1",
+          "ok": false,
+          "failing_gates": [
+            "G5"
+          ]
+        },
+        {
+          "stage": "06_instruction_repair_2",
+          "model": "gemini-4-hydrogen",
+          "ok": true
+        },
+        {
+          "stage": "08_blind_solver_a",
+          "model": "gemini-3.5-flash-lite",
+          "patch_valid": true,
+          "error": null
+        },
+        {
+          "stage": "08_blind_solver_b",
+          "model": "gemini-3.5-flash",
+          "patch_valid": true,
+          "error": null
+        },
+        {
+          "stage": "08_gauntlet_round_2",
+          "ok": false,
+          "failing_gates": [
+            "G5"
+          ]
+        }
+      ],
+      "status": "rejected_gates_G5",
+      "gates": {
+        "G0": true,
+        "G1": true,
+        "G2": true,
+        "G2b": true,
+        "G3": true,
+        "G4": true,
+        "G5": false,
+        "G6": true
+      },
+      "harbor_nop": {
+        "returncode": 0,
+        "mean_reward": null,
+        "output_tail": "  1/1 Mean: 0.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:30 0:00:00\nadhoc \u2022 nop\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 0.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 30s\nResults written to \n/workspace/outputs_live_demo/_harbor_jobs_task_live\n_1_nop/2026-12-05__13-03-16/result.json\nInspect results by running `harbor view \n/workspace/outputs_live_demo/_harbor_jobs_task_live\n_1_nop`\nShare results by running `harbor upload \n/workspace/outputs_live_demo/_harbor_jobs_task_live\n_1_nop/2026-12-05__13-03-16`\n\n"
+      },
+      "harbor_oracle": {
+        "returncode": 0,
+        "mean_reward": null,
+        "output_tail": "  1/1 Mean: 1.000 \u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501 0:00:28 0:00:00\nadhoc \u2022 oracle\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Trials \u2503 Exceptions \u2503  Mean \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502      1 \u2502          0 \u2502 1.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503 Reward \u2503 Count \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502 1.0    \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 28s\nResults written to \n/workspace/outputs_live_demo/_harbor_jobs_task_live\n_1_oracle/2026-12-05__13-03-51/result.json\nInspect results by running `harbor view \n/workspace/outputs_live_demo/_harbor_jobs_task_live\n_1_oracle`\nShare results by running `harbor upload \n/workspace/outputs_live_demo/_harbor_jobs_task_live\n_1_oracle/2026-12-05__13-03-51`\n\n"
+      },
+      "all_gates_pass": false,
+      "kill_pct": "95.5%",
+      "elapsed_sec": 383.21
+    }
+  ]
+}

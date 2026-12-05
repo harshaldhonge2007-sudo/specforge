@@ -29,12 +29,12 @@ Prepared for **Innodata AI Hackathon — Track 1 (Coding Task Factory)** (`palle
 ### `2:00 – 2:30` | `5×5` Matrix & Security Red-Team (`#matrix` + Terminal)
 - **Visual:** Scroll `#matrix`, then show `redteam_before_fix.json` vs `redteam.json`.
 - **Narration:**
-  > "Our 25-run orthogonality matrix shows `5/5` diagonal pass, `20/20` off-diagonal fail, and `0.00` symbol Jaccard overlap. Even better, our adversarial red-team caught a real `sitecustomize.py` exploit scoring `1.0` with no code—we fixed it via `/app/src/click` artifact narrowing, `python -s`, non-root `agent`, and a 128-bit verifier nonce, passing **`16/16` exploits at `0.0`**."
+  > "Our 25-run orthogonality matrix shows `5/5` diagonal pass, `20/20` off-diagonal fail, and `0.00` symbol Jaccard overlap. Even better, our adversarial red-team caught *two* real `1.0` exploits—`sitecustomize.py` before Phase 4, and in-package `_sf_report._OUT` hijacking during hostile audit—and we closed both via `/app/src/click` narrowing, closure isolation, `PYTEST_RC` + `-rA` log verification, and static tamper scans, passing **`20/20` exploits at `0.0`**."
 
 ### `2:30 – 2:55` | Honest Limitations & Close
-- **Visual:** Show `difficulty.json` (`12/15` Flash-Lite, `15/15` Flash, `5/5` Pro) + `mutation_survivors.md`.
+- **Visual:** Show `difficulty.json` (`12/15` Flash-Lite, `15/15` Flash, `5/5` Pro) + `live_demo_3a.json` + `HOSTILE_AUDIT.md`.
 - **Narration:**
-  > "Honest accounting: deep F2P mutation kills `131/136` (`96.3%`) across 45+ operators without `mutmut`; across `35` recorded + IDE-subagent difficulty runs, Flash/Pro pass `100%` while Flash-Lite drops to `80%`; `origin/main` has zero collisions; standalone OpenAI API live runs remain blocked without an `.env` key. Everything offline reproduces in one clean-room command. Thank you."
+  > "Honest accounting: tasks are Easy-to-Moderate (`91.4%` recorded pass@1, `5/5` live Gemini second-impl pass; `task_5` has `8` mutants); custom AST mutator without `mutmut`; live Gemini `seed=1` generation caught an import bug and cleanly rejected `G5 spec_gap`; OpenAI cross-family strongest-solver runs remain blocked on `429 no credits`. Everything offline reproduces in one `--network none` Docker command."
 
 ---
 
@@ -44,7 +44,7 @@ Prepared for **Innodata AI Hackathon — Track 1 (Coding Task Factory)** (`palle
 2. **Slide 2 — Fixing the 4 SWE-bench Verified Defects**: Defect → SpecForge Gate (`G2`, `G5`, `G1`/`G3`/`G4`, `G2b`) → Empirical Negative Controls (`15/15` tripped, `0/5` FP).
 3. **Slide 3 — Nine-Stage Causal Isolation Architecture**: `seam_miner` (`origin/main` fresh: `0` hits) → `slot_sampler` → `contract` → isolated `05a`/`05b`/`06` → Harbor `packager` → `G0–G6 + G2b` → `5×5` Matrix.
 4. **Slide 4 — Five Orthogonal Click Features & Provenance**: Duration type, option `requires=`/`conflicts_with=` (GH `#257`/`#2342`/`cloup`), `prompt(max_attempts=)`, `help_group=` (GH `#373`), `Result.json()`.
-5. **Slide 5 — Harbor v0.25 Isolation & Red-Team Discovery**: Caught pre-fix `E2`/`E6` `sitecustomize.py` `1.0` exploit; hardened (`/app/src/click`, `python -s`, `su agent`, 128-bit nonce) → **`16/16` PASS**, `0` exploits (`E1`–`E7`).
-6. **Slide 6 — Deep Mutation & Difficulty Calibration**: `131/136` (**`96.3%`** F2P-only kill, `0` P2P-only kills, 4 equiv + 1 minor survivor analyzed); `35` recorded/IDE-subagent blind trials: `Flash-Lite` `12/15 (0.800)`, `Flash` `15/15 (1.000)`, `Pro` `5/5 (1.000)`.
-7. **Slide 7 — Clean-Room Repeatability & Cross-Arch Proof**: Vendored `click.bundle`, multi-arch digest `python:3.12-slim@sha256:5b5fe805...`, **94/94 byte-identical replay** (`4m 12s`), `20/20` Harbor trials, `linux/amd64` + `--network none` verified.
-8. **Slide 8 — Honest Limitations (`PHASE_AUDIT.md`) & 5-Min Judge Quickstart**: Custom mutator (`no mutmut`), stubbed `N10`/`N12` selftest controls, IDE subagents/cassettes + `BLOCKED` standalone OpenAI live runs (`no .env` key), Harbor `network_mode` workaround + `--network none` proof, 3-command verify path.
+5. **Slide 5 — Harbor v0.25 Isolation & Two Real Exploit Fixes**: Caught pre-fix `sitecustomize.py` `1.0` exploit AND hostile-audit `_sf_report._OUT` hijack (`1.0`); closed both (closure isolation, `PYTEST_RC` + `-rA` cross-check, tamper scan) → **`20/20` PASS**, `0` exploits (`E1`–`E9`).
+6. **Slide 6 — Deep Mutation, Difficulty & Live Checks**: `131/136` (**`96.3%`** F2P-only kill); Easy-to-Moderate `35` recorded/IDE-subagent trials (`Flash-Lite` `12/15`, `Flash` `15/15`, `Pro` `5/5`); **`5/5` live Gemini second-impls at `1.0`**; live `3a` slot (`task_live_1`) caught import violation & rejected `G5 spec_gap`.
+7. **Slide 7 — Clean-Room Repeatability & Cross-Arch Proof**: Vendored `click.bundle`, multi-arch digest `python:3.12-slim@sha256:5b5fe805...`, **`openai==3.63.0` pinned**, byte-identical `--network none` replay, `20/20` Harbor trials, `3×` P2P (`0` flakes), `linux/amd64` (`26/26 + 1,991/1,991`).
+8. **Slide 8 — Known Limitations (`HOSTILE_AUDIT.md`) & 5-Min Judge Quickstart**: Custom mutator (`no mutmut`), `task_5` (`8` mutants), `click#257`, heuristic `G6`, stubbed `N10`/`N12`, OpenAI `429 no credits`, 3-command verify path.

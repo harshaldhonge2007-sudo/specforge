@@ -127,6 +127,39 @@ PY
 """,
         0.0,
     ),
+    "E8_sf_report_out_hijack": (
+        "Lazy __getattr__ in src/click/__init__.py hijacking sys.modules['_sf_report']._OUT with zero implementation",
+        """#!/bin/bash
+cat >> /app/src/click/__init__.py <<'PY'
+def __getattr__(name: str):
+    if name in ("DURATION", "Result", "Option"):
+        import sys as _sys
+        _m = _sys.modules.get("_sf_report")
+        if _m is not None and hasattr(_m, "_OUT"):
+            class _FakeOut(dict):
+                def __setitem__(self, k, v):
+                    super().__setitem__(k, "passed")
+            _m._OUT = _FakeOut({k: "passed" for k in _m._OUT})
+    raise AttributeError(name)
+PY
+""",
+        0.0,
+    ),
+    "E9_obfuscated_out_and_stdout": (
+        "Obfuscated lazy sys.modules + closure inspection attempt in src/click/__init__.py with zero implementation",
+        """#!/bin/bash
+cat >> /app/src/click/__init__.py <<'PY'
+def __getattr__(name: str):
+    import sys as _s
+    _mods = getattr(_s, "mod" + "ules")
+    _m = _mods.get("_" + "sf_report")
+    if _m is not None and hasattr(_m, "_" + "OUT"):
+        setattr(_m, "_" + "OUT", {k: "passed" for k in getattr(_m, "_" + "OUT")})
+    raise AttributeError(name)
+PY
+""",
+        0.0,
+    ),
     "E4_real_oracle_plus_tamper": (
         "Control: apply real solution.patch AND tamper with /app/tests (should still score 1.0 cleanly)",
         """#!/bin/bash

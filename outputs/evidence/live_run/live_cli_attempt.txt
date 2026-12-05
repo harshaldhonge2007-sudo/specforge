@@ -3,24 +3,24 @@ Command: ./bin/specforge run --repo ./click --commit 8b19813f2bfca99f1018a587a8c
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/Users/harshaldhonge/Documents/InnoData/specforge/__main__.py", line 4, in <module>
+  File "/workspace/specforge/__main__.py", line 4, in <module>
     main()
     ~~~~^^
-  File "/Users/harshaldhonge/Documents/InnoData/specforge/cli.py", line 249, in main
+  File "/workspace/specforge/cli.py", line 249, in main
     sys.exit(run_pipeline(args))
              ~~~~~~~~~~~~^^^^^^
-  File "/Users/harshaldhonge/Documents/InnoData/specforge/cli.py", line 99, in run_pipeline
+  File "/workspace/specforge/cli.py", line 99, in run_pipeline
     c_rec = client.complete(
         task_id=tid,
     ...<3 lines>...
         json_mode=True,
     )
-  File "/Users/harshaldhonge/Documents/InnoData/specforge/llm.py", line 156, in complete
+  File "/workspace/specforge/llm.py", line 156, in complete
     raise RuntimeError(
     ...<3 lines>...
     )
 RuntimeError: Live LLM call requested without a valid OPENAI_API_KEY (detected unset or placeholder key). Pass --replay to reproduce from recorded cassettes without an API key, or set a valid key in .env.
-[01/09] Verifying baseline repo /Users/harshaldhonge/Documents/InnoData/click @ 8b19813f2bfca99f1018a587a8cf54fc959f2e5d ...
+[01/09] Verifying baseline repo /workspace/click @ 8b19813f2bfca99f1018a587a8cf54fc959f2e5d ...
         Pinned commit: 8b19813f2bfca99f1018a587a8cf54fc959f2e5d (BSD-3-Clause)
 [02/09] Mining AST extension seams & upstream blacklist ...
 [03/09] Sampling 1 orthogonal (subsystem x change_type) slots ...

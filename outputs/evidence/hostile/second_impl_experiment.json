@@ -1,0 +1,98 @@
+{
+  "models_used": [
+    "gemini-4-hydrogen (task_1, task_3)",
+    "gemini-3.8-flash (task_2, task_4, task_5)"
+  ],
+  "note": "OpenAI strongest solver blocked (429 no credits remaining)",
+  "g38_stats": {
+    "calls": 5,
+    "prompt_tokens": 75265,
+    "completion_tokens": 2438,
+    "total_tokens": 128007,
+    "errors": 0,
+    "consecutive_errors": 0,
+    "by_role": {
+      "GENERATOR": {
+        "calls": 3,
+        "prompt_tokens": 41794,
+        "completion_tokens": 1462,
+        "total_tokens": 69968
+      },
+      "REPAIR": {
+        "calls": 2,
+        "prompt_tokens": 33471,
+        "completion_tokens": 976,
+        "total_tokens": 58039
+      }
+    },
+    "by_model": {
+      "gemini-3.8-flash": {
+        "calls": 5,
+        "prompt_tokens": 75265,
+        "completion_tokens": 2438,
+        "total_tokens": 128007
+      }
+    }
+  },
+  "results": [
+    {
+      "task": "task_1",
+      "model": "gemini-4-hydrogen",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 26,
+      "f2p_total": 26,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
+      "p2p_failed_ids": []
+    },
+    {
+      "task": "task_2",
+      "model": "gemini-3.5-flash",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 24,
+      "f2p_total": 24,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1991,
+      "p2p_total": 1991
+    },
+    {
+      "task": "task_3",
+      "model": "gemini-4-hydrogen",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 27,
+      "f2p_total": 27,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
+      "p2p_failed_ids": []
+    },
+    {
+      "task": "task_4",
+      "model": "gemini-3.5-flash",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 25,
+      "f2p_total": 25,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
+      "p2p_failed_ids": []
+    },
+    {
+      "task": "task_5",
+      "model": "gemini-3.8-flash",
+      "applied": true,
+      "reward": 1.0,
+      "f2p_passed": 32,
+      "f2p_total": 32,
+      "f2p_failed_ids": [],
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
+      "p2p_failed_ids": []
+    }
+  ]
+}

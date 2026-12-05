@@ -449,10 +449,10 @@ def main() -> None:
         "complianceChecks": compliance["checks"],
         "limitations": [
             f"Verified on pallets/click tag 8.5.0 ({base_commit}); upstream origin/main ({ufr['origin_main_sha'][:10] if ufr else 'checked'}) has 0 symbol hits across all 5 tasks.",
-            "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits after fixing pre-fix E2/E6 sitecustomize.py); offline runtime proven via docker run --network none.",
-            "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (25 difficulty trials in /tmp) produced all solver/task data; live standalone OpenAI API CLI runs remain BLOCKED without an OPENAI_API_KEY in .env.",
-            "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (1-line stub + structural G6 heuristic) do not invoke live LLMs.",
-            "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv.",
+            "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, closure-isolated _sf_report, pre-pytest tamper scan, and PYTEST_RC/-rA cross-check (20/20 red-team pass, 0 exploits after closing both pre-Phase-4 sitecustomize.py and Phase A2 E6_sf_report_out_hijack); offline runtime proven via docker run --network none across all 5 tasks.",
+            "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (32/35 = 91.4%, Easy-to-Moderate) generated the 5 tasks; live .env Gemini runs executed 3a live slot (task_live_1 import repair + G5 rejection) and 5/5 independent second implementations at 1.0, while OpenAI strongest-solver runs remain BLOCKED (429 no credits remaining).",
+            "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (co-fails G0 + heuristic structural G6) do not invoke live LLMs; G6 is a deterministic heuristic, not an LLM judge.",
+            "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14; task_5 has 8 mutants); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv.",
         ],
         "footer": {
             "links": [
@@ -461,7 +461,7 @@ def main() -> None:
                 {"label": "Matrix", "href": "#matrix", "note": "5×5 cross-task isolation"},
                 {"label": "Replay", "href": "#replay", "note": "Offline cassette CLI"},
             ],
-            "modelsTools": "Models: Gemini 4 Carbon (stages 04–06), Gemini 3.5 Flash-Lite (Blind Solver A), Gemini 3 Flash (Blind Solver B), OpenAI gpt-4.1 (live CLI) · Tools: Harbor v0.25.0, pytest 8.4.1, Docker 29.6, Python 3.13, Git",
+            "modelsTools": "Models: Gemini 4 Carbon (recorded 04–06), Gemini 4 Hydrogen / 3.8 Flash / 3.5 Flash / 3.5 Flash-Lite (live checks), Gemini 3 Flash & 4 Pro (IDE subagents) · Tools: Harbor v0.25.0, pytest 8.4.1, openai 3.63.0, Docker 29.6, Git",
             "licenseNote": "Target repository pallets/click is licensed under BSD-3-Clause.",
             "copyright": "© 2026 SpecForge · Innodata AI Hackathon Track 1",
         },

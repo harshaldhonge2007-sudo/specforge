@@ -1,6 +1,9 @@
-platform: linux/amd64 (uname -m = x86_64)
-image: outputs/task_1/environment (FROM python:3.12-slim@sha256:5b5fe805...)
-reward: 1.0
-nonce: 2124a71b4e6f675e645357dc7c54cac9
-f2p_passed: 26/26
-p2p_passed: 1991/1991
+=== linux/amd64 Task 1 Hardened Verifier Check ===
+image=sha256:725ab08fa2aa4ea4c0daabb0497caa9c17bea2fe44c161cb72355768a13ae493
+stdout=x86_64
+1.0
+stderr=''
+reward=1.0
+f2p_passed=26/26
+p2p_passed=1991/1991
+pytest_summary=2017 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.58s

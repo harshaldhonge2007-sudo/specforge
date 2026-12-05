@@ -6,5 +6,5 @@
 === task_3: F2P kill 31/33 (93.9%) pass=True | P2P killed=7 (P2P-only=0) ===
   SURV M18 src/click/termui.py:275 [gte_to_eq] p2p_killed=False (None) | if max_attempts is not None and attempts >= max_attempts: -> if max_attempts is not None and attempts == max_attempts:
   SURV M25 src/click/termui.py:287 [elif_to_if] p2p_killed=False (None) | elif max_attempts is not None: -> if max_attempts is not None:
-=== task_4: F2P kill 27/27 (100.0%) pass=True | P2P killed=16 (P2P-only=0) ===
+=== task_4: F2P kill 27/27 (100.0%) pass=True | P2P killed=17 (P2P-only=0) ===
 === task_5: F2P kill 8/8 (100.0%) pass=True | P2P killed=0 (P2P-only=0) ===

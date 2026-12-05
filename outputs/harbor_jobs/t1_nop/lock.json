@@ -1,6 +1,6 @@
 {
     "schema_version": 3,
-    "created_at": "2026-12-05T06:15:23.803445Z",
+    "created_at": "2026-12-05T08:29:36.092615Z",
     "harbor": {
         "version": "0.25.0",
         "is_editable": false
@@ -9,15 +9,15 @@
     "retry": {
         "max_retries": 0,
         "exclude_exceptions": [
-            "RewardFileNotFoundError",
-            "ApiUsageLimitError",
-            "AgentAuthenticationError",
-            "VerifierTimeoutError",
             "ModelNotFoundError",
+            "VerifierOutputParseError",
+            "AgentAuthenticationError",
+            "UnsupportedModelParametersError",
+            "ApiUsageLimitError",
             "AgentSafetyRefusalError",
             "RewardFileEmptyError",
-            "VerifierOutputParseError",
-            "UnsupportedModelParametersError",
+            "RewardFileNotFoundError",
+            "VerifierTimeoutError",
             "AgentTimeoutError"
         ],
         "wait_multiplier": 1.0,
@@ -31,7 +31,7 @@
                 "name": "task_1",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:9f3188845108566fc6375e695dc7a99e547409da1133c4f2af8767cc41cd9d89",
+                "digest": "sha256:15240c34aeda56d7a38235fe96f18c445ea84a252d78ebb73f7260e89cc8c56e",
                 "path": "outputs/task_1"
             },
             "install_only": false,

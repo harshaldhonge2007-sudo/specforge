@@ -1,0 +1,379 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 969B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 285B done
+#3 DONE 0.0s
+
+#4 [ 1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 15.93kB 0.0s done
+#5 DONE 0.0s
+
+#6 [ 2/12] RUN apt-get update  && apt-get install -y --no-install-recommends git less ca-certificates diffutils  && rm -rf /var/lib/apt/lists/*
+#6 0.247 Hit:1 http://deb.debian.org/debian trixie InRelease
+#6 0.257 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#6 0.348 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#6 0.365 Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+#6 1.072 Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+#6 1.086 Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [317 kB]
+#6 1.602 Fetched 10.0 MB in 1s (6707 kB/s)
+#6 1.602 Reading package lists...
+#6 1.842 Reading package lists...
+#6 2.078 Building dependency tree...
+#6 2.135 Reading state information...
+#6 2.220 ca-certificates is already the newest version (20250419+deb13u1).
+#6 2.220 diffutils is already the newest version (1:3.10-4).
+#6 2.220 diffutils set to manually installed.
+#6 2.220 The following additional packages will be installed:
+#6 2.220   git-man libbrotli1 libcom-err2 libcurl3t64-gnutls liberror-perl libexpat1
+#6 2.220   libgdbm-compat4t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0 libk5crypto3
+#6 2.220   libkeyutils1 libkrb5-3 libkrb5support0 libldap2 libnghttp2-14 libnghttp3-9
+#6 2.220   libngtcp2-16 libngtcp2-crypto-gnutls8 libp11-kit0 libperl5.40 libpsl5t64
+#6 2.220   librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6
+#6 2.221   libunistring5 perl perl-modules-5.40
+#6 2.221 Suggested packages:
+#6 2.221   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#6 2.221   git-svn gnutls-bin krb5-doc krb5-user sensible-utils perl-doc
+#6 2.221   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#6 2.221   libtap-harness-archive-perl
+#6 2.221 Recommended packages:
+#6 2.221   patch ssh-client krb5-locales libldap-common publicsuffix libsasl2-modules
+#6 2.315 The following NEW packages will be installed:
+#6 2.315   git git-man less libbrotli1 libcom-err2 libcurl3t64-gnutls liberror-perl
+#6 2.315   libexpat1 libgdbm-compat4t64 libgnutls30t64 libgssapi-krb5-2 libidn2-0
+#6 2.315   libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libldap2 libnghttp2-14
+#6 2.315   libnghttp3-9 libngtcp2-16 libngtcp2-crypto-gnutls8 libp11-kit0 libperl5.40
+#6 2.315   libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libtasn1-6
+#6 2.315   libunistring5 perl perl-modules-5.40
+#6 2.381 0 upgraded, 32 newly installed, 0 to remove and 6 not upgraded.
+#6 2.381 Need to get 23.2 MB of archives.
+#6 2.381 After this operation, 123 MB of additional disk space will be used.
+#6 2.381 Get:1 http://deb.debian.org/debian trixie/main arm64 libexpat1 arm64 2.9.0-1~deb13u1 [114 kB]
+#6 2.512 Get:2 http://deb.debian.org/debian trixie/main arm64 less arm64 668-1 [156 kB]
+#6 2.596 Get:3 http://deb.debian.org/debian trixie/main arm64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+#6 2.752 Get:4 http://deb.debian.org/debian trixie/main arm64 libgdbm-compat4t64 arm64 1.24-2 [50.3 kB]
+#6 2.755 Get:5 http://deb.debian.org/debian trixie/main arm64 libperl5.40 arm64 5.40.1-6+deb13u1 [4138 kB]
+#6 3.322 Get:6 http://deb.debian.org/debian trixie/main arm64 perl arm64 5.40.1-6+deb13u1 [268 kB]
+#6 3.356 Get:7 http://deb.debian.org/debian trixie/main arm64 libbrotli1 arm64 1.1.0-2+deb13u1 [294 kB]
+#6 3.521 Get:8 http://deb.debian.org/debian trixie/main arm64 libunistring5 arm64 1.3-2 [453 kB]
+#6 3.571 Get:9 http://deb.debian.org/debian trixie/main arm64 libidn2-0 arm64 2.3.8-2 [107 kB]
+#6 3.574 Get:10 http://deb.debian.org/debian trixie/main arm64 libp11-kit0 arm64 0.25.5-3 [409 kB]
+#6 3.701 Get:11 http://deb.debian.org/debian trixie/main arm64 libtasn1-6 arm64 4.20.0-2+deb13u1 [47.3 kB]
+#6 3.716 Get:12 http://deb.debian.org/debian trixie/main arm64 libgnutls30t64 arm64 3.8.9-3+deb13u4 [1379 kB]
+#6 4.339 Get:13 http://deb.debian.org/debian-security trixie-security/main arm64 libkrb5support0 arm64 1.21.3-5+deb13u2 [33.2 kB]
+#6 4.339 Get:14 http://deb.debian.org/debian trixie/main arm64 libcom-err2 arm64 1.47.2-3+b12 [24.9 kB]
+#6 4.340 Get:15 http://deb.debian.org/debian-security trixie-security/main arm64 libk5crypto3 arm64 1.21.3-5+deb13u2 [82.2 kB]
+#6 4.363 Get:16 http://deb.debian.org/debian trixie/main arm64 libkeyutils1 arm64 1.6.3-6 [9716 B]
+#6 4.363 Get:17 http://deb.debian.org/debian-security trixie-security/main arm64 libkrb5-3 arm64 1.21.3-5+deb13u2 [309 kB]
+#6 4.497 Get:18 http://deb.debian.org/debian-security trixie-security/main arm64 libgssapi-krb5-2 arm64 1.21.3-5+deb13u2 [128 kB]
+#6 4.545 Get:19 http://deb.debian.org/debian trixie/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg1-9 [20.1 kB]
+#6 4.545 Get:20 http://deb.debian.org/debian trixie/main arm64 libsasl2-2 arm64 2.1.28+dfsg1-9 [55.6 kB]
+#6 4.657 Get:21 http://deb.debian.org/debian trixie/main arm64 libldap2 arm64 2.6.10+dfsg-1 [179 kB]
+#6 4.727 Get:22 http://deb.debian.org/debian trixie/main arm64 libnghttp2-14 arm64 1.64.0-1.1+deb13u2 [71.6 kB]
+#6 4.748 Get:23 http://deb.debian.org/debian trixie/main arm64 libnghttp3-9 arm64 1.8.0-1 [63.2 kB]
+#6 4.761 Get:24 http://deb.debian.org/debian trixie/main arm64 libngtcp2-16 arm64 1.11.0-1+deb13u1 [121 kB]
+#6 4.850 Get:25 http://deb.debian.org/debian trixie/main arm64 libngtcp2-crypto-gnutls8 arm64 1.11.0-1+deb13u1 [28.4 kB]
+#6 4.851 Get:26 http://deb.debian.org/debian trixie/main arm64 libpsl5t64 arm64 0.21.2-1.1+b1 [57.1 kB]
+#6 4.868 Get:27 http://deb.debian.org/debian trixie/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b5 [56.8 kB]
+#6 5.020 Get:28 http://deb.debian.org/debian trixie/main arm64 libssh2-1t64 arm64 1.11.1-1+deb13u2 [236 kB]
+#6 5.465 Get:29 http://deb.debian.org/debian trixie/main arm64 libcurl3t64-gnutls arm64 8.14.1-2+deb13u7 [354 kB]
+#6 6.079 Get:30 http://deb.debian.org/debian trixie/main arm64 liberror-perl all 0.17030-1 [26.9 kB]
+#6 6.184 Get:31 http://deb.debian.org/debian trixie/main arm64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#6 9.048 Get:32 http://deb.debian.org/debian trixie/main arm64 git arm64 1:2.47.3-0+deb13u1 [8666 kB]
+#6 26.04 debconf: unable to initialize frontend: Dialog
+#6 26.04 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#6 26.04 debconf: falling back to frontend: Readline
+#6 26.04 debconf: unable to initialize frontend: Readline
+#6 26.04 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/aarch64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/aarch64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/aarch64-linux-gnu/perl-base /usr/lib/aarch64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 32.)
+#6 26.04 debconf: falling back to frontend: Teletype
+#6 26.05 debconf: unable to initialize frontend: Teletype
+#6 26.05 debconf: (This frontend requires a controlling tty.)
+#6 26.05 debconf: falling back to frontend: Noninteractive
+#6 26.62 Fetched 23.2 MB in 24s (980 kB/s)
+#6 26.63 Selecting previously unselected package libexpat1:arm64.
+#6 26.63 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5654 files and directories currently installed.)
+#6 26.64 Preparing to unpack .../00-libexpat1_2.9.0-1~deb13u1_arm64.deb ...
+#6 26.65 Unpacking libexpat1:arm64 (2.9.0-1~deb13u1) ...
+#6 26.66 Selecting previously unselected package less.
+#6 26.66 Preparing to unpack .../01-less_668-1_arm64.deb ...
+#6 26.66 Unpacking less (668-1) ...
+#6 26.67 Selecting previously unselected package perl-modules-5.40.
+#6 26.67 Preparing to unpack .../02-perl-modules-5.40_5.40.1-6+deb13u1_all.deb ...
+#6 26.67 Unpacking perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#6 26.82 Selecting previously unselected package libgdbm-compat4t64:arm64.
+#6 26.82 Preparing to unpack .../03-libgdbm-compat4t64_1.24-2_arm64.deb ...
+#6 26.82 Unpacking libgdbm-compat4t64:arm64 (1.24-2) ...
+#6 26.83 Selecting previously unselected package libperl5.40:arm64.
+#6 26.83 Preparing to unpack .../04-libperl5.40_5.40.1-6+deb13u1_arm64.deb ...
+#6 26.83 Unpacking libperl5.40:arm64 (5.40.1-6+deb13u1) ...
+#6 27.01 Selecting previously unselected package perl.
+#6 27.01 Preparing to unpack .../05-perl_5.40.1-6+deb13u1_arm64.deb ...
+#6 27.01 Unpacking perl (5.40.1-6+deb13u1) ...
+#6 27.03 Selecting previously unselected package libbrotli1:arm64.
+#6 27.03 Preparing to unpack .../06-libbrotli1_1.1.0-2+deb13u1_arm64.deb ...
+#6 27.03 Unpacking libbrotli1:arm64 (1.1.0-2+deb13u1) ...
+#6 27.05 Selecting previously unselected package libunistring5:arm64.
+#6 27.05 Preparing to unpack .../07-libunistring5_1.3-2_arm64.deb ...
+#6 27.05 Unpacking libunistring5:arm64 (1.3-2) ...
+#6 27.08 Selecting previously unselected package libidn2-0:arm64.
+#6 27.08 Preparing to unpack .../08-libidn2-0_2.3.8-2_arm64.deb ...
+#6 27.08 Unpacking libidn2-0:arm64 (2.3.8-2) ...
+#6 27.09 Selecting previously unselected package libp11-kit0:arm64.
+#6 27.09 Preparing to unpack .../09-libp11-kit0_0.25.5-3_arm64.deb ...
+#6 27.09 Unpacking libp11-kit0:arm64 (0.25.5-3) ...
+#6 27.11 Selecting previously unselected package libtasn1-6:arm64.
+#6 27.12 Preparing to unpack .../10-libtasn1-6_4.20.0-2+deb13u1_arm64.deb ...
+#6 27.12 Unpacking libtasn1-6:arm64 (4.20.0-2+deb13u1) ...
+#6 27.13 Selecting previously unselected package libgnutls30t64:arm64.
+#6 27.13 Preparing to unpack .../11-libgnutls30t64_3.8.9-3+deb13u4_arm64.deb ...
+#6 27.13 Unpacking libgnutls30t64:arm64 (3.8.9-3+deb13u4) ...
+#6 27.17 Selecting previously unselected package libkrb5support0:arm64.
+#6 27.17 Preparing to unpack .../12-libkrb5support0_1.21.3-5+deb13u2_arm64.deb ...
+#6 27.18 Unpacking libkrb5support0:arm64 (1.21.3-5+deb13u2) ...
+#6 27.19 Selecting previously unselected package libcom-err2:arm64.
+#6 27.19 Preparing to unpack .../13-libcom-err2_1.47.2-3+b12_arm64.deb ...
+#6 27.19 Unpacking libcom-err2:arm64 (1.47.2-3+b12) ...
+#6 27.20 Selecting previously unselected package libk5crypto3:arm64.
+#6 27.20 Preparing to unpack .../14-libk5crypto3_1.21.3-5+deb13u2_arm64.deb ...
+#6 27.20 Unpacking libk5crypto3:arm64 (1.21.3-5+deb13u2) ...
+#6 27.21 Selecting previously unselected package libkeyutils1:arm64.
+#6 27.21 Preparing to unpack .../15-libkeyutils1_1.6.3-6_arm64.deb ...
+#6 27.21 Unpacking libkeyutils1:arm64 (1.6.3-6) ...
+#6 27.22 Selecting previously unselected package libkrb5-3:arm64.
+#6 27.22 Preparing to unpack .../16-libkrb5-3_1.21.3-5+deb13u2_arm64.deb ...
+#6 27.22 Unpacking libkrb5-3:arm64 (1.21.3-5+deb13u2) ...
+#6 27.24 Selecting previously unselected package libgssapi-krb5-2:arm64.
+#6 27.24 Preparing to unpack .../17-libgssapi-krb5-2_1.21.3-5+deb13u2_arm64.deb ...
+#6 27.25 Unpacking libgssapi-krb5-2:arm64 (1.21.3-5+deb13u2) ...
+#6 27.26 Selecting previously unselected package libsasl2-modules-db:arm64.
+#6 27.26 Preparing to unpack .../18-libsasl2-modules-db_2.1.28+dfsg1-9_arm64.deb ...
+#6 27.26 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg1-9) ...
+#6 27.27 Selecting previously unselected package libsasl2-2:arm64.
+#6 27.27 Preparing to unpack .../19-libsasl2-2_2.1.28+dfsg1-9_arm64.deb ...
+#6 27.27 Unpacking libsasl2-2:arm64 (2.1.28+dfsg1-9) ...
+#6 27.28 Selecting previously unselected package libldap2:arm64.
+#6 27.28 Preparing to unpack .../20-libldap2_2.6.10+dfsg-1_arm64.deb ...
+#6 27.28 Unpacking libldap2:arm64 (2.6.10+dfsg-1) ...
+#6 27.30 Selecting previously unselected package libnghttp2-14:arm64.
+#6 27.30 Preparing to unpack .../21-libnghttp2-14_1.64.0-1.1+deb13u2_arm64.deb ...
+#6 27.30 Unpacking libnghttp2-14:arm64 (1.64.0-1.1+deb13u2) ...
+#6 27.31 Selecting previously unselected package libnghttp3-9:arm64.
+#6 27.31 Preparing to unpack .../22-libnghttp3-9_1.8.0-1_arm64.deb ...
+#6 27.31 Unpacking libnghttp3-9:arm64 (1.8.0-1) ...
+#6 27.33 Selecting previously unselected package libngtcp2-16:arm64.
+#6 27.33 Preparing to unpack .../23-libngtcp2-16_1.11.0-1+deb13u1_arm64.deb ...
+#6 27.33 Unpacking libngtcp2-16:arm64 (1.11.0-1+deb13u1) ...
+#6 27.34 Selecting previously unselected package libngtcp2-crypto-gnutls8:arm64.
+#6 27.34 Preparing to unpack .../24-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_arm64.deb ...
+#6 27.34 Unpacking libngtcp2-crypto-gnutls8:arm64 (1.11.0-1+deb13u1) ...
+#6 27.36 Selecting previously unselected package libpsl5t64:arm64.
+#6 27.36 Preparing to unpack .../25-libpsl5t64_0.21.2-1.1+b1_arm64.deb ...
+#6 27.36 Unpacking libpsl5t64:arm64 (0.21.2-1.1+b1) ...
+#6 27.37 Selecting previously unselected package librtmp1:arm64.
+#6 27.37 Preparing to unpack .../26-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_arm64.deb ...
+#6 27.37 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#6 27.38 Selecting previously unselected package libssh2-1t64:arm64.
+#6 27.38 Preparing to unpack .../27-libssh2-1t64_1.11.1-1+deb13u2_arm64.deb ...
+#6 27.38 Unpacking libssh2-1t64:arm64 (1.11.1-1+deb13u2) ...
+#6 27.40 Selecting previously unselected package libcurl3t64-gnutls:arm64.
+#6 27.40 Preparing to unpack .../28-libcurl3t64-gnutls_8.14.1-2+deb13u7_arm64.deb ...
+#6 27.40 Unpacking libcurl3t64-gnutls:arm64 (8.14.1-2+deb13u7) ...
+#6 27.42 Selecting previously unselected package liberror-perl.
+#6 27.42 Preparing to unpack .../29-liberror-perl_0.17030-1_all.deb ...
+#6 27.42 Unpacking liberror-perl (0.17030-1) ...
+#6 27.45 Selecting previously unselected package git-man.
+#6 27.45 Preparing to unpack .../30-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#6 27.45 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#6 27.51 Selecting previously unselected package git.
+#6 27.51 Preparing to unpack .../31-git_1%3a2.47.3-0+deb13u1_arm64.deb ...
+#6 27.51 Unpacking git (1:2.47.3-0+deb13u1) ...
+#6 27.72 Setting up libexpat1:arm64 (2.9.0-1~deb13u1) ...
+#6 27.72 Setting up libkeyutils1:arm64 (1.6.3-6) ...
+#6 27.72 Setting up libgdbm-compat4t64:arm64 (1.24-2) ...
+#6 27.72 Setting up libbrotli1:arm64 (1.1.0-2+deb13u1) ...
+#6 27.73 Setting up libnghttp2-14:arm64 (1.64.0-1.1+deb13u2) ...
+#6 27.73 Setting up less (668-1) ...
+#6 27.73 Setting up libcom-err2:arm64 (1.47.2-3+b12) ...
+#6 27.73 Setting up libkrb5support0:arm64 (1.21.3-5+deb13u2) ...
+#6 27.74 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg1-9) ...
+#6 27.74 Setting up libp11-kit0:arm64 (0.25.5-3) ...
+#6 27.74 Setting up libunistring5:arm64 (1.3-2) ...
+#6 27.74 Setting up libk5crypto3:arm64 (1.21.3-5+deb13u2) ...
+#6 27.74 Setting up libsasl2-2:arm64 (2.1.28+dfsg1-9) ...
+#6 27.75 Setting up libnghttp3-9:arm64 (1.8.0-1) ...
+#6 27.75 Setting up perl-modules-5.40 (5.40.1-6+deb13u1) ...
+#6 27.75 Setting up libtasn1-6:arm64 (4.20.0-2+deb13u1) ...
+#6 27.75 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#6 27.75 Setting up libngtcp2-16:arm64 (1.11.0-1+deb13u1) ...
+#6 27.76 Setting up libkrb5-3:arm64 (1.21.3-5+deb13u2) ...
+#6 27.76 Setting up libssh2-1t64:arm64 (1.11.1-1+deb13u2) ...
+#6 27.76 Setting up libldap2:arm64 (2.6.10+dfsg-1) ...
+#6 27.76 Setting up libidn2-0:arm64 (2.3.8-2) ...
+#6 27.76 Setting up libperl5.40:arm64 (5.40.1-6+deb13u1) ...
+#6 27.77 Setting up perl (5.40.1-6+deb13u1) ...
+#6 27.77 Setting up libgssapi-krb5-2:arm64 (1.21.3-5+deb13u2) ...
+#6 27.77 Setting up libgnutls30t64:arm64 (3.8.9-3+deb13u4) ...
+#6 27.77 Setting up libpsl5t64:arm64 (0.21.2-1.1+b1) ...
+#6 27.78 Setting up liberror-perl (0.17030-1) ...
+#6 27.78 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+#6 27.78 Setting up libngtcp2-crypto-gnutls8:arm64 (1.11.0-1+deb13u1) ...
+#6 27.78 Setting up libcurl3t64-gnutls:arm64 (8.14.1-2+deb13u7) ...
+#6 27.79 Setting up git (1:2.47.3-0+deb13u1) ...
+#6 27.79 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#6 DONE 27.9s
+
+#7 [ 3/12] WORKDIR /workspace
+#7 DONE 0.0s
+
+#8 [ 4/12] COPY vendor/click.bundle /tmp/click.bundle
+#8 DONE 0.0s
+
+#9 [ 5/12] RUN git clone -b pinned-base /tmp/click.bundle /workspace/click  && rm -f /tmp/click.bundle  && test "$(git -C /workspace/click rev-parse HEAD)" = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+#9 0.091 Cloning into '/workspace/click'...
+#9 DONE 0.3s
+
+#10 [ 6/12] COPY pyproject.toml README.md TECHNICAL.md PROVENANCE.md ./
+#10 DONE 0.0s
+
+#11 [ 7/12] COPY specforge ./specforge
+#11 DONE 0.0s
+
+#12 [ 8/12] COPY bin ./bin
+#12 DONE 0.0s
+
+#13 [ 9/12] COPY cassettes ./cassettes
+#13 DONE 0.0s
+
+#14 [10/12] COPY outputs ./outputs
+#14 DONE 0.0s
+
+#15 [11/12] COPY scripts ./scripts
+#15 DONE 0.0s
+
+#16 [12/12] RUN pip install --no-cache-dir -e ./click pytest==8.4.1 "openai>=1.40.0"  && pip install --no-cache-dir --no-deps -e .  && chmod +x /workspace/bin/specforge /workspace/scripts/docker_entrypoint.sh
+#16 0.854 Obtaining file:///workspace/click
+#16 0.855   Installing build dependencies: started
+#16 1.393   Installing build dependencies: finished with status 'done'
+#16 1.393   Checking if build backend supports build_editable: started
+#16 1.452   Checking if build backend supports build_editable: finished with status 'done'
+#16 1.453   Getting requirements to build editable: started
+#16 1.492   Getting requirements to build editable: finished with status 'done'
+#16 1.493   Preparing editable metadata (pyproject.toml): started
+#16 1.528   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#16 1.630 Collecting pytest==8.4.1
+#16 1.844   Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+#16 1.889 Collecting openai>=1.40.0
+#16 1.927   Downloading openai-3.65.0-py3-none-any.whl.metadata (44 kB)
+#16 1.961 Collecting iniconfig>=1 (from pytest==8.4.1)
+#16 1.970   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#16 2.009 Collecting packaging>=20 (from pytest==8.4.1)
+#16 2.049   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#16 2.063 Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+#16 2.152   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#16 2.262 Collecting pygments>=2.7.2 (from pytest==8.4.1)
+#16 2.357   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#16 2.464 Collecting anyio<5,>=4.10.0 (from openai>=1.40.0)
+#16 2.474   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#16 2.645 Collecting httpx2<3,>=2.12.0 (from openai>=1.40.0)
+#16 2.662   Downloading httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+#16 2.776 Collecting jiter<1,>=0.16.0 (from openai>=1.40.0)
+#16 2.869   Downloading jiter-0.19.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (5.2 kB)
+#16 3.132 Collecting pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13 (from openai>=1.40.0)
+#16 3.183   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#16 3.280 Collecting sniffio (from openai>=1.40.0)
+#16 3.383   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#16 3.440 Collecting typing-extensions<5,>=4.14 (from openai>=1.40.0)
+#16 3.475   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#16 3.556 Collecting idna>=2.8 (from anyio<5,>=4.10.0->openai>=1.40.0)
+#16 3.578   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#16 3.623 Collecting httpcore2==2.18.0 (from httpx2<3,>=2.12.0->openai>=1.40.0)
+#16 3.665   Downloading httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+#16 3.709 Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai>=1.40.0)
+#16 3.746   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#16 3.796 Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.12.0->openai>=1.40.0)
+#16 3.847   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#16 3.906 Collecting annotated-types>=0.6.0 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=1.40.0)
+#16 3.954   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#16 4.829 Collecting pydantic-core==2.50.5 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=1.40.0)
+#16 4.861   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#16 4.897 Collecting typing-inspection>=0.4.4 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=1.40.0)
+#16 5.019   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#16 5.050 Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+#16 5.316 Downloading openai-3.65.0-py3-none-any.whl (2.5 MB)
+#16 6.372    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 2.4 MB/s eta 0:00:00
+#16 6.454 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#16 6.558 Downloading httpx2-2.18.0-py3-none-any.whl (99 kB)
+#16 6.607 Downloading httpcore2-2.18.0-py3-none-any.whl (87 kB)
+#16 6.716 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#16 6.760 Downloading jiter-0.19.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (335 kB)
+#16 7.376 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#16 7.611 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#16 7.685 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#16 8.835 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#16 13.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 507.6 kB/s eta 0:00:00
+#16 13.21 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#16 16.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 332.1 kB/s eta 0:00:00
+#16 17.00 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#16 17.20 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#16 17.31 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#16 17.34 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#16 17.55 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#16 17.61 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#16 17.67 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#16 17.73 Building wheels for collected packages: click
+#16 17.73   Building editable for click (pyproject.toml): started
+#16 17.80   Building editable for click (pyproject.toml): finished with status 'done'
+#16 17.80   Created wheel for click: filename=click-8.5.0-py3-none-any.whl size=3079 sha256=b54d69d261e8e0831b1e0cc0ef3e58d0cdf57d95cbd56ad16f4127883decebed
+#16 17.80   Stored in directory: /tmp/pip-ephem-wheel-cache-s0iehcu6/wheels/83/da/36/24d155dc615882a115179151fdbff81fa0e5626a829d7e7158
+#16 17.80 Successfully built click
+#16 17.82 Installing collected packages: typing-extensions, truststore, sniffio, pygments, pluggy, packaging, jiter, iniconfig, idna, h11, click, annotated-types, typing-inspection, pytest, pydantic-core, httpcore2, anyio, pydantic, httpx2, openai
+#16 19.74 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.0 h11-0.16.0 httpcore2-2.18.0 httpx2-2.18.0 idna-3.21 iniconfig-2.3.1 jiter-0.19.0 openai-3.65.0 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-8.4.1 sniffio-1.3.1 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+#16 19.74 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#16 19.88 
+#16 19.88 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#16 19.88 [notice] To update, run: pip install --upgrade pip
+#16 20.08 Obtaining file:///workspace
+#16 20.08   Installing build dependencies: started
+#16 21.06   Installing build dependencies: finished with status 'done'
+#16 21.06   Checking if build backend supports build_editable: started
+#16 21.15   Checking if build backend supports build_editable: finished with status 'done'
+#16 21.15   Getting requirements to build editable: started
+#16 21.22   Getting requirements to build editable: finished with status 'done'
+#16 21.22   Preparing editable metadata (pyproject.toml): started
+#16 21.29   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#16 21.30 Building wheels for collected packages: specforge
+#16 21.30   Building editable for specforge (pyproject.toml): started
+#16 21.37   Building editable for specforge (pyproject.toml): finished with status 'done'
+#16 21.38   Created wheel for specforge: filename=specforge-1.0.0-0.editable-py3-none-any.whl size=5624 sha256=24f82e118fee8afe918c140c37ce92be5e3dfbc0729e8767487867f679587775
+#16 21.38   Stored in directory: /tmp/pip-ephem-wheel-cache-_b3oxp00/wheels/b0/41/ab/4e04a8678980f3355548f1261923479fbf2a713a7393a7dea8
+#16 21.38 Successfully built specforge
+#16 21.38 Installing collected packages: specforge
+#16 21.38 Successfully installed specforge-1.0.0
+#16 21.38 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#16 21.49 
+#16 21.49 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#16 21.49 [notice] To update, run: pip install --upgrade pip
+#16 DONE 21.7s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.9s done
+#17 exporting manifest sha256:49889af25fcb111d29104261eb65477738ee79ced6e04ff8ecb4570743a52e03 done
+#17 exporting config sha256:6cdd64946142e318f634b41f122e32436b99f1f799b7716f3e5da6f4b28685b8 done
+#17 exporting attestation manifest sha256:e8b18484ec9c4c276282e9c1799f119a5c84b8e6cc9816802ec9ed56ac1be055 done
+#17 exporting manifest list sha256:b889583c05fec189d394442dce7ce6ede46a9d80a37d8018ceb1e9153ae91220 done
+#17 naming to docker.io/library/specforge-cold:latest done
+#17 unpacking to docker.io/library/specforge-cold:latest
+#17 unpacking to docker.io/library/specforge-cold:latest 0.7s done
+#17 DONE 2.7s
+docker build --no-cache -t specforge-cold /tmp/cold_judge/specforge  0.14s user 0.13s system 0% cpu 52.872 total

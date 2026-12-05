@@ -17,18 +17,28 @@ secret_pats = [
     ("Google AIza key", re.compile(r"AIza[0-9A-Za-z_-]{20,}")),
     ("Hardcoded API_KEY", re.compile(r"(?:OPENAI|GEMINI|GOOGLE|ANTHROPIC)_API_KEY\s*=\s*(?!your_|YOUR_|placeholder|changeme|\$\{|<|\")[^\s'\"]+", re.I)),
 ]
-host_tok = "/" "Users" "/" "harshal" "dhonge"
+host_tok = "/" "Users" "/" "harshal"
 host_pat = re.compile(host_tok)
 
-scan_roots = ["specforge", "bin", "scripts", "outputs/task_1", "outputs/task_2", "outputs/task_3", "outputs/task_4", "outputs/task_5", "outputs/reports"]
+scan_roots = ["specforge", "bin", "scripts", "cassettes", "outputs/task_1", "outputs/task_2", "outputs/task_3", "outputs/task_4", "outputs/task_5", "outputs/reports", "outputs/evidence", "outputs/harbor_jobs"]
 shipped_top = {"Dockerfile", ".dockerignore", "pyproject.toml", "LICENSE", "README.md", "TECHNICAL.md", "PROVENANCE.md", "PRESENTATION_AND_DEMO_GUIDE.md", "JUDGE_QA.md", "SUBMISSION_REPORT.md", "DESIGN.md", "index.html", "app.js", "data.js", "styles.css"}
 top_files = [p for p in root.glob("*") if p.is_file() and p.name in shipped_top]
+
+dotenv_vals = []
+if (root / ".env").is_file():
+    for raw in (root / ".env").read_text().splitlines():
+        s = raw.strip()
+        if s and not s.startswith("#") and "=" in s:
+            k, v = s.split("=", 1)
+            v = v.strip().strip('"').strip("'")
+            if "KEY" in k and len(v) >= 12:
+                dotenv_vals.append((k, v))
 
 secret_hits = []
 host_hits = []
 
 def scan_file(p: Path):
-    if "__pycache__" in p.parts or p.suffix in {".pyc", ".png", ".woff2", ".bundle"}:
+    if "__pycache__" in p.parts or p.suffix in {".pyc", ".png", ".woff2", ".bundle", ".gz", ".zip"}:
         return
     try:
         txt = p.read_text(encoding="utf-8", errors="ignore")
@@ -37,9 +47,11 @@ def scan_file(p: Path):
     for name, pat in secret_pats:
         if pat.search(txt):
             secret_hits.append(f"{p} [{name}]")
+    for k, v in dotenv_vals:
+        if v in txt:
+            secret_hits.append(f"{p} [.env:{k}]")
     if host_pat.search(txt):
-        if not str(p).startswith("outputs/evidence/"):
-            host_hits.append(str(p))
+        host_hits.append(str(p))
 
 for sr in scan_roots:
     sp = root / sr

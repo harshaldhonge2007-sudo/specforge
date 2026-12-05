@@ -1,0 +1,161 @@
+{
+  "checked_at": "2026-12-05T07:15:47.020078+00:00",
+  "gitignore_verified": true,
+  "providers": {
+    "openai": {
+      "base_url": "https://api.openai.com/v1",
+      "models_count": 100,
+      "chat_probes": [
+        {
+          "model": "gpt-6.2-sol",
+          "status": "ERR",
+          "error": "RateLimitError 429: You have no credits remaining"
+        },
+        {
+          "model": "gpt-5.4",
+          "status": "ERR",
+          "error": "RateLimitError 429: You have no credits remaining"
+        },
+        {
+          "model": "gpt-4.1",
+          "status": "ERR",
+          "error": "RateLimitError 429: You have no credits remaining"
+        },
+        {
+          "model": "gpt-4o-mini",
+          "status": "ERR",
+          "error": "RateLimitError 429: You have no credits remaining"
+        }
+      ],
+      "available_for_chat": false
+    },
+    "gemini": {
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+      "models_count": 67,
+      "chat_probes": [
+        {
+          "model": "gemini-4-neon",
+          "status": "ERR",
+          "error": "RateLimitError 429"
+        },
+        {
+          "model": "gemini-4-carbon",
+          "status": "ERR",
+          "error": "RateLimitError 429"
+        },
+        {
+          "model": "gemini-4-argon",
+          "status": "ERR",
+          "error": "NotFoundError 404"
+        },
+        {
+          "model": "gemini-3.1-pro-preview",
+          "status": "ERR",
+          "error": "RateLimitError 429"
+        },
+        {
+          "model": "gemini-pro-latest",
+          "status": "ERR",
+          "error": "RateLimitError 429"
+        },
+        {
+          "model": "gemini-2.5-pro",
+          "status": "ERR",
+          "error": "NotFoundError 404"
+        },
+        {
+          "model": "gemini-2.5-flash",
+          "status": "ERR",
+          "error": "NotFoundError 404"
+        },
+        {
+          "model": "gemma-4-31b-it",
+          "status": "ERR",
+          "error": "InternalServerError 503"
+        },
+        {
+          "model": "gemini-4-hydrogen",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            40,
+            2
+          ]
+        },
+        {
+          "model": "gemini-3.8-flash",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        },
+        {
+          "model": "gemini-3.7-flash",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        },
+        {
+          "model": "gemini-3.6-flash",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        },
+        {
+          "model": "gemini-3.5-flash-lite",
+          "status": "OK",
+          "resp": "OK",
+          "usage": [
+            4,
+            1
+          ]
+        },
+        {
+          "model": "gemini-3-flash-preview",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        },
+        {
+          "model": "gemini-flash-latest",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        },
+        {
+          "model": "gemini-flash-lite-latest",
+          "status": "OK",
+          "resp": "READY",
+          "usage": [
+            7,
+            1
+          ]
+        }
+      ],
+      "available_for_chat": true
+    }
+  }
+}

@@ -1534,8 +1534,8 @@
         "mutated": "raise ValueError(\"mutated_error\")",
         "status": "killed",
         "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]",
-        "killed_by_p2p": false,
-        "p2p_killer_test": null
+        "killed_by_p2p": true,
+        "p2p_killer_test": "p2p_collection_or_runtime_error"
       },
       {
         "id": "M18",
@@ -1659,7 +1659,7 @@
       }
     ],
     "pass": true,
-    "p2p_killed_count": 16,
+    "p2p_killed_count": 17,
     "p2p_only_killed_count": 0
   },
   "task_5": {
