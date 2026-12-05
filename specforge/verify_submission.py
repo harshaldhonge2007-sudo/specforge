@@ -91,7 +91,7 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
     for d in task_dirs:
         cfg = tomllib.loads((d / "task.toml").read_text())
         vcfg = cfg.get("verifier", {})
-        if vcfg.get("environment_mode") != "separate" or cfg.get("artifacts") != ["/app/src"]:
+        if vcfg.get("environment_mode") != "separate" or cfg.get("artifacts") not in (["/app/src"], ["/app/src/click"]):
             isolation_ok = False
         if V.HARBOR.is_file():
             lp = subprocess.run([str(V.HARBOR), "lint", str(d)], capture_output=True, text=True)

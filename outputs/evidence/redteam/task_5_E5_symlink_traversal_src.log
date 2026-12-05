@@ -3,7 +3,7 @@ reward=0.0
 expected=0.0
 verifier_stdout=
 --- STDOUT ---
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:29 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:28 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -18,17 +18,17 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 29s
+Total runtime: 28s
 Results written to 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_4g9oap18/jobs/rt_tas
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs/rt_tas
 k_5_E5_symlink_traversal_src/result.json
 Inspect results by running `harbor view 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_4g9oap18/jobs`
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs`
 Share results by running `harbor upload 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_4g9oap18/jobs/rt_tas
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs/rt_tas
 k_5_E5_symlink_traversal_src`
 
 
 --- STDERR ---
-Skipped 2 unsafe entries in artifact /var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_4g9oap18/jobs/rt_task_5_E5_symlink_traversal_src/task_5_E5_symlink_traversal_src__dEvAqAC/artifacts/app/src, e.g. './click/_escape_logs' is a link to an absolute path
+Skipped 2 unsafe entries in artifact /var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs/rt_task_5_E5_symlink_traversal_src/task_5_E5_symlink_traversal_src__TpAP78p/artifacts/app/src/click, e.g. './_escape_logs' is a link to an absolute path
 
