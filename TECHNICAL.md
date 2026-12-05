@@ -91,8 +91,8 @@ Audits of coding benchmarks (such as OpenAI's SWE-bench Verified audit) identify
 | `N11b` | `task_2` | Instruction names F2P test function & `tests/` path | `G2b` | `FAIL` | **YES** |
 | `N12` | `task_1` | Trivial 1-line patch & 2-test suite (score `scope=1, non_triviality=1`) | `G6` | `FAIL` | **YES** |
 
-- **Sensitivity:** **15 / 15 (100%)** fixtures tripped their exact target gate.
-- **Specificity:** **5 / 5 real tasks clean (0 false positives)** across `G0`–`G6` + `G2b` (`~51.8s` in Docker container; raw output in [gate_sensitivity.md](outputs/reports/gate_sensitivity.md)).
+- **Sensitivity:** **15 / 15 (100%)** fixtures tripped their exact target gate. Note transparently: `N10` uses **deterministic stub solver patches** (oracle patch with killed mutants applied, zero LLM calls), `N12` uses a **1-line stub patch** evaluated by `G6`'s deterministic structural heuristic (not an LLM or human judge), and `N5`/`N6` run `G1` at `repeats=1` (Harbor Docker `3x` is tested separately).
+- **Specificity:** **5 / 5 real tasks clean (0 false positives)** across `G0`–`G6` + `G2b` (`~51.8s` in Docker container; `G0, G1(repeats=1), G2, G2b, G3, G4, G6` execute live while `G5` reads pre-recorded `reports/blind_solvers.json`; raw output in [gate_sensitivity.md](outputs/reports/gate_sensitivity.md)).
 
 ---
 
@@ -151,9 +151,11 @@ Audits of coding benchmarks (such as OpenAI's SWE-bench Verified audit) identify
 
 ---
 
-## 7. Multi-Model Difficulty Calibration (35 Trials)
+## 7. Multi-Model Difficulty Calibration (`35` Trials: Recorded + IDE Subagents)
 
-Across all 5 tasks, we evaluated `k=3` blind samples on `gemini-3.5-flash-lite` (cassette sample 1 + 2 isolated `/tmp/sf_diff_*` runs), `k=3` on `gemini-3-flash`, and `k=1` on `gemini-4-pro` via `validate.evaluate_patch_on_task` ([difficulty.json](outputs/reports/difficulty.json)):
+Across all 5 tasks, we graded `35` blind patches (`k=3` on `gemini-3.5-flash-lite`, `k=3` on `gemini-3-flash`, `k=1` on `gemini-4-pro`) via `validate.evaluate_patch_on_task` ([difficulty.json](outputs/reports/difficulty.json)):
+
+- **Exact execution mode:** `10` samples (`lite_1`, `flash_1`) come from recorded `08_blind_solver_{a,b}` cassettes; `25` samples (`lite_2/3`, `flash_2/3`, `pro_1`) were run inside isolated `/tmp/sf_diff_*` Click `8.5.0` sandboxes using **Antigravity IDE `blind-solver` subagents** (IDE agent runtime, **not** standalone `OPENAI_API_KEY` API calls at explicit `temperature > 0`). Live OpenAI-API `temperature > 0` calibration and real-solver spec-necessity ablation remain **`BLOCKED`** without an `.env` key (see [PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)).
 
 | Task | `gemini-3.5-flash-lite` (`k=3`) | `gemini-3-flash` (`k=3`) | `gemini-4-pro` (`k=1`) | Observed Tier & Honest Failures |
 |---|---:|---:|---:|---|
@@ -184,8 +186,8 @@ Across all 5 tasks, we evaluated `k=3` blind samples on `gemini-3.5-flash-lite` 
 
 ## 9. Live Run Blocker, Provenance & Model/Tool Disclosure
 
-- **Provenance & Drift Guard ([PROVENANCE.md](PROVENANCE.md)):** Every recorded cassette in `cassettes/` (`30/30`) verifies `sha256(system_prompt + '\x00' + user_prompt)` inside `specforge/llm.py` (`prompt_digest`) and fails loudly on any prompt drift. `verify_submission.py` Check 08 enforces both digest parity and that every cassette model ID is declared in `outputs/task_*/task.toml`.
-- **Honest Live CLI Attempt ([live_cli_attempt.txt](outputs/evidence/live_run/live_cli_attempt.txt)):** Running live CLI mode (`./bin/specforge run ... --n 1 --out ./outputs_live_demo --model gpt-4.1`) without a `.env` key failed fast cleanly with `RuntimeError: Live LLM call requested without a valid OPENAI_API_KEY (detected unset or placeholder key)`.
+- **Provenance & Drift Guard ([PROVENANCE.md](PROVENANCE.md) & [PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)):** Every recorded cassette in `cassettes/` (`30/30`) was generated via IDE subagent stages (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`) and verifies `sha256(system_prompt + '\x00' + user_prompt)` inside `specforge/llm.py` (`prompt_digest`), failing loudly on any prompt drift. `verify_submission.py` Check 08 enforces both digest parity and that every cassette model ID is declared in `outputs/task_*/task.toml`.
+- **Honest Live CLI Attempt ([live_cli_attempt.txt](outputs/evidence/live_run/live_cli_attempt.txt)):** No valid `OPENAI_API_KEY` is present in `.env` or the process environment; running live CLI mode (`./bin/specforge run ... --n 1 --out ./outputs_live_demo --model gpt-4.1`) failed fast with `RuntimeError: Live LLM call requested without a valid OPENAI_API_KEY`. Standalone live Phase 6b/6d runs and API-driven Phase 6c ablation/temperature runs are **`BLOCKED`**.
 - **Declared Models & Tools:**
   - `gemini-4-carbon`: Stages 04–06 generation & repair loop (`cassettes/task_1..task_5/04..06`).
   - `gemini-3.5-flash-lite`: `G5` Blind Solver A + difficulty `k=3` trials.

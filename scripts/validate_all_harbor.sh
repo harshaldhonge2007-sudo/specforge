@@ -2,11 +2,14 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-HARBOR=".venv-harbor/bin/harbor"
+HARBOR="${HARBOR:-.venv-harbor/bin/harbor}"
+if [ ! -x "$HARBOR" ]; then
+  HARBOR="$(command -v harbor || true)"
+fi
 JOBS_DIR="outputs/harbor_jobs"
 
-if [ ! -x "$HARBOR" ]; then
-  echo "ERROR: $HARBOR not found" >&2
+if [ -z "$HARBOR" ] || [ ! -x "$HARBOR" ]; then
+  echo "ERROR: harbor CLI not found (.venv-harbor/bin/harbor or PATH). Install harbor==0.25.0 or set HARBOR=/path/to/harbor." >&2
   exit 1
 fi
 

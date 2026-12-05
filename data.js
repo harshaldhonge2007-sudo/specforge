@@ -18,7 +18,7 @@ window.SPECFORGE_DATA = {
     "harborVersion": "0.25.0",
     "manualFixesCount": 0,
     "status": "verified",
-    "generatedAt": "2026-12-05 06:32 UTC",
+    "generatedAt": "2026-12-05 06:55 UTC",
     "illustrativeDiff": {
       "label": "VERIFIED ORACLE PATCH \u2014 pallets/click @ 8b19813f2b",
       "file": "src/click/types.py",
@@ -3720,6 +3720,48 @@ window.SPECFORGE_DATA = {
       "mean_pass_at_1": 1.0
     }
   },
+  "mutationDeepSummary": {
+    "task_1": {
+      "mutants_total": 31,
+      "killed": 30,
+      "kill_pct": "96.8%",
+      "p2p_killed": 0,
+      "p2p_only": 0
+    },
+    "task_2": {
+      "mutants_total": 37,
+      "killed": 35,
+      "kill_pct": "94.6%",
+      "p2p_killed": 9,
+      "p2p_only": 0
+    },
+    "task_3": {
+      "mutants_total": 33,
+      "killed": 31,
+      "kill_pct": "93.9%",
+      "p2p_killed": 7,
+      "p2p_only": 0
+    },
+    "task_4": {
+      "mutants_total": 27,
+      "killed": 27,
+      "kill_pct": "100.0%",
+      "p2p_killed": 16,
+      "p2p_only": 0
+    },
+    "task_5": {
+      "mutants_total": 8,
+      "killed": 8,
+      "kill_pct": "100.0%",
+      "p2p_killed": 0,
+      "p2p_only": 0
+    }
+  },
+  "upstreamFreshness": {
+    "origin_main_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "fetched_at_utc": "2026-12-05T04:38:47Z",
+    "any_collision_review": false
+  },
   "complianceChecks": [
     {
       "check": "01_five_task_packages",
@@ -3773,11 +3815,11 @@ window.SPECFORGE_DATA = {
     }
   ],
   "limitations": [
-    "Verified on pallets/click tag 8.5.0 (8b19813f2bfca99f1018a587a8cf54fc959f2e5d); post-8.5.0 commits through 8.5.1 were also mined into the upstream exclusion blacklist.",
-    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits); offline execution proven via docker run --network none.",
-    "Attempt-1 to Attempt-2 automated repairs occurred on task_2 and task_4 (conditional Option.to_info_dict() serialization for P2P snapshot compatibility) and task_5 (replacing deprecated get_binary_stream in test_r8).",
-    "Equivalent string mutants (e.g. `not s.strip()` -> `not s.lstrip()`) and non-executable docstring/TYPE_CHECKING lines are excluded from G4 mutation denominators by AST analysis.",
-    "Offline `--replay` mode verifies SHA-256 prompt digests across all recorded cassettes in cassettes/manifest.jsonl so judges can reproduce outputs without API keys."
+    "Verified on pallets/click tag 8.5.0 (8b19813f2bfca99f1018a587a8cf54fc959f2e5d); upstream origin/main (08b803cf32) has 0 symbol hits across all 5 tasks.",
+    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits after fixing pre-fix E2/E6 sitecustomize.py); offline runtime proven via docker run --network none.",
+    "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (25 difficulty trials in /tmp) produced all solver/task data; live standalone OpenAI API CLI runs remain BLOCKED without an OPENAI_API_KEY in .env.",
+    "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (1-line stub + structural G6 heuristic) do not invoke live LLMs.",
+    "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv."
   ],
   "footer": {
     "links": [

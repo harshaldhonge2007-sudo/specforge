@@ -427,13 +427,32 @@ def main() -> None:
         "difficultySummary": json.loads((out_root / "reports" / "difficulty.json").read_text()).get("model_summary")
         if (out_root / "reports" / "difficulty.json").is_file()
         else None,
+        "mutationDeepSummary": {
+            tid: {
+                "mutants_total": r["mutants_total"],
+                "killed": r["killed"],
+                "kill_pct": r["kill_pct"],
+                "p2p_killed": r["p2p_killed_count"],
+                "p2p_only": r["p2p_only_killed_count"],
+            }
+            for tid, r in json.loads((out_root / "reports" / "mutation_deep.json").read_text()).items()
+        }
+        if (out_root / "reports" / "mutation_deep.json").is_file()
+        else None,
+        "upstreamFreshness": {
+            "origin_main_sha": ufr["origin_main_sha"],
+            "fetched_at_utc": ufr["fetched_at_utc"],
+            "any_collision_review": ufr["any_collision_review"],
+        }
+        if (ufr := (json.loads((out_root / "reports" / "upstream_freshness.json").read_text()) if (out_root / "reports" / "upstream_freshness.json").is_file() else None))
+        else None,
         "complianceChecks": compliance["checks"],
         "limitations": [
-            f"Verified on pallets/click tag 8.5.0 ({base_commit}); post-8.5.0 commits through 8.5.1 were also mined into the upstream exclusion blacklist.",
-            "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits); offline execution proven via docker run --network none.",
-            "Attempt-1 to Attempt-2 automated repairs occurred on task_2 and task_4 (conditional Option.to_info_dict() serialization for P2P snapshot compatibility) and task_5 (replacing deprecated get_binary_stream in test_r8).",
-            "Equivalent string mutants (e.g. `not s.strip()` -> `not s.lstrip()`) and non-executable docstring/TYPE_CHECKING lines are excluded from G4 mutation denominators by AST analysis.",
-            "Offline `--replay` mode verifies SHA-256 prompt digests across all recorded cassettes in cassettes/manifest.jsonl so judges can reproduce outputs without API keys.",
+            f"Verified on pallets/click tag 8.5.0 ({base_commit}); upstream origin/main ({ufr['origin_main_sha'][:10] if ufr else 'checked'}) has 0 symbol hits across all 5 tasks.",
+            "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits after fixing pre-fix E2/E6 sitecustomize.py); offline runtime proven via docker run --network none.",
+            "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (25 difficulty trials in /tmp) produced all solver/task data; live standalone OpenAI API CLI runs remain BLOCKED without an OPENAI_API_KEY in .env.",
+            "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (1-line stub + structural G6 heuristic) do not invoke live LLMs.",
+            "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv.",
         ],
         "footer": {
             "links": [

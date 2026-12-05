@@ -1,0 +1,21 @@
+End-to-end Showcase Website QA Report
+Date: 2026-12-05T12:28:37+05:30
+
+1. Served HTTP Mode (http://127.0.0.1:8787/index.html)
+- Network / HTTP Status: All 8 loaded resources returned HTTP 200 on uncached reload (0 4xx/5xx errors):
+  index.html [200], styles.css [200], data.js [200], app.js [200],
+  fonts/bricolage-grotesque-latin.woff2 [200], fonts/geist-mono-latin.woff2 [200],
+  fonts/geist-mono-symbols.woff2 [200], inline data:image/svg+xml [200].
+- Console & Page Errors: 0 console errors, 0 uncaught page errors.
+- Interactive checks verified:
+  - Hero ("SpecForge", "nop 0.0 / 1.0 oracle", "5/5 verified").
+  - Pipeline Flow (9 stages; clicking stage 08 updated card cleanly).
+  - Task cards 01-05 & Task 01 Details drawer (Overview, Contract & F2P, instruction.md, solution.patch, Blind Solvers).
+  - Gauntlet panel (G0-G6, clicking G4 & task 01 showed 96.8% / 97%).
+  - 5x5 Orthogonality Matrix (all 25 cells, clicking task_1 x task_2 updated live FAIL status and 0.00 Jaccard).
+  - Compliance / Scope drawer ("Track 1 compliance & scope · 10/10 PASS" showing all 10 checks and 5 updated limitations).
+
+2. Offline file:// Mode (./index.html)
+- Resource Loads: All 8 local assets loaded cleanly with status 200.
+- Console & Page Errors: 0 console errors, 0 uncaught page errors.
+- Rendering & Interactivity: Verified Hero, 5 task cards, Task 02 selection, and task_2 x task_2 matrix PASS update.

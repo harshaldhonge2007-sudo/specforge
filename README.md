@@ -7,22 +7,26 @@
 No API keys or live GitHub clones required (`vendor/click.bundle` is included and SHA-verified):
 
 ```bash
-# 1. Full Docker Clean-Room Check (replay -> 94/94 byte-identical diff -> 10/10 verify-submission -> 15/15 selftest; ~4m12s)
+# 1. Full Docker Clean-Room Check (zero host Python/Harbor deps; ~4m12s)
+#    Clones vendored click.bundle -> --replay -> 94/94 byte-identical diff -> 10/10 verify -> 15/15 selftest
 docker build -t specforge . && docker run --rm specforge
 
-# 2. Local Compliance + Negative-Control Audit (10/10 compliance, 15/15 sensitivity, 0/5 false positives)
+# 2. Local Host Compliance + Negative-Control Audit (requires Python >=3.11 + pytest==8.4.1; auto-clones ./click)
+#    Note: Check 05 runs live `harbor lint` only when `harbor` is installed; otherwise validates task.toml isolation.
 ./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest
 
-# 3. Full Harbor v0.25 Container Suite (5 lint + 5 nop + 15 oracle Docker trials)
+# 3. Full Harbor v0.25 Container Suite (requires `harbor==0.25.0` in .venv-harbor or PATH + Docker)
 bash scripts/validate_all_harbor.sh
 ```
 
 **Expected Verification Outputs:**
 - `OK: 94/94 replayed files are 100% byte-identical to committed /workspace/outputs`
 - `verify-submission`: `all_passed: true` (`10/10` checks including `G2b` leakage & `selftest`)
-- `selftest`: `sensitivity 15/15, false positives 0/5`
-- Harbor Docker: `nop = 0.000` (`5/5`), `oracle = 1.000` (`15/15`, `0` errors), `--platform linux/amd64` (`1,991` P2P + `26` F2P)
+- `selftest`: `sensitivity 15/15, false positives 0/5` (`N10` uses mutant-derived stub patches; `N12` uses a 1-line stub + `G6` structural heuristic)
+- Harbor Docker: `nop = 0.000` (`5/5`), `oracle = 1.000` (`15/15`, `0` errors), `--platform linux/amd64` (`1,991` P2P + `26` F2P on `task_1`)
 - Security red-team: `16/16 PASS`, `0` critical exploits (fixing initial `E2`/`E6` `sitecustomize.py` vulnerability in `outputs/evidence/redteam_before_fix.json`)
+
+> **Provenance & Blocked-Item Disclosure ([PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md)):** Task generation & G5 cassettes (`30/30` SHA-256 prompt-verified) and the `25` additional difficulty calibration runs (`35` total) were produced by Antigravity IDE subagents (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`) and replayed/graded offline. Standalone `OPENAI_API_KEY` live runs (Phase 6b single live slot, Phase 6c explicit `temperature > 0` API calibration & real-solver spec-necessity ablation, Phase 6d 10-slot live funnel) remain **`BLOCKED`** without an `OPENAI_API_KEY` in `.env` / environment.
 
 ---
 
