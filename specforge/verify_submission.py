@@ -173,6 +173,13 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
     gs_file = out_root / "reports" / "gate_sensitivity.json"
     if run_selftest_now or not gs_file.is_file():
         from . import selftest as ST
+        click_dir = V.ROOT / "click"
+        bundle = V.ROOT / "vendor" / "click.bundle"
+        if not (click_dir / ".git").exists() and bundle.is_file():
+            subprocess.run(
+                ["git", "clone", "-q", "-b", "pinned-base", str(bundle), str(click_dir)],
+                check=True,
+            )
         gs = ST.run_selftest(out_dir=out_root / "reports")
     else:
         gs = json.loads(gs_file.read_text())

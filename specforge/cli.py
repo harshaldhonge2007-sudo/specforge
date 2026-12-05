@@ -296,7 +296,19 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
+def _ensure_vendored_click() -> None:
+    """If ./click is missing in a clean-room unzip, materialize it offline from vendor/click.bundle."""
+    click_dir = V.ROOT / "click"
+    bundle = V.ROOT / "vendor" / "click.bundle"
+    if not (click_dir / ".git").exists() and bundle.is_file():
+        subprocess.run(
+            ["git", "clone", "-q", "-b", "pinned-base", str(bundle), str(click_dir)],
+            check=True,
+        )
+
+
 def main(argv: list[str] | None = None) -> None:
+    _ensure_vendored_click()
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.cmd == "run":
