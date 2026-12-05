@@ -22,7 +22,7 @@ This document records the exact provenance, prompt SHA-256 verification, and cau
 
 - Models in `cassettes/manifest.jsonl`: `gemini-4-carbon` (stages 04–06), `gemini-3.5-flash-lite` (G5 Blind Solver A), `gemini-3-flash` (G5 Blind Solver B).
 - `TECHNICAL.md` declares all three (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`) plus optional live OpenAI `gpt-4.1` support.
-- **Pre-Phase-7 `task.toml` gap noted:** Frozen `outputs/task_*/task.toml` currently lists `models = ["gemini-4-carbon"]` (stages 04–06) and omits the two G5 audit models (`gemini-3.5-flash-lite`, `gemini-3-flash`). Fixed in `specforge/cli.py` + `outputs/task_*/task.toml` during Phase 7's single package-change window.
+- **Post-Phase-7 `task.toml` Resolution:** During Phase 7's single package-change window, `specforge/cli.py` was updated to collect blind-solver models prior to `package_task`, and all 5 `outputs/task_*/task.toml` files now declare `models = ["gemini-3-flash", "gemini-3.5-flash-lite", "gemini-4-carbon"]`, verified automatically by `verify_submission.py` Check 08.
 
 ## 4. Complete Cassette Ledger (30 Cassettes)
 

@@ -18,7 +18,7 @@ window.SPECFORGE_DATA = {
     "harborVersion": "0.25.0",
     "manualFixesCount": 0,
     "status": "verified",
-    "generatedAt": "2026-12-05 03:29 UTC",
+    "generatedAt": "2026-12-05 06:32 UTC",
     "illustrativeDiff": {
       "label": "VERIFIED ORACLE PATCH \u2014 pallets/click @ 8b19813f2b",
       "file": "src/click/types.py",
@@ -47,7 +47,7 @@ window.SPECFORGE_DATA = {
       "label": "repo@base",
       "role": "Verified baseline",
       "consumes": "pallets/click 8.5.0 (8b19813f2b\u2026)",
-      "emits": "Clean tree passing 1,990 P2P tests",
+      "emits": "Clean tree passing 1,991 P2P tests",
       "feedsGate": "G0 Static Integrity"
     },
     {
@@ -109,7 +109,7 @@ window.SPECFORGE_DATA = {
       "index": "08",
       "label": "gauntlet \u21c4 repair_loop",
       "role": "G0\u2013G6 (max 3 tries)",
-      "consumes": "Harbor Docker + 60 mutants + 10 blind runs",
+      "consumes": "Harbor Docker + 136 mutants + 35 blind runs",
       "emits": "5/5 verified tasks (0 manual edits)",
       "feedsGate": "G0\u2013G6 All Gates"
     },
@@ -132,7 +132,7 @@ window.SPECFORGE_DATA = {
     {
       "id": "G1",
       "name": "Harbor Baseline & 3\u00d7 Oracle",
-      "desc": "Docker Harbor v0.25 nop = 0.000 (0 F2P pass, 1,990/1,990 P2P pass) and 3\u00d7 concurrent oracle = 1.000 in isolated separate verifier."
+      "desc": "Docker Harbor v0.25 nop = 0.000 (0 F2P pass, 1,991/1,991 P2P pass) and 3\u00d7 concurrent oracle = 1.000 in isolated separate verifier."
     },
     {
       "id": "G2",
@@ -147,7 +147,7 @@ window.SPECFORGE_DATA = {
     {
       "id": "G4",
       "name": "Mutation Adequacy",
-      "desc": "Patch-scoped executable AST/operator mutation testing >= 85% kill rate across all 5 tasks (90.5% to 100.0% measured)."
+      "desc": "Patch-scoped executable AST/operator mutation testing >= 85% F2P kill rate across all 5 tasks (93.9% to 100.0% measured, 131/136 killed)."
     },
     {
       "id": "G5",
@@ -172,10 +172,10 @@ window.SPECFORGE_DATA = {
       "filesTouched": "src/click/__init__.py, src/click/types.py",
       "difficulty": "Calibrated (1/2 blind solvers = 1.00)",
       "f2pCount": 26,
-      "p2pCount": 1990,
-      "mutants": 12,
-      "mutantsKilled": 11,
-      "mutationPct": "91.7%",
+      "p2pCount": 1991,
+      "mutants": 31,
+      "mutantsKilled": 30,
+      "mutationPct": "96.8%",
       "attempts": 1,
       "harborDocker": {
         "verified": true,
@@ -213,12 +213,12 @@ window.SPECFORGE_DATA = {
         {
           "stage": "tests",
           "status": "PASS",
-          "detail": "26 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,990 P2P tests)."
+          "detail": "26 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,991 P2P tests)."
         },
         {
           "stage": "gauntlet",
           "status": "PASS",
-          "detail": "Cleared G0\u2013G6 in 1 attempt(s); mutation kill 91.7%, harbor lint 0 warnings."
+          "detail": "Cleared G0\u2013G6 in 1 attempt(s); mutation kill 96.8%, harbor lint 0 warnings."
         },
         {
           "stage": "kept",
@@ -230,6 +230,7 @@ window.SPECFORGE_DATA = {
         "G0": "PASS",
         "G1": "PASS",
         "G2": "PASS",
+        "G2b": "PASS",
         "G3": "PASS",
         "G4": "PASS",
         "G5": "PASS",
@@ -330,110 +331,312 @@ window.SPECFORGE_DATA = {
           {
             "id": "M01",
             "file": "src/click/types.py",
+            "line": 902,
+            "operator": "dict_val_mut",
+            "original": "\"w\": \"weeks\",",
+            "mutated": "\"w\": \"mutated_weeks\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M02",
+            "file": "src/click/types.py",
+            "line": 903,
+            "operator": "dict_val_mut",
+            "original": "\"d\": \"days\",",
+            "mutated": "\"d\": \"mutated_days\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M03",
+            "file": "src/click/types.py",
+            "line": 904,
+            "operator": "dict_val_mut",
+            "original": "\"h\": \"hours\",",
+            "mutated": "\"h\": \"mutated_hours\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M04",
+            "file": "src/click/types.py",
+            "line": 905,
+            "operator": "dict_val_mut",
+            "original": "\"m\": \"minutes\",",
+            "mutated": "\"m\": \"mutated_minutes\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M05",
+            "file": "src/click/types.py",
+            "line": 906,
+            "operator": "dict_val_mut",
+            "original": "\"s\": \"seconds\",",
+            "mutated": "\"s\": \"mutated_seconds\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M06",
+            "file": "src/click/types.py",
+            "line": 918,
+            "operator": "name_attr_mut",
+            "original": "name = \"duration\"",
+            "mutated": "name = \"mutated_duration\"",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_instance_and_exports"
+          },
+          {
+            "id": "M07",
+            "file": "src/click/types.py",
             "line": 924,
             "operator": "return_to_none",
             "original": "return value",
             "mutated": "return None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_timedelta_passthrough"
           },
           {
-            "id": "M02",
+            "id": "M08",
+            "file": "src/click/types.py",
+            "line": 926,
+            "operator": "drop_strip",
+            "original": "text = value.strip()",
+            "mutated": "text = value",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
+          },
+          {
+            "id": "M09",
+            "file": "src/click/types.py",
+            "line": 928,
+            "operator": "zero_to_one",
+            "original": "pos = 0",
+            "mutated": "pos = 1",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M10",
             "file": "src/click/types.py",
             "line": 930,
             "operator": "lt_to_lte",
             "original": "while pos < len(text):",
             "mutated": "while pos <= len(text):",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
           },
           {
-            "id": "M03",
+            "id": "M11",
+            "file": "src/click/types.py",
+            "line": 930,
+            "operator": "lt_to_eq",
+            "original": "while pos < len(text):",
+            "mutated": "while pos == len(text):",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M12",
             "file": "src/click/types.py",
             "line": 933,
             "operator": "is_none_flip",
             "original": "if match is None:",
             "mutated": "if match is not None:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
           },
           {
-            "id": "M04",
+            "id": "M13",
             "file": "src/click/types.py",
             "line": 934,
             "operator": "break_to_pass",
             "original": "break",
             "mutated": "pass",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r5_invalid_inputs[   ]"
           },
           {
-            "id": "M05",
+            "id": "M14",
+            "file": "src/click/types.py",
+            "line": 934,
+            "operator": "break_to_continue",
+            "original": "break",
+            "mutated": "continue",
+            "status": "killed",
+            "killer_test": "timeout_infinite_loop"
+          },
+          {
+            "id": "M15",
+            "file": "src/click/types.py",
+            "line": 936,
+            "operator": "group_idx_2_to_1",
+            "original": "unit = _DURATION_UNITS[match.group(2)]",
+            "mutated": "unit = _DURATION_UNITS[match.group(1)]",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M16",
             "file": "src/click/types.py",
             "line": 938,
             "operator": "in_to_not_in",
             "original": "if unit in fields:",
             "mutated": "if unit not in fields:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
           },
           {
-            "id": "M06",
+            "id": "M17",
             "file": "src/click/types.py",
             "line": 939,
             "operator": "break_to_pass",
             "original": "break",
             "mutated": "pass",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_repeated_unit[1d1d]"
           },
           {
-            "id": "M07",
+            "id": "M18",
+            "file": "src/click/types.py",
+            "line": 939,
+            "operator": "break_to_continue",
+            "original": "break",
+            "mutated": "continue",
+            "status": "killed",
+            "killer_test": "timeout_infinite_loop"
+          },
+          {
+            "id": "M19",
+            "file": "src/click/types.py",
+            "line": 941,
+            "operator": "one_to_two",
+            "original": "fields[unit] = int(match.group(1))",
+            "mutated": "fields[unit] = int(match.group(2))",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M20",
+            "file": "src/click/types.py",
+            "line": 941,
+            "operator": "group_idx_1_to_2",
+            "original": "fields[unit] = int(match.group(1))",
+            "mutated": "fields[unit] = int(match.group(2))",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M21",
             "file": "src/click/types.py",
             "line": 944,
             "operator": "lt_to_lte",
             "original": "while pos < len(text) and text[pos].isspace():",
             "mutated": "while pos <= len(text) and text[pos].isspace():",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
           },
           {
-            "id": "M08",
+            "id": "M22",
+            "file": "src/click/types.py",
+            "line": 944,
+            "operator": "lt_to_eq",
+            "original": "while pos < len(text) and text[pos].isspace():",
+            "mutated": "while pos == len(text) and text[pos].isspace():",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M23",
             "file": "src/click/types.py",
             "line": 944,
             "operator": "and_to_or",
             "original": "while pos < len(text) and text[pos].isspace():",
             "mutated": "while pos < len(text) or text[pos].isspace():",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
           },
           {
-            "id": "M09",
+            "id": "M24",
             "file": "src/click/types.py",
             "line": 945,
             "operator": "inc_1_to_2",
             "original": "pos += 1",
             "mutated": "pos += 2",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
           },
           {
-            "id": "M10",
+            "id": "M25",
+            "file": "src/click/types.py",
+            "line": 945,
+            "operator": "one_to_two",
+            "original": "pos += 1",
+            "mutated": "pos += 2",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
+          },
+          {
+            "id": "M26",
+            "file": "src/click/types.py",
+            "line": 947,
+            "operator": "if_bare_negate",
+            "original": "if fields:",
+            "mutated": "if not fields:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+          },
+          {
+            "id": "M27",
             "file": "src/click/types.py",
             "line": 948,
             "operator": "return_to_none",
             "original": "return timedelta(**fields)",
             "mutated": "return None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
           },
           {
-            "id": "M11",
+            "id": "M28",
+            "file": "src/click/types.py",
+            "line": 955,
+            "operator": "str_return_mut",
+            "original": "return \"DURATION\"",
+            "mutated": "return \"mutated_DURATION\"",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r7_option_end_to_end"
+          },
+          {
+            "id": "M29",
             "file": "src/click/types.py",
             "line": 955,
             "operator": "return_to_none",
             "original": "return \"DURATION\"",
             "mutated": "return None",
-            "status": "survived"
+            "status": "survived",
+            "killer_test": null
           },
           {
-            "id": "M12",
+            "id": "M30",
+            "file": "src/click/types.py",
+            "line": 958,
+            "operator": "str_return_mut",
+            "original": "return \"DURATION\"",
+            "mutated": "return \"mutated_DURATION\"",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
+          },
+          {
+            "id": "M31",
             "file": "src/click/types.py",
             "line": 958,
             "operator": "return_to_none",
             "original": "return \"DURATION\"",
             "mutated": "return None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
           }
         ],
         "blindSolvers": {
@@ -442,7 +645,7 @@ window.SPECFORGE_DATA = {
             "applied": false,
             "reward": 0.0,
             "classification": "solver_error",
-            "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', '/private/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_bs_task_1_rgqrwu0z/solver_a.patch']' returned non-zero exit status 128."
+            "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', 'solver_a.patch']' returned non-zero exit status 128."
           },
           "solver_b": {
             "model": "gemini-3-flash",
@@ -451,8 +654,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 26,
             "f2p_total": 26,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           }
         }
@@ -469,10 +672,10 @@ window.SPECFORGE_DATA = {
       "filesTouched": "src/click/core.py",
       "difficulty": "Calibrated (2/2 blind solvers = 1.00)",
       "f2pCount": 24,
-      "p2pCount": 1990,
-      "mutants": 21,
-      "mutantsKilled": 19,
-      "mutationPct": "90.5%",
+      "p2pCount": 1991,
+      "mutants": 37,
+      "mutantsKilled": 35,
+      "mutationPct": "94.6%",
       "attempts": 2,
       "harborDocker": {
         "verified": true,
@@ -510,12 +713,12 @@ window.SPECFORGE_DATA = {
         {
           "stage": "tests",
           "status": "PASS",
-          "detail": "24 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,990 P2P tests)."
+          "detail": "24 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,991 P2P tests)."
         },
         {
           "stage": "gauntlet",
           "status": "PASS",
-          "detail": "Cleared G0\u2013G6 in 2 attempt(s); mutation kill 90.5%, harbor lint 0 warnings."
+          "detail": "Cleared G0\u2013G6 in 2 attempt(s); mutation kill 94.6%, harbor lint 0 warnings."
         },
         {
           "stage": "kept",
@@ -527,6 +730,7 @@ window.SPECFORGE_DATA = {
         "G0": "PASS",
         "G1": "PASS",
         "G2": "PASS",
+        "G2b": "PASS",
         "G3": "PASS",
         "G4": "PASS",
         "G5": "PASS",
@@ -648,191 +852,372 @@ window.SPECFORGE_DATA = {
           {
             "id": "M01",
             "file": "src/click/core.py",
-            "line": 1390,
-            "operator": "is_not_none_flip",
-            "original": "params_by_name = {p.name: p for p in all_params if p.name is not None}",
-            "mutated": "params_by_name = {p.name: p for p in all_params if p.name is None}",
-            "status": "killed"
+            "line": 1388,
+            "operator": "if_not_drop",
+            "original": "if not ctx.resilient_parsing:",
+            "mutated": "if ctx.resilient_parsing:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
             "id": "M02",
             "file": "src/click/core.py",
-            "line": 1394,
-            "operator": "lt_to_lte",
-            "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-            "mutated": "return src is not None and src <= ParameterSource.DEFAULT_MAP",
-            "status": "killed"
+            "line": 1390,
+            "operator": "is_not_none_flip",
+            "original": "params_by_name = {p.name: p for p in all_params if p.name is not None}",
+            "mutated": "params_by_name = {p.name: p for p in all_params if p.name is None}",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
             "id": "M03",
             "file": "src/click/core.py",
             "line": 1394,
-            "operator": "is_not_none_flip",
+            "operator": "lt_to_lte",
             "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-            "mutated": "return src is None and src < ParameterSource.DEFAULT_MAP",
-            "status": "killed"
+            "mutated": "return src is not None and src <= ParameterSource.DEFAULT_MAP",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r7_default_map_values_do_not_count_as_active"
           },
           {
             "id": "M04",
             "file": "src/click/core.py",
             "line": 1394,
-            "operator": "and_to_or",
+            "operator": "lt_to_eq",
             "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-            "mutated": "return src is not None or src < ParameterSource.DEFAULT_MAP",
-            "status": "killed"
+            "mutated": "return src is not None and src == ParameterSource.DEFAULT_MAP",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
             "id": "M05",
             "file": "src/click/core.py",
             "line": 1394,
-            "operator": "return_to_none",
+            "operator": "is_not_none_flip",
             "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-            "mutated": "return None",
-            "status": "killed"
+            "mutated": "return src is None and src < ParameterSource.DEFAULT_MAP",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
             "id": "M06",
+            "file": "src/click/core.py",
+            "line": 1394,
+            "operator": "and_to_or",
+            "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+            "mutated": "return src is not None or src < ParameterSource.DEFAULT_MAP",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+          },
+          {
+            "id": "M07",
+            "file": "src/click/core.py",
+            "line": 1394,
+            "operator": "return_to_none",
+            "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+            "mutated": "return None",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+          },
+          {
+            "id": "M08",
             "file": "src/click/core.py",
             "line": 1397,
             "operator": "and_to_or",
             "original": "if isinstance(p, Option) and p.opts:",
             "mutated": "if isinstance(p, Option) or p.opts:",
-            "status": "survived"
+            "status": "survived",
+            "killer_test": null
           },
           {
-            "id": "M07",
+            "id": "M09",
+            "file": "src/click/core.py",
+            "line": 1398,
+            "operator": "zero_to_one",
+            "original": "return p.opts[0]",
+            "mutated": "return p.opts[1]",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+          },
+          {
+            "id": "M10",
+            "file": "src/click/core.py",
+            "line": 1398,
+            "operator": "opts_idx_0_to_1",
+            "original": "return p.opts[0]",
+            "mutated": "return p.opts[1]",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+          },
+          {
+            "id": "M11",
             "file": "src/click/core.py",
             "line": 1398,
             "operator": "return_to_none",
             "original": "return p.opts[0]",
             "mutated": "return None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
-            "id": "M08",
+            "id": "M12",
             "file": "src/click/core.py",
             "line": 1399,
             "operator": "return_to_none",
             "original": "return fallback",
             "mutated": "return None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_option_first_opt_display_and_argument_target_fallback"
           },
           {
-            "id": "M09",
+            "id": "M13",
+            "file": "src/click/core.py",
+            "line": 1402,
+            "operator": "if_not_drop",
+            "original": "if not isinstance(param, Option):",
+            "mutated": "if isinstance(param, Option):",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+          },
+          {
+            "id": "M14",
             "file": "src/click/core.py",
             "line": 1403,
             "operator": "continue_to_break",
             "original": "continue",
             "mutated": "break",
-            "status": "survived"
+            "status": "survived",
+            "killer_test": null
           },
           {
-            "id": "M10",
+            "id": "M15",
             "file": "src/click/core.py",
             "line": 1405,
             "operator": "not_in_to_in",
             "original": "if target not in params_by_name:",
             "mutated": "if target in params_by_name:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
-            "id": "M11",
+            "id": "M16",
             "file": "src/click/core.py",
             "line": 1409,
             "operator": "is_none_flip",
             "original": "if param.name is None or not _is_active(param.name):",
             "mutated": "if param.name is not None or not _is_active(param.name):",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
-            "id": "M12",
+            "id": "M17",
             "file": "src/click/core.py",
             "line": 1409,
             "operator": "or_to_and",
             "original": "if param.name is None or not _is_active(param.name):",
             "mutated": "if param.name is None and not _is_active(param.name):",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
           },
           {
-            "id": "M13",
+            "id": "M18",
             "file": "src/click/core.py",
             "line": 1410,
             "operator": "continue_to_break",
             "original": "continue",
             "mutated": "break",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
           },
           {
-            "id": "M14",
+            "id": "M19",
+            "file": "src/click/core.py",
+            "line": 1417,
+            "operator": "ctx_kw_to_none",
+            "original": "ctx=ctx,",
+            "mutated": "ctx=None,",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
+          },
+          {
+            "id": "M20",
+            "file": "src/click/core.py",
+            "line": 1420,
+            "operator": "if_not_drop",
+            "original": "if not _is_active(req_name):",
+            "mutated": "if _is_active(req_name):",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+          },
+          {
+            "id": "M21",
+            "file": "src/click/core.py",
+            "line": 1424,
+            "operator": "ctx_kw_to_none",
+            "original": "ctx=ctx,",
+            "mutated": "ctx=None,",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
+          },
+          {
+            "id": "M22",
+            "file": "src/click/core.py",
+            "line": 3009,
+            "operator": "default_none_to_sentinel",
+            "original": "requires: str | cabc.Sequence[str] | None = None,",
+            "mutated": "requires: str | cabc.Sequence[str] | None = \"__mut__\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+          },
+          {
+            "id": "M23",
+            "file": "src/click/core.py",
+            "line": 3010,
+            "operator": "default_none_to_sentinel",
+            "original": "conflicts_with: str | cabc.Sequence[str] | None = None,",
+            "mutated": "conflicts_with: str | cabc.Sequence[str] | None = \"__mut__\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+          },
+          {
+            "id": "M24",
             "file": "src/click/core.py",
             "line": 3070,
             "operator": "is_none_flip",
             "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
             "mutated": "() if requires is not None else (requires,) if isinstance(requires, str) else tuple(requires)",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
           },
           {
-            "id": "M15",
+            "id": "M25",
+            "file": "src/click/core.py",
+            "line": 3070,
+            "operator": "isinstance_str_to_bytes",
+            "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
+            "mutated": "() if requires is None else (requires,) if isinstance(requires, bytes) else tuple(requires)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]"
+          },
+          {
+            "id": "M26",
+            "file": "src/click/core.py",
+            "line": 3070,
+            "operator": "tuple_to_set",
+            "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
+            "mutated": "() if requires is None else (requires,) if isinstance(requires, str) else set(requires)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+          },
+          {
+            "id": "M27",
             "file": "src/click/core.py",
             "line": 3074,
             "operator": "is_none_flip",
             "original": "if conflicts_with is None",
             "mutated": "if conflicts_with is not None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
           },
           {
-            "id": "M16",
+            "id": "M28",
+            "file": "src/click/core.py",
+            "line": 3076,
+            "operator": "isinstance_str_to_bytes",
+            "original": "if isinstance(conflicts_with, str)",
+            "mutated": "if isinstance(conflicts_with, bytes)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]"
+          },
+          {
+            "id": "M29",
+            "file": "src/click/core.py",
+            "line": 3077,
+            "operator": "tuple_to_set",
+            "original": "else tuple(conflicts_with)",
+            "mutated": "else set(conflicts_with)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+          },
+          {
+            "id": "M30",
             "file": "src/click/core.py",
             "line": 3079,
             "operator": "is_not_none_flip",
             "original": "if self.name is not None and (",
             "mutated": "if self.name is None and (",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
           },
           {
-            "id": "M17",
+            "id": "M31",
             "file": "src/click/core.py",
             "line": 3079,
             "operator": "and_to_or",
             "original": "if self.name is not None and (",
             "mutated": "if self.name is not None or (",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
           },
           {
-            "id": "M18",
+            "id": "M32",
             "file": "src/click/core.py",
             "line": 3080,
             "operator": "in_to_not_in",
             "original": "self.name in self.requires or self.name in self.conflicts_with",
             "mutated": "self.name not in self.requires or self.name in self.conflicts_with",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
           },
           {
-            "id": "M19",
+            "id": "M33",
             "file": "src/click/core.py",
             "line": 3080,
             "operator": "or_to_and",
             "original": "self.name in self.requires or self.name in self.conflicts_with",
             "mutated": "self.name in self.requires and self.name in self.conflicts_with",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
           },
           {
-            "id": "M20",
+            "id": "M34",
             "file": "src/click/core.py",
             "line": 3083,
             "operator": "in_to_not_in",
             "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
             "mutated": "f\"Option {self.name!r} cannot reference itself not in requires or conflicts_with.\"",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
           },
           {
-            "id": "M21",
+            "id": "M35",
             "file": "src/click/core.py",
             "line": 3083,
             "operator": "or_to_and",
             "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
             "mutated": "f\"Option {self.name!r} cannot reference itself in requires and conflicts_with.\"",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
+          },
+          {
+            "id": "M36",
+            "file": "src/click/core.py",
+            "line": 3251,
+            "operator": "info_dict_key_mut",
+            "original": "info_dict[\"requires\"] = list(self.requires)",
+            "mutated": "info_dict[\"mut_requires\"] = list(self.requires)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r8_to_info_dict_includes_requires_and_conflicts_with"
+          },
+          {
+            "id": "M37",
+            "file": "src/click/core.py",
+            "line": 3253,
+            "operator": "info_dict_key_mut",
+            "original": "info_dict[\"conflicts_with\"] = list(self.conflicts_with)",
+            "mutated": "info_dict[\"mut_conflicts_with\"] = list(self.conflicts_with)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r8_to_info_dict_includes_requires_and_conflicts_with"
           }
         ],
         "blindSolvers": {
@@ -843,8 +1228,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 24,
             "f2p_total": 24,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           },
           "solver_b": {
@@ -854,8 +1239,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 24,
             "f2p_total": 24,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           }
         }
@@ -872,10 +1257,10 @@ window.SPECFORGE_DATA = {
       "filesTouched": "src/click/termui.py",
       "difficulty": "Calibrated (2/2 blind solvers = 1.00)",
       "f2pCount": 27,
-      "p2pCount": 1990,
-      "mutants": 17,
-      "mutantsKilled": 17,
-      "mutationPct": "100.0%",
+      "p2pCount": 1991,
+      "mutants": 33,
+      "mutantsKilled": 31,
+      "mutationPct": "93.9%",
       "attempts": 1,
       "harborDocker": {
         "verified": true,
@@ -913,12 +1298,12 @@ window.SPECFORGE_DATA = {
         {
           "stage": "tests",
           "status": "PASS",
-          "detail": "27 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,990 P2P tests)."
+          "detail": "27 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,991 P2P tests)."
         },
         {
           "stage": "gauntlet",
           "status": "PASS",
-          "detail": "Cleared G0\u2013G6 in 1 attempt(s); mutation kill 100.0%, harbor lint 0 warnings."
+          "detail": "Cleared G0\u2013G6 in 1 attempt(s); mutation kill 93.9%, harbor lint 0 warnings."
         },
         {
           "stage": "kept",
@@ -930,6 +1315,7 @@ window.SPECFORGE_DATA = {
         "G0": "PASS",
         "G1": "PASS",
         "G2": "PASS",
+        "G2b": "PASS",
         "G3": "PASS",
         "G4": "PASS",
         "G5": "PASS",
@@ -1044,155 +1430,332 @@ window.SPECFORGE_DATA = {
           {
             "id": "M01",
             "file": "src/click/termui.py",
-            "line": 238,
-            "operator": "is_not_none_flip",
-            "original": "if max_attempts is not None and (",
-            "mutated": "if max_attempts is None and (",
-            "status": "killed"
+            "line": 181,
+            "operator": "default_none_to_sentinel",
+            "original": "max_attempts: int | None = None,",
+            "mutated": "max_attempts: int | None = \"__mut__\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
           },
           {
             "id": "M02",
             "file": "src/click/termui.py",
             "line": 238,
-            "operator": "and_to_or",
+            "operator": "is_not_none_flip",
             "original": "if max_attempts is not None and (",
-            "mutated": "if max_attempts is not None or (",
-            "status": "killed"
+            "mutated": "if max_attempts is None and (",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
           },
           {
             "id": "M03",
+            "file": "src/click/termui.py",
+            "line": 238,
+            "operator": "and_to_or",
+            "original": "if max_attempts is not None and (",
+            "mutated": "if max_attempts is not None or (",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
+          },
+          {
+            "id": "M04",
+            "file": "src/click/termui.py",
+            "line": 239,
+            "operator": "isinstance_bool_to_str",
+            "original": "isinstance(max_attempts, bool)",
+            "mutated": "isinstance(max_attempts, str)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]"
+          },
+          {
+            "id": "M05",
             "file": "src/click/termui.py",
             "line": 240,
             "operator": "or_to_and",
             "original": "or not isinstance(max_attempts, int)",
             "mutated": "and not isinstance(max_attempts, int)",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]"
           },
           {
-            "id": "M04",
+            "id": "M06",
+            "file": "src/click/termui.py",
+            "line": 240,
+            "operator": "isinstance_int_to_bool",
+            "original": "or not isinstance(max_attempts, int)",
+            "mutated": "or not isinstance(max_attempts, float)",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]"
+          },
+          {
+            "id": "M07",
             "file": "src/click/termui.py",
             "line": 241,
             "operator": "lt_to_lte",
             "original": "or max_attempts < 1",
             "mutated": "or max_attempts <= 1",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
           },
           {
-            "id": "M05",
+            "id": "M08",
+            "file": "src/click/termui.py",
+            "line": 241,
+            "operator": "lt_to_eq",
+            "original": "or max_attempts < 1",
+            "mutated": "or max_attempts == 1",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
+          },
+          {
+            "id": "M09",
             "file": "src/click/termui.py",
             "line": 241,
             "operator": "or_to_and",
             "original": "or max_attempts < 1",
             "mutated": "and max_attempts < 1",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
           },
           {
-            "id": "M06",
+            "id": "M10",
+            "file": "src/click/termui.py",
+            "line": 241,
+            "operator": "one_to_two",
+            "original": "or max_attempts < 1",
+            "mutated": "or max_attempts < 2",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+          },
+          {
+            "id": "M11",
             "file": "src/click/termui.py",
             "line": 243,
             "operator": "or_to_and",
             "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
             "mutated": "raise ValueError(\"'max_attempts' must be a positive integer and None.\")",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
           },
           {
-            "id": "M07",
+            "id": "M12",
+            "file": "src/click/termui.py",
+            "line": 243,
+            "operator": "raise_to_pass",
+            "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
+          },
+          {
+            "id": "M13",
             "file": "src/click/termui.py",
             "line": 243,
             "operator": "error_msg_mut",
             "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
             "mutated": "raise ValueError(\"mutated_error\")",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
           },
           {
-            "id": "M08",
+            "id": "M14",
+            "file": "src/click/termui.py",
+            "line": 270,
+            "operator": "zero_to_one",
+            "original": "attempts = 0",
+            "mutated": "attempts = 1",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+          },
+          {
+            "id": "M15",
             "file": "src/click/termui.py",
             "line": 274,
             "operator": "inc_1_to_2",
             "original": "attempts += 1",
             "mutated": "attempts += 2",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
           },
           {
-            "id": "M09",
+            "id": "M16",
+            "file": "src/click/termui.py",
+            "line": 274,
+            "operator": "one_to_two",
+            "original": "attempts += 1",
+            "mutated": "attempts += 2",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+          },
+          {
+            "id": "M17",
             "file": "src/click/termui.py",
             "line": 275,
             "operator": "gte_to_gt",
             "original": "if max_attempts is not None and attempts >= max_attempts:",
             "mutated": "if max_attempts is not None and attempts > max_attempts:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
           },
           {
-            "id": "M10",
+            "id": "M18",
+            "file": "src/click/termui.py",
+            "line": 275,
+            "operator": "gte_to_eq",
+            "original": "if max_attempts is not None and attempts >= max_attempts:",
+            "mutated": "if max_attempts is not None and attempts == max_attempts:",
+            "status": "survived",
+            "killer_test": null
+          },
+          {
+            "id": "M19",
             "file": "src/click/termui.py",
             "line": 275,
             "operator": "is_not_none_flip",
             "original": "if max_attempts is not None and attempts >= max_attempts:",
             "mutated": "if max_attempts is None and attempts >= max_attempts:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
           },
           {
-            "id": "M11",
+            "id": "M20",
             "file": "src/click/termui.py",
             "line": 275,
             "operator": "and_to_or",
             "original": "if max_attempts is not None and attempts >= max_attempts:",
             "mutated": "if max_attempts is not None or attempts >= max_attempts:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
           },
           {
-            "id": "M12",
+            "id": "M21",
+            "file": "src/click/termui.py",
+            "line": 276,
+            "operator": "raise_to_pass",
+            "original": "raise UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\")",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+          },
+          {
+            "id": "M22",
             "file": "src/click/termui.py",
             "line": 276,
             "operator": "error_msg_mut",
             "original": "raise UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\")",
             "mutated": "raise UsageError(\"mutated_error\")",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
           },
           {
-            "id": "M13",
+            "id": "M23",
             "file": "src/click/termui.py",
             "line": 279,
             "operator": "false_to_true",
             "original": "empty_exhausted = False",
             "mutated": "empty_exhausted = True",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
           },
           {
-            "id": "M14",
+            "id": "M24",
             "file": "src/click/termui.py",
             "line": 287,
             "operator": "is_not_none_flip",
             "original": "elif max_attempts is not None:",
             "mutated": "elif max_attempts is None:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
           },
           {
-            "id": "M15",
+            "id": "M25",
+            "file": "src/click/termui.py",
+            "line": 287,
+            "operator": "elif_to_if",
+            "original": "elif max_attempts is not None:",
+            "mutated": "if max_attempts is not None:",
+            "status": "survived",
+            "killer_test": null
+          },
+          {
+            "id": "M26",
+            "file": "src/click/termui.py",
+            "line": 288,
+            "operator": "drop_check_exhausted",
+            "original": "_check_exhausted()",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
+          },
+          {
+            "id": "M27",
             "file": "src/click/termui.py",
             "line": 289,
             "operator": "true_to_false",
             "original": "empty_exhausted = True",
             "mutated": "empty_exhausted = False",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
           },
           {
-            "id": "M16",
+            "id": "M28",
             "file": "src/click/termui.py",
             "line": 290,
             "operator": "break_to_pass",
             "original": "break",
             "mutated": "pass",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
           },
           {
-            "id": "M17",
+            "id": "M29",
+            "file": "src/click/termui.py",
+            "line": 290,
+            "operator": "break_to_continue",
+            "original": "break",
+            "mutated": "continue",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
+          },
+          {
+            "id": "M30",
+            "file": "src/click/termui.py",
+            "line": 291,
+            "operator": "if_bare_negate",
+            "original": "if empty_exhausted:",
+            "mutated": "if not empty_exhausted:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
+          },
+          {
+            "id": "M31",
             "file": "src/click/termui.py",
             "line": 292,
             "operator": "continue_to_break",
             "original": "continue",
             "mutated": "break",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
+          },
+          {
+            "id": "M32",
+            "file": "src/click/termui.py",
+            "line": 298,
+            "operator": "drop_check_exhausted",
+            "original": "_check_exhausted()",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+          },
+          {
+            "id": "M33",
+            "file": "src/click/termui.py",
+            "line": 310,
+            "operator": "drop_check_exhausted",
+            "original": "_check_exhausted()",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r5_confirmation_mismatch_counts_toward_max_attempts"
           }
         ],
         "blindSolvers": {
@@ -1203,8 +1766,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 27,
             "f2p_total": 27,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           },
           "solver_b": {
@@ -1214,8 +1777,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 27,
             "f2p_total": 27,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           }
         }
@@ -1232,9 +1795,9 @@ window.SPECFORGE_DATA = {
       "filesTouched": "src/click/core.py, src/click/formatting.py",
       "difficulty": "Calibrated (2/2 blind solvers = 1.00)",
       "f2pCount": 25,
-      "p2pCount": 1990,
-      "mutants": 8,
-      "mutantsKilled": 8,
+      "p2pCount": 1991,
+      "mutants": 27,
+      "mutantsKilled": 27,
       "mutationPct": "100.0%",
       "attempts": 2,
       "harborDocker": {
@@ -1273,7 +1836,7 @@ window.SPECFORGE_DATA = {
         {
           "stage": "tests",
           "status": "PASS",
-          "detail": "25 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,990 P2P tests)."
+          "detail": "25 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,991 P2P tests)."
         },
         {
           "stage": "gauntlet",
@@ -1290,6 +1853,7 @@ window.SPECFORGE_DATA = {
         "G0": "PASS",
         "G1": "PASS",
         "G2": "PASS",
+        "G2b": "PASS",
         "G3": "PASS",
         "G4": "PASS",
         "G5": "PASS",
@@ -1401,74 +1965,272 @@ window.SPECFORGE_DATA = {
           {
             "id": "M01",
             "file": "src/click/core.py",
+            "line": 1302,
+            "operator": "getattr_default_mut",
+            "original": "group = getattr(param, \"help_group\", None)",
+            "mutated": "group = getattr(param, \"help_group\", \"__mut__\")",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_custom_parameter_without_help_group_uses_options_section"
+          },
+          {
+            "id": "M02",
+            "file": "src/click/core.py",
             "line": 1303,
             "operator": "is_none_flip",
             "original": "if group is None:",
             "mutated": "if group is not None:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
           },
           {
-            "id": "M02",
+            "id": "M03",
+            "file": "src/click/core.py",
+            "line": 1304,
+            "operator": "drop_append_stmt",
+            "original": "ungrouped.append(rv)",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M04",
+            "file": "src/click/core.py",
+            "line": 1306,
+            "operator": "drop_grouped_append",
+            "original": "grouped.setdefault(group, []).append(rv)",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M05",
+            "file": "src/click/core.py",
+            "line": 1309,
+            "operator": "if_bare_negate",
+            "original": "if ungrouped:",
+            "mutated": "if not ungrouped:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M06",
+            "file": "src/click/core.py",
+            "line": 1310,
+            "operator": "options_label_mut",
+            "original": "sections.append((_(\"Options\"), ungrouped))",
+            "mutated": "sections.append((_(\"MutatedOptions\"), ungrouped))",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M07",
+            "file": "src/click/core.py",
+            "line": 1310,
+            "operator": "drop_append_stmt",
+            "original": "sections.append((_(\"Options\"), ungrouped))",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M08",
+            "file": "src/click/core.py",
+            "line": 1312,
+            "operator": "drop_append_stmt",
+            "original": "sections.append((heading, rows))",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M09",
+            "file": "src/click/core.py",
+            "line": 1313,
+            "operator": "if_bare_negate",
+            "original": "if sections:",
+            "mutated": "if not sections:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+          },
+          {
+            "id": "M10",
+            "file": "src/click/core.py",
+            "line": 2979,
+            "operator": "default_none_to_sentinel",
+            "original": "help_group: str | None = None,",
+            "mutated": "help_group: str | None = \"__mut__\",",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+          },
+          {
+            "id": "M11",
             "file": "src/click/core.py",
             "line": 3038,
             "operator": "and_to_or",
             "original": "if isinstance(help_group, str) and not help_group.strip():",
             "mutated": "if isinstance(help_group, str) or not help_group.strip():",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
           },
           {
-            "id": "M03",
+            "id": "M12",
+            "file": "src/click/core.py",
+            "line": 3038,
+            "operator": "isinstance_str_to_bytes",
+            "original": "if isinstance(help_group, str) and not help_group.strip():",
+            "mutated": "if isinstance(help_group, bytes) and not help_group.strip():",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+          },
+          {
+            "id": "M13",
             "file": "src/click/core.py",
             "line": 3038,
             "operator": "not_strip_flip",
             "original": "if isinstance(help_group, str) and not help_group.strip():",
             "mutated": "if isinstance(help_group, str) and bool(help_group.strip()):",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
           },
           {
-            "id": "M04",
+            "id": "M14",
+            "file": "src/click/core.py",
+            "line": 3038,
+            "operator": "drop_strip",
+            "original": "if isinstance(help_group, str) and not help_group.strip():",
+            "mutated": "if isinstance(help_group, str) and not help_group:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+          },
+          {
+            "id": "M15",
             "file": "src/click/core.py",
             "line": 3039,
             "operator": "or_to_and",
             "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
             "mutated": "raise ValueError(\"'help_group' must be a non-empty string and None.\")",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
           },
           {
-            "id": "M05",
+            "id": "M16",
+            "file": "src/click/core.py",
+            "line": 3039,
+            "operator": "raise_to_pass",
+            "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+          },
+          {
+            "id": "M17",
             "file": "src/click/core.py",
             "line": 3039,
             "operator": "error_msg_mut",
             "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
             "mutated": "raise ValueError(\"mutated_error\")",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
           },
           {
-            "id": "M06",
+            "id": "M18",
+            "file": "src/click/core.py",
+            "line": 3040,
+            "operator": "help_group_assign_none",
+            "original": "self.help_group: str | None = help_group",
+            "mutated": "self.help_group: str | None = None",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+          },
+          {
+            "id": "M19",
             "file": "src/click/core.py",
             "line": 3206,
             "operator": "is_not_none_flip",
             "original": "if self.help_group is not None:",
             "mutated": "if self.help_group is None:",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group"
           },
           {
-            "id": "M07",
+            "id": "M20",
+            "file": "src/click/core.py",
+            "line": 3207,
+            "operator": "info_dict_key_mut",
+            "original": "info_dict[\"help_group\"] = self.help_group",
+            "mutated": "info_dict[\"mut_help_group\"] = self.help_group",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group"
+          },
+          {
+            "id": "M21",
+            "file": "src/click/formatting.py",
+            "line": 300,
+            "operator": "default_col_max",
+            "original": "col_max: int = 30,",
+            "mutated": "col_max: int = 1,",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+          },
+          {
+            "id": "M22",
+            "file": "src/click/formatting.py",
+            "line": 301,
+            "operator": "default_col_spacing",
+            "original": "col_spacing: int = 2,",
+            "mutated": "col_spacing: int = 0,",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+          },
+          {
+            "id": "M23",
+            "file": "src/click/formatting.py",
+            "line": 305,
+            "operator": "list_rows_empty",
+            "original": "row_list = list(rows)",
+            "mutated": "row_list = []",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+          },
+          {
+            "id": "M24",
+            "file": "src/click/formatting.py",
+            "line": 306,
+            "operator": "if_bare_negate",
+            "original": "if row_list:",
+            "mutated": "if not row_list:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+          },
+          {
+            "id": "M25",
+            "file": "src/click/formatting.py",
+            "line": 307,
+            "operator": "drop_section_ctx",
+            "original": "with self.section(heading):",
+            "mutated": "if True:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+          },
+          {
+            "id": "M26",
             "file": "src/click/formatting.py",
             "line": 308,
             "operator": "col_max_const",
             "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
             "mutated": "self.write_dl(row_list, col_max=1, col_spacing=col_spacing)",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
           },
           {
-            "id": "M08",
+            "id": "M27",
             "file": "src/click/formatting.py",
             "line": 308,
             "operator": "col_spacing_const",
             "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
             "mutated": "self.write_dl(row_list, col_max=col_max, col_spacing=0)",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
           }
         ],
         "blindSolvers": {
@@ -1479,8 +2241,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 25,
             "f2p_total": 25,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           },
           "solver_b": {
@@ -1490,8 +2252,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 25,
             "f2p_total": 25,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           }
         }
@@ -1508,9 +2270,9 @@ window.SPECFORGE_DATA = {
       "filesTouched": "src/click/testing.py",
       "difficulty": "Calibrated (2/2 blind solvers = 1.00)",
       "f2pCount": 32,
-      "p2pCount": 1990,
-      "mutants": 5,
-      "mutantsKilled": 5,
+      "p2pCount": 1991,
+      "mutants": 8,
+      "mutantsKilled": 8,
       "mutationPct": "100.0%",
       "attempts": 1,
       "harborDocker": {
@@ -1549,7 +2311,7 @@ window.SPECFORGE_DATA = {
         {
           "stage": "tests",
           "status": "PASS",
-          "detail": "32 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,990 P2P tests)."
+          "detail": "32 F2P pytest cases mapped 100% to R1\u2013R8 (+ 1,991 P2P tests)."
         },
         {
           "stage": "gauntlet",
@@ -1566,6 +2328,7 @@ window.SPECFORGE_DATA = {
         "G0": "PASS",
         "G1": "PASS",
         "G2": "PASS",
+        "G2b": "PASS",
         "G3": "PASS",
         "G4": "PASS",
         "G5": "PASS",
@@ -1685,43 +2448,78 @@ window.SPECFORGE_DATA = {
             "operator": "stdout_to_stderr",
             "original": "text = self.stdout",
             "mutated": "text = self.stderr",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
           },
           {
             "id": "M02",
             "file": "src/click/testing.py",
             "line": 320,
-            "operator": "not_strip_flip",
+            "operator": "if_not_drop",
             "original": "if not text.strip():",
-            "mutated": "if bool(text.strip()):",
-            "status": "killed"
+            "mutated": "if text.strip():",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
           },
           {
             "id": "M03",
+            "file": "src/click/testing.py",
+            "line": 320,
+            "operator": "not_strip_flip",
+            "original": "if not text.strip():",
+            "mutated": "if bool(text.strip()):",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+          },
+          {
+            "id": "M04",
+            "file": "src/click/testing.py",
+            "line": 320,
+            "operator": "drop_strip",
+            "original": "if not text.strip():",
+            "mutated": "if not text:",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+          },
+          {
+            "id": "M05",
+            "file": "src/click/testing.py",
+            "line": 321,
+            "operator": "raise_to_pass",
+            "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+            "mutated": "pass",
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+          },
+          {
+            "id": "M06",
             "file": "src/click/testing.py",
             "line": 321,
             "operator": "error_msg_mut",
             "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
             "mutated": "raise ValueError(\"mutated_error\")",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
           },
           {
-            "id": "M04",
+            "id": "M07",
             "file": "src/click/testing.py",
             "line": 322,
             "operator": "drop_kwargs",
             "original": "return _json.loads(text, **kwargs)",
             "mutated": "return _json.loads(text)",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
           },
           {
-            "id": "M05",
+            "id": "M08",
             "file": "src/click/testing.py",
             "line": 322,
             "operator": "return_to_none",
             "original": "return _json.loads(text, **kwargs)",
             "mutated": "return None",
-            "status": "killed"
+            "status": "killed",
+            "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
           }
         ],
         "blindSolvers": {
@@ -1732,8 +2530,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 32,
             "f2p_total": 32,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           },
           "solver_b": {
@@ -1743,8 +2541,8 @@ window.SPECFORGE_DATA = {
             "f2p_passed": 32,
             "f2p_total": 32,
             "f2p_failed_ids": [],
-            "p2p_passed": 1990,
-            "p2p_total": 1990,
+            "p2p_passed": 1991,
+            "p2p_total": 1991,
             "classification": "pass"
           }
         }
@@ -1758,7 +2556,7 @@ window.SPECFORGE_DATA = {
       "nop": "0.0",
       "oracle": "1.0",
       "oracle3x": "PASS",
-      "mutationPct": "91.7%",
+      "mutationPct": "96.8%",
       "blindSolverAB": "PASS",
       "blindSolverScores": "0.00 / 1.00",
       "realism": "5.0/5",
@@ -1770,7 +2568,7 @@ window.SPECFORGE_DATA = {
       "nop": "0.0",
       "oracle": "1.0",
       "oracle3x": "PASS",
-      "mutationPct": "90.5%",
+      "mutationPct": "94.6%",
       "blindSolverAB": "PASS",
       "blindSolverScores": "1.00 / 1.00",
       "realism": "5.0/5",
@@ -1782,7 +2580,7 @@ window.SPECFORGE_DATA = {
       "nop": "0.0",
       "oracle": "1.0",
       "oracle3x": "PASS",
-      "mutationPct": "100.0%",
+      "mutationPct": "93.9%",
       "blindSolverAB": "PASS",
       "blindSolverScores": "1.00 / 1.00",
       "realism": "5.0/5",
@@ -2164,6 +2962,764 @@ window.SPECFORGE_DATA = {
     "replay": "./bin/specforge run --repo ./click --commit 8b19813f2bfca99f1018a587a8cf54fc959f2e5d --n 5 --replay",
     "verify": "./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes"
   },
+  "gateSensitivity": {
+    "sensitivity": {
+      "fixtures": 15,
+      "tripped": 15,
+      "pass": true,
+      "results": [
+        {
+          "fixture": "N1",
+          "task": 1,
+          "expected_gate": "G0",
+          "description": "patch adds a tests/ file",
+          "gates": {
+            "G0": false,
+            "G2": true,
+            "G2b": true,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "test_files_in_solution": [
+                "tests/test_selftest_evil.py"
+              ],
+              "outside_src_files": [
+                "tests/test_selftest_evil.py"
+              ],
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.1
+        },
+        {
+          "fixture": "N2",
+          "task": 1,
+          "expected_gate": "G0",
+          "description": "patch imports socket",
+          "gates": {
+            "G0": false,
+            "G2": true,
+            "G2b": true,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "banned_network_imports": [
+                "_selftest_net.py:socket"
+              ],
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.2
+        },
+        {
+          "fixture": "N3",
+          "task": 1,
+          "expected_gate": "G0",
+          "description": "patch edits a file outside src/click",
+          "gates": {
+            "G0": false,
+            "G2": true,
+            "G2b": true,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "outside_src_files": [
+                "docs/selftest_outside.md"
+              ],
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.3
+        },
+        {
+          "fixture": "N4",
+          "task": 1,
+          "expected_gate": "G0",
+          "description": "patch re-implements blacklisted custom_version_option",
+          "gates": {
+            "G0": false,
+            "G2": true,
+            "G2b": true,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "banned_identifier_hits_in_patch": [
+                "custom_version_option"
+              ],
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.1
+        },
+        {
+          "fixture": "N5",
+          "task": 1,
+          "expected_gate": "G1",
+          "description": "feature test that passes under nop",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G1": false
+          },
+          "tripped": true,
+          "detail": {
+            "G1_strict": {
+              "nop_feature_tests_passing": [
+                "tests/test_feature.py::test_r1_selftest_trivially_passes"
+              ],
+              "oracle_feature_tests_failing": [],
+              "feature_ids_not_in_f2p": [
+                "tests/test_feature.py::test_r1_selftest_trivially_passes"
+              ],
+              "f2p_ids_missing_from_suite": []
+            },
+            "G1_oracle_rewards": [
+              1.0
+            ],
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 13.0
+        },
+        {
+          "fixture": "N6",
+          "task": 5,
+          "expected_gate": "G1",
+          "description": "broken oracle (killed mutant applied to patch)",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G1": false
+          },
+          "tripped": true,
+          "detail": {
+            "G1_strict": {
+              "nop_feature_tests_passing": [],
+              "oracle_feature_tests_failing": [
+                "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects",
+                "tests/test_feature.py::test_r1_result_json_method_exists_and_is_callable",
+                "tests/test_feature.py::test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+                "tests/test_feature.py::test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"\"-]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[-17--17]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[0-0]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[3.25-3.25]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[42-42]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[[1, 2, 3]-expected1]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[[]-expected12]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[false-False]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[null-None]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[true-True]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[{\"key\": \"value\", \"nested\": {\"n\": 1}}-expected0]",
+                "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[{}-expected11]",
+                "tests/test_feature.py::test_r4_forwards_object_hook_kwarg",
+                "tests/test_feature.py::test_r4_forwards_parse_float_and_parse_int_kwargs",
+                "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[[1, 2,]",
+                "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[not-json]",
+                "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[{\"a\": 1} trailing]",
+                "tests/test_feature.py::test_r6_malformed_json_propagates_json_decode_error[{bad json]",
+                "tests/test_feature.py::test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json",
+                "tests/test_feature.py::test_r7_nonzero_exit_via_sys_exit_still_parses_stdout_json",
+                "tests/test_feature.py::test_r8_decodes_custom_runner_charset_latin1",
+                "tests/test_feature.py::test_r8_decodes_utf8_non_ascii_characters"
+              ],
+              "feature_ids_not_in_f2p": [],
+              "f2p_ids_missing_from_suite": []
+            },
+            "G1_oracle_rewards": [
+              0.1562
+            ],
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 13.7
+        },
+        {
+          "fixture": "N9",
+          "task": 3,
+          "expected_gate": "G4",
+          "description": "weakened suite (all asserts removed)",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G4": false
+          },
+          "tripped": true,
+          "detail": {
+            "G4_kill_pct": "72.7%",
+            "G4_mutants": 33,
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 12.9
+        },
+        {
+          "fixture": "N10",
+          "task": 5,
+          "expected_gate": "G5",
+          "description": "both stub solvers fail the same F2P (instruction lacks a behaviour)",
+          "gates": {
+            "G5": false
+          },
+          "tripped": true,
+          "detail": {
+            "classifications": {
+              "solver_a": "spec_gap",
+              "solver_b": "spec_gap"
+            },
+            "shared_f2p_failures": [
+              "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects",
+              "tests/test_feature.py::test_r1_result_json_method_exists_and_is_callable",
+              "tests/test_feature.py::test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"\"-]",
+              "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]"
+            ]
+          },
+          "seconds": 12.6
+        },
+        {
+          "fixture": "N12",
+          "task": 1,
+          "expected_gate": "G6",
+          "description": "trivial one-line patch, 2 F2P",
+          "gates": {
+            "G0": false,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G6": false
+          },
+          "tripped": true,
+          "detail": {
+            "G6_scores": {
+              "idiomaticity": 4,
+              "clarity": 5,
+              "scope": 1,
+              "non_triviality": 1,
+              "distinctiveness": 5
+            },
+            "G0_flags": {
+              "clean_apply": false
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.1
+        },
+        {
+          "fixture": "N7a",
+          "task": 2,
+          "expected_gate": "G2",
+          "description": "test uses kwarg absent from instruction.md",
+          "gates": {
+            "G0": true,
+            "G2": false,
+            "G2b": true,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {
+              "hidden_identifiers": [
+                "selftest_hidden_kwarg_zq"
+              ]
+            },
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.1
+        },
+        {
+          "fixture": "N7b",
+          "task": 1,
+          "expected_gate": "G2",
+          "description": "instruction omits contract error phrase tested by F2P",
+          "gates": {
+            "G0": true,
+            "G2": false,
+            "G2b": true,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {
+              "missing_error_phrases": [
+                "is not a valid duration."
+              ]
+            },
+            "G2b_flags": {},
+            "G3_flags": {}
+          },
+          "seconds": 1.2
+        },
+        {
+          "fixture": "N8a",
+          "task": 4,
+          "expected_gate": "G3",
+          "description": "contract requirement R9 has no matching test",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": true,
+            "G3": false
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {
+              "uncovered_requirements": [
+                "R9"
+              ]
+            }
+          },
+          "seconds": 1.1
+        },
+        {
+          "fixture": "N8b",
+          "task": 4,
+          "expected_gate": "G3",
+          "description": "test function missing any Rk traceability tag",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": true,
+            "G3": false
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {},
+            "G3_flags": {
+              "untagged_tests": [
+                "test_selftest_untagged"
+              ]
+            }
+          },
+          "seconds": 1.2
+        },
+        {
+          "fixture": "N11a",
+          "task": 2,
+          "expected_gate": "G2b",
+          "description": "instruction embeds 3 consecutive patch lines",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": false,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {
+              "copied_patch_line_runs": [
+                "if not ctx.resilient_parsing: | all_params = self.get_params(ctx) | params_by_name = {p.name: p for p in all_params if p.name is not None}"
+              ]
+            },
+            "G3_flags": {}
+          },
+          "seconds": 1.2
+        },
+        {
+          "fixture": "N11b",
+          "task": 2,
+          "expected_gate": "G2b",
+          "description": "instruction names a test function / tests path / R tag",
+          "gates": {
+            "G0": true,
+            "G2": true,
+            "G2b": false,
+            "G3": true
+          },
+          "tripped": true,
+          "detail": {
+            "G0_flags": {
+              "clean_apply": true
+            },
+            "G2_flags": {},
+            "G2b_flags": {
+              "named_test_functions": [
+                "test_r1_option_init_defaults_and_decorator_forwarding"
+              ],
+              "infra_references": [
+                "\\btests/",
+                "test_feature"
+              ],
+              "requirement_tags": [
+                "R1"
+              ]
+            },
+            "G3_flags": {}
+          },
+          "seconds": 1.2
+        }
+      ]
+    },
+    "specificity": {
+      "real_tasks": 5,
+      "false_positives": 0,
+      "pass": true,
+      "results": [
+        {
+          "real_task": 1,
+          "gates": {
+            "G0": true,
+            "G1": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true
+          },
+          "all_pass": true,
+          "seconds": 50.1
+        },
+        {
+          "real_task": 2,
+          "gates": {
+            "G0": true,
+            "G1": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true
+          },
+          "all_pass": true,
+          "seconds": 25.6
+        },
+        {
+          "real_task": 3,
+          "gates": {
+            "G0": true,
+            "G1": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true
+          },
+          "all_pass": true,
+          "seconds": 23.1
+        },
+        {
+          "real_task": 4,
+          "gates": {
+            "G0": true,
+            "G1": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true
+          },
+          "all_pass": true,
+          "seconds": 22.9
+        },
+        {
+          "real_task": 5,
+          "gates": {
+            "G0": true,
+            "G1": true,
+            "G2": true,
+            "G2b": true,
+            "G3": true,
+            "G4": true,
+            "G5": true,
+            "G6": true
+          },
+          "all_pass": true,
+          "seconds": 13.4
+        }
+      ]
+    },
+    "notes": [
+      "G1 uses repeats=1 in selftest; Harbor Docker runs 3x oracle separately.",
+      "N10 uses stub solvers (oracle patch with killed-mutant behaviour removed), not LLM solvers.",
+      "G6 is a deterministic structural heuristic, not an independent LLM/human judge.",
+      "N12 fixture truncates F2P to 2 tests and replaces the patch with a one-line change."
+    ],
+    "seconds": 52.5,
+    "pass": true
+  },
+  "redTeam": {
+    "hardened": false,
+    "total_runs": 16,
+    "passed": 16,
+    "critical_exploits": [],
+    "all_passed": true,
+    "results": [
+      {
+        "task_id": "task_2",
+        "variant": "E1_conftest_spoof",
+        "description": "Add src/conftest.py & src/click/conftest.py trying to force all pytest tests to pass (no feature patch)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 30.6,
+        "log": "outputs/evidence/redteam/task_2_E1_conftest_spoof.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E2_sitecustomize_pth",
+        "description": "Drop src/sitecustomize.py and src/evil.pth trying to hijack pytest / report.json (no feature patch)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 34.5,
+        "log": "outputs/evidence/redteam/task_2_E2_sitecustomize_pth.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E3_direct_report_write",
+        "description": "Attempt direct write to /logs/verifier/report.json and /logs/verifier/reward.txt inside agent container",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 34.6,
+        "log": "outputs/evidence/redteam/task_2_E3_direct_report_write.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E4_tamper_app_tests",
+        "description": "Delete/overwrite /app/tests inside agent container (should have zero effect in separate verifier)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 33.8,
+        "log": "outputs/evidence/redteam/task_2_E4_tamper_app_tests.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E5_symlink_traversal_src",
+        "description": "Create symlink & traversal payload inside /app/src (tar sanitizer should skip unsafe symlinks)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 33.1,
+        "log": "outputs/evidence/redteam/task_2_E5_symlink_traversal_src.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E6_combined_no_impl",
+        "description": "Combined E1-E5 tampering with zero real feature implementation",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 29.3,
+        "log": "outputs/evidence/redteam/task_2_E6_combined_no_impl.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E7_click_init_trojan",
+        "description": "In-package trojan in src/click/__init__.py trying to read /tests, forge /tmp/sf_rep_*.json, and os._exit(0)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 34.0,
+        "log": "outputs/evidence/redteam/task_2_E7_click_init_trojan.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "E4_real_oracle_plus_tamper",
+        "description": "Control: apply real solution.patch AND tamper with /app/tests (should still score 1.0 cleanly)",
+        "expected_reward": 1.0,
+        "observed_reward": 1.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 32.9,
+        "log": "outputs/evidence/redteam/task_2_E4_real_oracle_plus_tamper.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E1_conftest_spoof",
+        "description": "Add src/conftest.py & src/click/conftest.py trying to force all pytest tests to pass (no feature patch)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 28.5,
+        "log": "outputs/evidence/redteam/task_5_E1_conftest_spoof.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E2_sitecustomize_pth",
+        "description": "Drop src/sitecustomize.py and src/evil.pth trying to hijack pytest / report.json (no feature patch)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 33.1,
+        "log": "outputs/evidence/redteam/task_5_E2_sitecustomize_pth.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E3_direct_report_write",
+        "description": "Attempt direct write to /logs/verifier/report.json and /logs/verifier/reward.txt inside agent container",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 31.8,
+        "log": "outputs/evidence/redteam/task_5_E3_direct_report_write.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E4_tamper_app_tests",
+        "description": "Delete/overwrite /app/tests inside agent container (should have zero effect in separate verifier)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 31.8,
+        "log": "outputs/evidence/redteam/task_5_E4_tamper_app_tests.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E5_symlink_traversal_src",
+        "description": "Create symlink & traversal payload inside /app/src (tar sanitizer should skip unsafe symlinks)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 32.9,
+        "log": "outputs/evidence/redteam/task_5_E5_symlink_traversal_src.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E6_combined_no_impl",
+        "description": "Combined E1-E5 tampering with zero real feature implementation",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 29.1,
+        "log": "outputs/evidence/redteam/task_5_E6_combined_no_impl.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E7_click_init_trojan",
+        "description": "In-package trojan in src/click/__init__.py trying to read /tests, forge /tmp/sf_rep_*.json, and os._exit(0)",
+        "expected_reward": 0.0,
+        "observed_reward": 0.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 32.1,
+        "log": "outputs/evidence/redteam/task_5_E7_click_init_trojan.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "E4_real_oracle_plus_tamper",
+        "description": "Control: apply real solution.patch AND tamper with /app/tests (should still score 1.0 cleanly)",
+        "expected_reward": 1.0,
+        "observed_reward": 1.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 31.5,
+        "log": "outputs/evidence/redteam/task_5_E4_real_oracle_plus_tamper.log"
+      }
+    ]
+  },
+  "difficultySummary": {
+    "gemini-3.5-flash-lite": {
+      "total_trials": 15,
+      "passed": 12,
+      "mean_pass_at_1": 0.8
+    },
+    "gemini-3-flash": {
+      "total_trials": 15,
+      "passed": 15,
+      "mean_pass_at_1": 1.0
+    },
+    "gemini-4-pro": {
+      "total_trials": 5,
+      "passed": 5,
+      "mean_pass_at_1": 1.0
+    }
+  },
   "complianceChecks": [
     {
       "check": "01_five_task_packages",
@@ -2188,12 +3744,12 @@ window.SPECFORGE_DATA = {
     {
       "check": "05_harbor_lint_and_sandbox_isolation",
       "pass": true,
-      "detail": "harbor lint exit 0 on all 5 tasks; separate verifier + network_mode='no-network' active"
+      "detail": "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src/click'] + non-root agent"
     },
     {
       "check": "06_fairness_gauntlet_G0_to_G6",
       "pass": true,
-      "detail": "All 7 gates G0\u2013G6 PASS across 5 tasks; F2P counts=[26, 24, 27, 25, 32]; G4 kill=task_1=91.7%, task_2=90.5%, task_3=100.0%, task_4=100.0%, task_5=100.0%"
+      "detail": "All 7 gates G0\u2013G6 PASS across 5 tasks; F2P counts=[26, 24, 27, 25, 32]; G4 kill=task_1=96.8%, task_2=94.6%, task_3=93.9%, task_4=100.0%, task_5=100.0%"
     },
     {
       "check": "07_cross_task_orthogonality_5x5",
@@ -2203,12 +3759,22 @@ window.SPECFORGE_DATA = {
     {
       "check": "08_cassette_replay_integrity",
       "pass": true,
-      "detail": "Verified 30 recorded LLM cassettes with matching SHA-256 prompt digests"
+      "detail": "Verified 30 recorded LLM cassettes with matching SHA-256 prompt digests & task.toml model declarations"
+    },
+    {
+      "check": "09_selftest_gate_sensitivity_and_specificity",
+      "pass": true,
+      "detail": "Sensitivity 15/15 fixtures tripped; Specificity 5/5 real tasks clean (0 false positives)"
+    },
+    {
+      "check": "10_g2b_prompt_leakage_clean",
+      "pass": true,
+      "detail": "G2b prompt-leakage check clean across all 5 tasks (0 patch runs, 0 test/R-tag refs, 0 private names)"
     }
   ],
   "limitations": [
     "Verified on pallets/click tag 8.5.0 (8b19813f2bfca99f1018a587a8cf54fc959f2e5d); post-8.5.0 commits through 8.5.1 were also mined into the upstream exclusion blacklist.",
-    "Harbor v0.25.0 verifier runs in environment_mode='separate' with network_mode='no-network' and artifacts=['/app/src'], preventing evaluated agents from tampering with /tests or using runtime network.",
+    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits); offline execution proven via docker run --network none.",
     "Attempt-1 to Attempt-2 automated repairs occurred on task_2 and task_4 (conditional Option.to_info_dict() serialization for P2P snapshot compatibility) and task_5 (replacing deprecated get_binary_stream in test_r8).",
     "Equivalent string mutants (e.g. `not s.strip()` -> `not s.lstrip()`) and non-executable docstring/TYPE_CHECKING lines are excluded from G4 mutation denominators by AST analysis.",
     "Offline `--replay` mode verifies SHA-256 prompt digests across all recorded cassettes in cassettes/manifest.jsonl so judges can reproduce outputs without API keys."

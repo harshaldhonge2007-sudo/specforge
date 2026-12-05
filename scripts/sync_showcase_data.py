@@ -207,7 +207,7 @@ def main() -> None:
                     {
                         "stage": "tests",
                         "status": "PASS",
-                        "detail": f"{len(f2p_list)} F2P pytest cases mapped 100% to R1–R{len(contract['requirements'])} (+ 1,990 P2P tests).",
+                        "detail": f"{len(f2p_list)} F2P pytest cases mapped 100% to R1–R{len(contract['requirements'])} (+ 1,991 P2P tests).",
                     },
                     {
                         "stage": "gauntlet",
@@ -294,7 +294,7 @@ def main() -> None:
                 "label": "repo@base",
                 "role": "Verified baseline",
                 "consumes": f"pallets/click 8.5.0 ({base_commit[:10]}…)",
-                "emits": "Clean tree passing 1,990 P2P tests",
+                "emits": "Clean tree passing 1,991 P2P tests",
                 "feedsGate": "G0 Static Integrity",
             },
             {
@@ -356,7 +356,7 @@ def main() -> None:
                 "index": "08",
                 "label": "gauntlet ⇄ repair_loop",
                 "role": "G0–G6 (max 3 tries)",
-                "consumes": "Harbor Docker + 60 mutants + 10 blind runs",
+                "consumes": "Harbor Docker + 136 mutants + 35 blind runs",
                 "emits": "5/5 verified tasks (0 manual edits)",
                 "feedsGate": "G0–G6 All Gates",
             },
@@ -379,7 +379,7 @@ def main() -> None:
             {
                 "id": "G1",
                 "name": "Harbor Baseline & 3× Oracle",
-                "desc": "Docker Harbor v0.25 nop = 0.000 (0 F2P pass, 1,990/1,990 P2P pass) and 3× concurrent oracle = 1.000 in isolated separate verifier.",
+                "desc": "Docker Harbor v0.25 nop = 0.000 (0 F2P pass, 1,991/1,991 P2P pass) and 3× concurrent oracle = 1.000 in isolated separate verifier.",
             },
             {
                 "id": "G2",
@@ -394,7 +394,7 @@ def main() -> None:
             {
                 "id": "G4",
                 "name": "Mutation Adequacy",
-                "desc": "Patch-scoped executable AST/operator mutation testing >= 85% kill rate across all 5 tasks (90.5% to 100.0% measured).",
+                "desc": "Patch-scoped executable AST/operator mutation testing >= 85% F2P kill rate across all 5 tasks (93.9% to 100.0% measured, 131/136 killed).",
             },
             {
                 "id": "G5",
@@ -418,10 +418,19 @@ def main() -> None:
             "replay": f"./bin/specforge run --repo ./click --commit {base_commit} --n 5 --replay",
             "verify": "./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes",
         },
+        "gateSensitivity": json.loads((out_root / "reports" / "gate_sensitivity.json").read_text())
+        if (out_root / "reports" / "gate_sensitivity.json").is_file()
+        else None,
+        "redTeam": json.loads((out_root / "reports" / "redteam.json").read_text())
+        if (out_root / "reports" / "redteam.json").is_file()
+        else None,
+        "difficultySummary": json.loads((out_root / "reports" / "difficulty.json").read_text()).get("model_summary")
+        if (out_root / "reports" / "difficulty.json").is_file()
+        else None,
         "complianceChecks": compliance["checks"],
         "limitations": [
             f"Verified on pallets/click tag 8.5.0 ({base_commit}); post-8.5.0 commits through 8.5.1 were also mined into the upstream exclusion blacklist.",
-            "Harbor v0.25.0 verifier runs in environment_mode='separate' with network_mode='no-network' and artifacts=['/app/src'], preventing evaluated agents from tampering with /tests or using runtime network.",
+            "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, and a 128-bit verifier nonce (16/16 red-team pass, 0 exploits); offline execution proven via docker run --network none.",
             "Attempt-1 to Attempt-2 automated repairs occurred on task_2 and task_4 (conditional Option.to_info_dict() serialization for P2P snapshot compatibility) and task_5 (replacing deprecated get_binary_stream in test_r8).",
             "Equivalent string mutants (e.g. `not s.strip()` -> `not s.lstrip()`) and non-executable docstring/TYPE_CHECKING lines are excluded from G4 mutation denominators by AST analysis.",
             "Offline `--replay` mode verifies SHA-256 prompt digests across all recorded cassettes in cassettes/manifest.jsonl so judges can reproduce outputs without API keys.",

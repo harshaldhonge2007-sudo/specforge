@@ -1,54 +1,50 @@
-# SpecForge — Walkthrough Video Script & Pitch Deck Blueprint
+# SpecForge — Walkthrough Video Script (<=3 Min) & 8-Slide Deck Blueprint
 
-Prepared for **Innodata AI Hackathon — Track 1 (Coding Task Factory)** submission & live finals.
-
----
-
-## Part 1: 3-Minute Walkthrough Demo Video Script
-
-### 0:00 – 0:30 | Hook & Problem Framing (Open `index.html` Hero + Flow)
-- **Visual:** Open the SpecForge `"THERMAL"` showcase (`http://localhost:8765`). Hover across `SPEC FORGE` (`5/5 verified` lit in the bottom-left pill) and scroll smoothly through **Nine stages**.
-- **Narration:**
-  > "Most synthetic coding task generators stop as soon as `nop` scores `0.0` and `oracle` scores `1.0`. OpenAI's audit of SWE-bench proved why that fails: benchmarks silently ship over-strict tests, hidden helper names, weak assertions, and leaked solutions. **SpecForge** fixes this structurally for `pallets/click` (`8.5.0`, commit `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`)."
-
-### 0:30 – 1:15 | Live Offline Pipeline Replay & Compliance Audit (Terminal)
-- **Visual:** Run the key-free deterministic cassette replay and compliance audit:
-  ```bash
-  ./bin/specforge run --repo ./click --commit 8b19813f2bfca99f1018a587a8cf54fc959f2e5d --n 5 --replay
-  ./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes
-  ```
-- **Narration:**
-  > "Judges don't need an API key to reproduce our factory. Stage 1 pins Click `8.5.0`. Stage 2 parses Click's AST and builds an upstream exclusion blacklist across `CHANGES.md` and `8.5.1`. Stage 3 samples 5 disjoint `(subsystem × change_type)` slots. Stage 4 emits a numbered Feature Contract (`R1`–`R8`), and Stages 5 and 6 generate `solution.patch`, `test_feature.py`, and `instruction.md` in causally isolated contexts so `instruction.md` never sees the reference diff."
-
-### 1:15 – 2:05 | Harbor v0.25 Separate Verifier & Seven-Gate Gauntlet (Terminal + `#gauntlet`)
-- **Visual:** Show `harbor lint` returning exit code `0` and Harbor `nop` (`0.000`) + `3× oracle` (`1.000`) results, then switch to `#gauntlet` on the showcase and hover real mutant squares across tasks `01`–`05`.
-  ```bash
-  .venv-harbor/bin/harbor lint outputs/task_2
-  .venv-harbor/bin/harbor run -p outputs/task_5 -a nop -o outputs/harbor_jobs --job-name demo_nop
-  .venv-harbor/bin/harbor run -p outputs/task_5 -a oracle -k 3 -n 3 -o outputs/harbor_jobs --job-name demo_oracle
-  ```
-- **Narration:**
-  > "Every task runs in Harbor v0.25 with `verifier.environment_mode = 'separate'`, `artifacts = ['/app/src']`, non-root `agent` user, and `network_mode = 'no-network'` on the verifier container — passing `harbor lint` with zero warnings and preventing reward hacking. Every task clears all 7 gates: `G2` AST hidden-name checks, `G3` 100% requirement traceability across 134 F2P tests, `G4` AST/operator mutation testing at `90.5%` to `100%` kill rates, and `G5` independent Blind Solver audits using Gemini 3.5 Flash-Lite and Gemini 3 Flash."
-
-### 2:05 – 2:40 | Authentic Repair Loop & 5×5 Orthogonality Matrix (`#tasks` Drawer + `#matrix`)
-- **Visual:** Click **Details ↗** on Task 02 (`Option requires= / conflicts_with=`), flip through the **Contract & F2P**, **instruction.md**, **solution.patch**, and **Blind Solvers** tabs, then scroll to **Isolation (`5×5` Matrix)**.
-- **Narration:**
-  > "Zero manual edits were made. When Attempt 1 on Tasks 2 and 4 unconditionally added empty keys to `Option.to_info_dict()`, Gate `G1`'s 1,990-test regression suite caught the `test_info_dict.py` snapshot failure and repaired it automatically on Attempt 2. Finally, our 25-run `5×5` cross-task matrix proves 5/5 diagonal passes, 20/20 off-diagonal fails, and `0.00` off-diagonal symbol Jaccard overlap."
-
-### 2:40 – 3:00 | Closing (`#ledger` + `#scope`)
-- **Visual:** Open **Track 1 compliance & scope (`8/8 PASS`)** drawer.
-- **Narration:**
-  > "Five idiomatic Click features, 134 traced F2P tests, 9,950 regression checks per pass, 20 Harbor Docker runs, SHA-256 cassette replay, and zero hand fixes. Thank you."
+Prepared for **Innodata AI Hackathon — Track 1 (Coding Task Factory)** (`pallets/click` @ `8.5.0`, `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
 
 ---
 
-## Part 2: Slide-by-Slide Portal Deck Content (8 Slides)
+## Part 1: <=3-Minute Demo Video Script (`2m 50s` Runtime)
 
-1. **Slide 1 — Title**: *SpecForge: Contract-First Coding Task Factory with 7-Gate Fairness Gauntlet* · Track 1 · Target: `pallets/click` @ `8.5.0` (`8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
-2. **Slide 2 — Why `nop=0 / oracle=1` Is Not Enough**: The 4 benchmark failure modes (over-strict tests, hidden names, weak tests, leaked instructions) and how Contract-First Causal Isolation prevents them before generation starts.
-3. **Slide 3 — Nine-Stage Automated Pipeline**: `repo@base` → `seam_miner` (AST + `8.5.0`/`8.5.1` blacklist) → `slot_sampler` → `FeatureContract` → parallel isolated `solution.patch` / `test_feature.py` / `instruction.md` → Harbor v0.25 `packager` → `G0–G6 Gauntlet ⇄ Repair Loop` → `5×5 Matrix & Ledger`.
-4. **Slide 4 — Anti-Tampering Harbor v0.25 Container Design**: Separate verifier container (`artifacts = ["/app/src"]`), `verifier.environment.network_mode = "no-network"`, non-root `agent` user, pinned `pytest==8.4.1`, `harbor lint = 0 warnings`, in-process `_sf_report.py` pytest hook.
-5. **Slide 5 — Five Orthogonal Click Tasks**: Table of Tasks 1–5 (`DurationParamType`, `Option requires=/conflicts_with=`, `prompt(max_attempts=N)`, `Option help_group= + write_grouped_dl`, `Result.json()`) across 5 distinct Click modules (`types`, `core`, `termui`, `formatting`, `testing`).
-6. **Slide 6 — Validation Evidence & Mutation Hardening**: `20/20` Harbor Docker runs (`nop = 0.000`, `3× oracle = 1.000`), `134` F2P tests + `1,990` P2P tests per task, `57/60` (`95.0%` aggregate, `90.5%`–`100.0%` per task) mutants killed, `9/10` independent blind-solver passes (`Flash-Lite` exposes discriminative difficulty on `task_1` while `Flash` scores `5/5`).
-7. **Slide 7 — Real Automated Repairs Caught by the Gauntlet**: Concrete Attempt 1 → Attempt 2 traces (`tests/test_info_dict.py` P2P snapshot compatibility on `task_2`/`task_4`, `filterwarnings=['error']` `get_binary_stream` deprecation on `task_5`, `less` pager binary in container image).
-8. **Slide 8 — Reproducibility & Model/Tool Disclosure**: One-command offline `--replay` with SHA-256 cassette verification, `specforge verify-submission` (`8/8 PASS`), full disclosure of Gemini 4 Carbon, Gemini 3.5 Flash-Lite, Gemini 3 Flash, OpenAI `gpt-4.1` live support, Harbor `0.25.0`, Docker `29.6.1`, `pytest` `8.4.1`.
+### `0:00 – 0:20` | Hook: Why `nop=0 / oracle=1` Fails (`index.html` Hero)
+- **Visual:** Showcase hero (`5/5 verified`), highlight the 4 SWE-bench Verified defects.
+- **Narration:**
+  > "Most coding task generators check `nop = 0` and `oracle = 1` and stop. SWE-bench Verified proved why that fails: benchmarks silently ship private-detail tests, missing spec edge cases, weak assertions, and leaked diffs. SpecForge prevents all four structurally on `pallets/click` 8.5.0."
+
+### `0:20 – 1:00` | Clean-Room Docker Replay + 10/10 Compliance (Terminal)
+- **Visual:** Run `docker build -t specforge . && docker run --rm specforge` (or show [cleanroom_docker_verify.txt](outputs/evidence/cleanroom/cleanroom_docker_verify.txt)).
+- **Narration:**
+  > "No API keys and no live GitHub clone needed: our Dockerfile clones Click from a SHA-verified vendored bundle, replays all 9 causally isolated stages from 30 prompt-digest-checked cassettes, confirms **94 of 94 generated files are byte-identical** between macOS and Debian Docker in 4 minutes 11 seconds, and clears all 10 compliance checks."
+
+### `1:00 – 1:30` | Negative Controls & Prompt-Leakage Gate (`specforge selftest`)
+- **Visual:** Show `outputs/reports/gate_sensitivity.md` table & `#gauntlet`.
+- **Narration:**
+  > "To prove our gates actually catch broken benchmarks, `specforge selftest` injects 15 synthetic defects—test tampering, socket imports, hidden kwargs, missing R-tags, weak assertions (`72.7%` kill), shared spec gaps, copied patch lines (`G2b`), and 1-liners. **15 out of 15 trip their exact gate with zero false positives across all 5 real tasks.**"
+
+### `1:30 – 2:00` | Harbor v0.25 Validation & Cross-Arch Parity (Terminal)
+- **Visual:** Run/show `bash scripts/validate_all_harbor.sh` + `amd64_task1_verifier.txt`.
+- **Narration:**
+  > "Across Harbor v0.25's isolated containers pinned by multi-arch OCI digest, all 5 `nop` baselines score `0.000`, all 15 `oracle` trials (`3x` per task) score `1.000` with zero errors, and explicit `--platform linux/amd64` + `--network none` runs confirm identical `26` F2P and `1,991` P2P counts."
+
+### `2:00 – 2:30` | `5×5` Matrix & Security Red-Team (`#matrix` + Terminal)
+- **Visual:** Scroll `#matrix`, then show `redteam_before_fix.json` vs `redteam.json`.
+- **Narration:**
+  > "Our 25-run orthogonality matrix shows `5/5` diagonal pass, `20/20` off-diagonal fail, and `0.00` symbol Jaccard overlap. Even better, our adversarial red-team caught a real `sitecustomize.py` exploit scoring `1.0` with no code—we fixed it via `/app/src/click` artifact narrowing, `python -s`, non-root `agent`, and a 128-bit verifier nonce, passing **`16/16` exploits at `0.0`**."
+
+### `2:30 – 2:55` | Honest Limitations & Close
+- **Visual:** Show `difficulty.json` (`12/15` Flash-Lite, `15/15` Flash, `5/5` Pro) + `mutation_survivors.md`.
+- **Narration:**
+  > "Honest accounting: deep F2P mutation kills `131/136` (`96.3%`) across 45+ operators without `mutmut`; tasks are scoped cleanly so Flash/Pro pass `100%` while Flash-Lite drops to `80%`; `origin/main` has zero collisions. Everything reproduces in one clean-room command. Thank you."
+
+---
+
+## Part 2: 8-Slide Deck Blueprint
+
+1. **Slide 1 — Title**: *SpecForge: Contract-First Coding Task Factory* · Track 1 · `pallets/click` @ `8.5.0` (`8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
+2. **Slide 2 — Fixing the 4 SWE-bench Verified Defects**: Defect → SpecForge Gate (`G2`, `G5`, `G1`/`G3`/`G4`, `G2b`) → Empirical Negative Controls (`15/15` tripped, `0/5` FP).
+3. **Slide 3 — Nine-Stage Causal Isolation Architecture**: `seam_miner` (`origin/main` fresh: `0` hits) → `slot_sampler` → `contract` → isolated `05a`/`05b`/`06` → Harbor `packager` → `G0–G6 + G2b` → `5×5` Matrix.
+4. **Slide 4 — Five Orthogonal Click Features & Provenance**: Duration type, option `requires=`/`conflicts_with=` (GH `#257`/`#2342`/`cloup`), `prompt(max_attempts=)`, `help_group=` (GH `#373`), `Result.json()`.
+5. **Slide 5 — Harbor v0.25 Isolation & Red-Team Discovery**: Caught pre-fix `E2`/`E6` `sitecustomize.py` `1.0` exploit; hardened (`/app/src/click`, `python -s`, `su agent`, 128-bit nonce) → **`16/16` PASS**, `0` exploits (`E1`–`E7`).
+6. **Slide 6 — Deep Mutation & Difficulty Calibration**: `131/136` (**`96.3%`** F2P-only kill, `0` P2P-only kills, 4 equiv + 1 minor survivor analyzed); 35 blind trials: `Flash-Lite` `12/15 (0.800)`, `Flash` `15/15 (1.000)`, `Pro` `5/5 (1.000)`.
+7. **Slide 7 — Clean-Room Repeatability & Cross-Arch Proof**: Vendored `click.bundle`, multi-arch digest `python:3.12-slim@sha256:5b5fe805...`, **94/94 byte-identical replay** (`4m 11s`), `20/20` Harbor trials, `linux/amd64` + `--network none` verified.
+8. **Slide 8 — Honest Limitations & 5-Min Judge Quickstart**: Custom mutator (`no mutmut`), high frontier `pass@1`, Harbor `network_mode` workaround + `--network none` proof, live OpenAI key blocker documented, 3-command verify path.
