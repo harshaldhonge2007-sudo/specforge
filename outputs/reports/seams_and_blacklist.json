@@ -6,6 +6,21 @@
     "license": "BSD-3-Clause"
   },
   "base_commit": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "upstream_main": {
+    "source": "upstream_main",
+    "recorded": true,
+    "origin_main_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "fetched_at_utc": "2026-12-05T04:38:47Z",
+    "commits_after_base": 86,
+    "any_collision_review": false,
+    "per_task_verdict": {
+      "task_1": "NO_HITS_ON_MAIN",
+      "task_2": "NO_HITS_ON_MAIN",
+      "task_3": "NO_HITS_ON_MAIN",
+      "task_4": "NO_HITS_ON_MAIN",
+      "task_5": "NO_HITS_ON_MAIN"
+    }
+  },
   "seams": [
     {
       "module": "src/click/types.py",
@@ -740,6 +755,14 @@
       "Option.get_help_spec",
       "click.Path generic path_type",
       "unstyle full CSI grammar"
+    ],
+    "banned_identifiers": [
+      "custom_version_option",
+      "get_help_spec",
+      "_click_default_help",
+      "PowerShellComplete",
+      "powershell_source",
+      "context_settings"
     ],
     "recent_changelog_identifiers": [
       "Any",

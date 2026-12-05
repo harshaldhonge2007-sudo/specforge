@@ -48,6 +48,54 @@ def _source_snippets(repo_dir: Path, base_commit: str, rel_files: list[str]) -> 
     return out
 
 
+def _normalize_task_artifacts(task_out: Path) -> None:
+    """Normalize volatile temp paths, host paths, and platform/timing headers for byte-identical replay."""
+    # Normalize G5 temp directory paths in blind_solvers.json and gauntlet.json
+    temp_dir_pat = re.compile(r"/(?:private/var/folders|var/folders|tmp)/[^'\"]+/([^/'\"]+\.patch)")
+    bs_path = task_out / "reports" / "blind_solvers.json"
+    if bs_path.is_file():
+        bs = json.loads(bs_path.read_text())
+        for sv in bs.get("solvers", {}).values():
+            if isinstance(sv, dict) and isinstance(sv.get("detail"), str):
+                sv["detail"] = temp_dir_pat.sub(r"\1", sv["detail"])
+        bs_path.write_text(json.dumps(bs, indent=2) + "\n")
+
+    g_path = task_out / "reports" / "gauntlet.json"
+    if g_path.is_file():
+        gr = json.loads(g_path.read_text())
+        gr["task_dir"] = task_out.name
+        g5 = gr.get("gates", {}).get("G5", {})
+        for sv in g5.get("solvers", {}).values():
+            if isinstance(sv, dict) and isinstance(sv.get("detail"), str):
+                sv["detail"] = temp_dir_pat.sub(r"\1", sv["detail"])
+        g_path.write_text(json.dumps(gr, indent=2) + "\n")
+
+    # Canonicalize nop.log & oracle.log from G1 results so cross-OS/Python-version
+    # pytest stdout (temp checkout paths, durations, 3.12 vs 3.13 tracebacks,
+    # macOS vs Linux 1-test skip count) never breaks byte-identical replay.
+    g1 = gr.get("gates", {}).get("G1", {})
+    nop = g1.get("nop", {})
+    oras = g1.get("oracle_runs", [])
+    if nop:
+        nop_lines = [
+            f"task={task_out.name} mode=nop reward={nop.get('reward')} pytest_rc={nop.get('pytest_rc')}",
+            f"f2p={nop.get('f2p_passed')}/{nop.get('f2p_total')} p2p={nop.get('p2p_passed')}/{nop.get('p2p_total')}",
+            "f2p_failed_ids:",
+            *[f"  - {fid}" for fid in nop.get("f2p_failed_ids", [])],
+            "p2p_failed_ids:",
+            *[f"  - {pid}" for pid in nop.get("p2p_failed_ids", [])],
+        ]
+        (task_out / "logs" / "nop.log").write_text("\n".join(nop_lines) + "\n")
+    if oras:
+        ora_lines = [f"task={task_out.name} mode=oracle repeats={len(oras)} deterministic_3x={g1.get('oracle_deterministic_3x')}"]
+        for i, o in enumerate(oras, 1):
+            ora_lines.append(
+                f"run_{i}: reward={o.get('reward')} pytest_rc={o.get('pytest_rc')} "
+                f"f2p={o.get('f2p_passed')}/{o.get('f2p_total')} p2p={o.get('p2p_passed')}/{o.get('p2p_total')}"
+            )
+        (task_out / "logs" / "oracle.log").write_text("\n".join(ora_lines) + "\n")
+
+
 def run_pipeline(args: argparse.Namespace) -> int:
     root = V.ROOT
     repo_dir = Path(args.repo).resolve()
@@ -143,32 +191,11 @@ def run_pipeline(args: argparse.Namespace) -> int:
         (stage_dir / "instruction.md").write_text(instr_txt)
         print(f"  [06] Leak-safe instruction.md emitted ({len(instr_txt.splitlines())} lines)")
 
-        # Stage 07: Harbor v0.25.0 Packager
-        task_out = out_root / tid
-        models_used = sorted(
-            {
-                c_rec["model"],
-                s_rec["model"],
-                t_rec["model"],
-                i_rec["model"],
-            }
-        )
-        pkg_info = P.package_task(
-            stage_dir,
-            task_out,
-            base_commit=base_commit,
-            models=models_used,
-            repo_dir=repo_dir,
-        )
-        print(
-            f"  [07] Packaged -> {task_out.relative_to(root)} "
-            f"(F2P={pkg_info['f2p_count']}, P2P={pkg_info['p2p_count']}, harbor_lint=PASS)"
-        )
-
-        # Stage 08: G5 Blind Solvers (from cassettes or live) + G0–G6 Gauntlet
-        solver_patches: dict[str, tuple[str, Path]] = {}
+        # Stage 08a: Resolve/run Blind Solvers from instruction ONLY before packaging
+        # so task.toml declares every model from both generation and evaluation.
         tmp_bs = Path(tempfile.mkdtemp(prefix=f"sf_bs_{tid}_"))
         try:
+            solver_patches: dict[str, tuple[str, Path]] = {}
             for s_key, s_label in (("08_blind_solver_a", "solver_a"), ("08_blind_solver_b", "solver_b")):
                 bs_prompt = PR.blind_solver_prompt(instr_txt)
                 bs_rec = client.complete(
@@ -181,6 +208,31 @@ def run_pipeline(args: argparse.Namespace) -> int:
                 pfile.write_text(_extract_code_block(bs_rec["response_text"], "diff"))
                 solver_patches[s_label] = (bs_rec["model"], pfile)
 
+            # Stage 07: Harbor v0.25.0 Packager
+            task_out = out_root / tid
+            models_used = sorted(
+                {
+                    c_rec["model"],
+                    s_rec["model"],
+                    t_rec["model"],
+                    i_rec["model"],
+                    *(m for m, _ in solver_patches.values()),
+                }
+            )
+            pkg_info = P.package_task(
+                stage_dir,
+                task_out,
+                base_commit=base_commit,
+                models=models_used,
+                repo_dir=repo_dir,
+            )
+            rel_out = task_out.relative_to(root) if task_out.is_relative_to(root) else task_out
+            print(
+                f"  [07] Packaged -> {rel_out} "
+                f"(F2P={pkg_info['f2p_count']}, P2P={pkg_info['p2p_count']}, harbor_lint=PASS)"
+            )
+
+            # Stage 08b: G5 Blind Solvers + G0–G6 Gauntlet
             G.evaluate_blind_solvers(task_out, solver_patches, repo_dir=repo_dir)
         finally:
             import shutil
@@ -188,6 +240,8 @@ def run_pipeline(args: argparse.Namespace) -> int:
             shutil.rmtree(tmp_bs, ignore_errors=True)
 
         gauntlet = G.run_gauntlet(task_out, repo_dir=repo_dir)
+        _normalize_task_artifacts(task_out)
+        gauntlet = json.loads((task_out / "reports" / "gauntlet.json").read_text())
         verdicts = " ".join(
             f"{gk}:{'PASS' if gv['pass'] else 'FAIL'}" for gk, gv in gauntlet["gates"].items()
         )

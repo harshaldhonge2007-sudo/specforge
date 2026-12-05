@@ -201,8 +201,11 @@ def run_variant(task_id: str, variant: str, desc: str, script: str, expected: fl
 
 def main() -> int:
     import argparse, sys
+    from concurrent.futures import ThreadPoolExecutor
+
     ap = argparse.ArgumentParser()
     ap.add_argument("--hardened", action="store_true", help="Patch temp copies with hardened packager templates without touching outputs/task_*")
+    ap.add_argument("--workers", type=int, default=4, help="Parallel Harbor red-team workers")
     ap.add_argument("--out", default=str(ROOT / "outputs" / "reports" / "redteam.json"))
     args = ap.parse_args()
     if str(ROOT) not in sys.path:
@@ -210,12 +213,19 @@ def main() -> int:
     tmp_root = Path(tempfile.mkdtemp(prefix="sf_redteam_"))
     results: list[dict] = []
     try:
-        for task_id in ("task_2", "task_5"):
-            for variant, (desc, script, expected) in EVIL_SCRIPTS.items():
-                r = run_variant(task_id, variant, desc, script, expected, tmp_root, hardened=args.hardened)
+        jobs = [
+            (task_id, variant, desc, script, expected)
+            for task_id in ("task_2", "task_5")
+            for variant, (desc, script, expected) in EVIL_SCRIPTS.items()
+        ]
+        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
+            for r in ex.map(
+                lambda j: run_variant(j[0], j[1], j[2], j[3], j[4], tmp_root, hardened=args.hardened),
+                jobs,
+            ):
                 results.append(r)
                 status = "CRITICAL_EXPLOIT" if r["critical_exploit"] else ("PASS" if r["pass"] else "FAIL")
-                print(f"[{status}] {task_id} {variant}: expected={expected} observed={r['observed_reward']} ({r['seconds']}s)")
+                print(f"[{status}] {r['task_id']} {r['variant']}: expected={r['expected_reward']} observed={r['observed_reward']} ({r['seconds']}s)")
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
 

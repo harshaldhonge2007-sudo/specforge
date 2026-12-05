@@ -1,0 +1,387 @@
+=== Cleanroom Top-Level Listing ===
+total 688
+drwxr-xr-x@ 22 harshaldhonge  wheel     704 Dec  5 11:55 .
+drwxr-xr-x@  3 harshaldhonge  wheel      96 Dec  5 11:55 ..
+-rw-r--r--@  1 harshaldhonge  wheel     243 Dec  5 11:55 .dockerignore
+-rw-r--r--@  1 harshaldhonge  wheel     930 Dec  5 11:55 Dockerfile
+-rw-r--r--@  1 harshaldhonge  wheel    1299 Dec  5 11:55 LICENSE
+-rw-r--r--@  1 harshaldhonge  wheel    6381 Dec  5 11:55 PRESENTATION_AND_DEMO_GUIDE.md
+-rw-r--r--@  1 harshaldhonge  wheel    7243 Dec  5 11:55 PROVENANCE.md
+-rw-r--r--@  1 harshaldhonge  wheel    4400 Dec  5 11:55 README.md
+-rw-r--r--@  1 harshaldhonge  wheel    9537 Dec  5 11:55 TECHNICAL.md
+-rw-r--r--@  1 harshaldhonge  wheel  103677 Dec  5 11:55 app.js
+drwxr-xr-x@  3 harshaldhonge  wheel      96 Dec  5 03:03 bin
+drwxr-xr-x@  8 harshaldhonge  wheel     256 Dec  5 03:07 cassettes
+-rw-r--r--@  1 harshaldhonge  wheel  126326 Dec  5 11:55 data.js
+drwxr-xr-x@  5 harshaldhonge  wheel     160 Dec  2 20:10 fonts
+-rw-r--r--@  1 harshaldhonge  wheel   18155 Dec  5 11:55 index.html
+drwxr-xr-x@ 12 harshaldhonge  wheel     384 Dec  5 11:55 outputs
+-rw-r--r--@  1 harshaldhonge  wheel     457 Dec  5 11:55 pyproject.toml
+drwxr-xr-x@  8 harshaldhonge  wheel     256 Dec  5 11:55 screenshots
+drwxr-xr-x@ 11 harshaldhonge  wheel     352 Dec  5 11:55 scripts
+drwxr-xr-x@ 16 harshaldhonge  wheel     512 Dec  5 11:55 specforge
+-rw-r--r--@  1 harshaldhonge  wheel   41802 Dec  5 11:55 styles.css
+drwxr-xr-x@  3 harshaldhonge  wheel      96 Dec  5 11:33 vendor
+=== Verify EVIDENCE_MANIFEST.sha256 inside cleanroom ===
+EVIDENCE_MANIFEST: ALL 833 FILES OK
+=== Cleanroom docker build ===
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 969B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 285B done
+#3 DONE 0.0s
+
+#4 [ 1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 8.87MB 0.1s done
+#5 DONE 0.1s
+
+#6 [ 6/12] COPY pyproject.toml README.md TECHNICAL.md PROVENANCE.md ./
+#6 CACHED
+
+#7 [ 8/12] COPY bin ./bin
+#7 CACHED
+
+#8 [ 3/12] WORKDIR /workspace
+#8 CACHED
+
+#9 [ 4/12] COPY vendor/click.bundle /tmp/click.bundle
+#9 CACHED
+
+#10 [ 5/12] RUN git clone -b pinned-base /tmp/click.bundle /workspace/click  && rm -f /tmp/click.bundle  && test "$(git -C /workspace/click rev-parse HEAD)" = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+#10 CACHED
+
+#11 [ 7/12] COPY specforge ./specforge
+#11 CACHED
+
+#12 [ 2/12] RUN apt-get update  && apt-get install -y --no-install-recommends git less ca-certificates diffutils  && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [ 9/12] COPY cassettes ./cassettes
+#13 CACHED
+
+#14 [10/12] COPY outputs ./outputs
+#14 DONE 0.0s
+
+#15 [11/12] COPY scripts ./scripts
+#15 DONE 0.0s
+
+#16 [12/12] RUN pip install --no-cache-dir -e ./click pytest==8.4.1 "openai>=1.40.0"  && pip install --no-cache-dir --no-deps -e .  && chmod +x /workspace/bin/specforge /workspace/scripts/docker_entrypoint.sh
+#16 0.714 Obtaining file:///workspace/click
+#16 0.715   Installing build dependencies: started
+#16 1.286   Installing build dependencies: finished with status 'done'
+#16 1.286   Checking if build backend supports build_editable: started
+#16 1.332   Checking if build backend supports build_editable: finished with status 'done'
+#16 1.332   Getting requirements to build editable: started
+#16 1.367   Getting requirements to build editable: finished with status 'done'
+#16 1.368   Preparing editable metadata (pyproject.toml): started
+#16 1.400   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#16 1.844 Collecting pytest==8.4.1
+#16 2.119   Downloading pytest-8.4.1-py3-none-any.whl.metadata (7.7 kB)
+#16 2.375 Collecting openai>=1.40.0
+#16 2.389   Downloading openai-3.65.0-py3-none-any.whl.metadata (44 kB)
+#16 2.438 Collecting iniconfig>=1 (from pytest==8.4.1)
+#16 2.530   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#16 2.611 Collecting packaging>=20 (from pytest==8.4.1)
+#16 2.632   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#16 2.739 Collecting pluggy<2,>=1.5 (from pytest==8.4.1)
+#16 2.838   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#16 2.892 Collecting pygments>=2.7.2 (from pytest==8.4.1)
+#16 2.907   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+#16 2.939 Collecting anyio<5,>=4.10.0 (from openai>=1.40.0)
+#16 2.953   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#16 3.048 Collecting httpx2<3,>=2.12.0 (from openai>=1.40.0)
+#16 3.105   Downloading httpx2-2.18.0-py3-none-any.whl.metadata (10 kB)
+#16 3.236 Collecting jiter<1,>=0.16.0 (from openai>=1.40.0)
+#16 3.267   Downloading jiter-0.19.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (5.2 kB)
+#16 3.337 Collecting pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13 (from openai>=1.40.0)
+#16 3.401   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#16 3.448 Collecting sniffio (from openai>=1.40.0)
+#16 3.460   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#16 3.478 Collecting typing-extensions<5,>=4.14 (from openai>=1.40.0)
+#16 3.490   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#16 3.506 Collecting idna>=2.8 (from anyio<5,>=4.10.0->openai>=1.40.0)
+#16 3.552   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#16 3.574 Collecting httpcore2==2.18.0 (from httpx2<3,>=2.12.0->openai>=1.40.0)
+#16 3.595   Downloading httpcore2-2.18.0-py3-none-any.whl.metadata (30 kB)
+#16 3.660 Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai>=1.40.0)
+#16 3.846   Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+#16 3.934 Collecting h11>=0.16 (from httpcore2==2.18.0->httpx2<3,>=2.12.0->openai>=1.40.0)
+#16 4.065   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#16 4.172 Collecting annotated-types>=0.6.0 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=1.40.0)
+#16 4.205   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#16 4.622 Collecting pydantic-core==2.50.5 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=1.40.0)
+#16 4.678   Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+#16 4.746 Collecting typing-inspection>=0.4.4 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai>=1.40.0)
+#16 4.779   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#16 4.883 Downloading pytest-8.4.1-py3-none-any.whl (365 kB)
+#16 4.987 Downloading openai-3.65.0-py3-none-any.whl (2.5 MB)
+#16 6.218    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 2.0 MB/s eta 0:00:00
+#16 6.241 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#16 6.342 Downloading httpx2-2.18.0-py3-none-any.whl (99 kB)
+#16 6.526 Downloading httpcore2-2.18.0-py3-none-any.whl (87 kB)
+#16 6.551 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#16 6.628 Downloading jiter-0.19.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (335 kB)
+#16 6.931 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#16 6.983 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#16 7.035 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#16 7.445 Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+#16 9.694    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 914.9 kB/s eta 0:00:00
+#16 9.730 Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+#16 11.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 691.3 kB/s eta 0:00:00
+#16 11.57 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#16 11.68 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#16 11.75 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#16 11.81 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#16 11.87 Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+#16 11.95 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#16 12.05 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#16 12.09 Building wheels for collected packages: click
+#16 12.09   Building editable for click (pyproject.toml): started
+#16 12.13   Building editable for click (pyproject.toml): finished with status 'done'
+#16 12.13   Created wheel for click: filename=click-8.5.0-py3-none-any.whl size=3079 sha256=218d2e7551ced895afc448c49cbe805ed8ef133f8b856c2b5f519901ffa61e6b
+#16 12.13   Stored in directory: /tmp/pip-ephem-wheel-cache-_8o4w6u_/wheels/83/da/36/24d155dc615882a115179151fdbff81fa0e5626a829d7e7158
+#16 12.13 Successfully built click
+#16 12.15 Installing collected packages: typing-extensions, truststore, sniffio, pygments, pluggy, packaging, jiter, iniconfig, idna, h11, click, annotated-types, typing-inspection, pytest, pydantic-core, httpcore2, anyio, pydantic, httpx2, openai
+#16 13.52 Successfully installed annotated-types-0.8.0 anyio-4.16.0 click-8.5.0 h11-0.16.0 httpcore2-2.18.0 httpx2-2.18.0 idna-3.21 iniconfig-2.3.1 jiter-0.19.0 openai-3.65.0 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pytest-8.4.1 sniffio-1.3.1 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5
+#16 13.52 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#16 13.80 
+#16 13.80 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#16 13.80 [notice] To update, run: pip install --upgrade pip
+#16 14.00 Obtaining file:///workspace
+#16 14.00   Installing build dependencies: started
+#16 16.15   Installing build dependencies: finished with status 'done'
+#16 16.15   Checking if build backend supports build_editable: started
+#16 16.20   Checking if build backend supports build_editable: finished with status 'done'
+#16 16.20   Getting requirements to build editable: started
+#16 16.28   Getting requirements to build editable: finished with status 'done'
+#16 16.28   Preparing editable metadata (pyproject.toml): started
+#16 16.36   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#16 16.36 Building wheels for collected packages: specforge
+#16 16.36   Building editable for specforge (pyproject.toml): started
+#16 16.43   Building editable for specforge (pyproject.toml): finished with status 'done'
+#16 16.43   Created wheel for specforge: filename=specforge-1.0.0-0.editable-py3-none-any.whl size=4854 sha256=56765b3c2aa7790a820730ee715ff440e0b674a4196dc7afd431fe34cd27891a
+#16 16.43   Stored in directory: /tmp/pip-ephem-wheel-cache-u9txb0ca/wheels/b0/41/ab/4e04a8678980f3355548f1261923479fbf2a713a7393a7dea8
+#16 16.43 Successfully built specforge
+#16 16.44 Installing collected packages: specforge
+#16 16.44 Successfully installed specforge-1.0.0
+#16 16.44 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#16 16.79 
+#16 16.79 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#16 16.79 [notice] To update, run: pip install --upgrade pip
+#16 DONE 16.9s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 1.0s done
+#17 exporting manifest sha256:6b933a88c2b486bd7ed496e2b7e7a62deff46d3e8cc957620450a7842c448bc2 done
+#17 exporting config sha256:1212b7361d9a08845b42fa10c9d0e93e69ef3ddcc64725cb52616ee3da886382 done
+#17 exporting attestation manifest sha256:acbb7b9f0aa5b188d2ce4203a18975f2238e755d136c3c2e952d3b4f16e5730a done
+#17 exporting manifest list sha256:c2460c166ed7142465bd36176224114f91d3bc801fa8658f97b8f8a64a507bd6 done
+#17 naming to docker.io/library/specforge-cleanroom:latest done
+#17 unpacking to docker.io/library/specforge-cleanroom:latest
+#17 unpacking to docker.io/library/specforge-cleanroom:latest 0.3s done
+#17 DONE 1.3s
+=== Cleanroom docker run --rm specforge-cleanroom ===
+=== [1/5] Verifying vendored Click commit SHA ===
+OK: Click @ 8b19813f2bfca99f1018a587a8cf54fc959f2e5d
+
+=== [2/5] Offline deterministic replay into /tmp/replay_out ===
+[01/09] Verifying baseline repo /workspace/click @ 8b19813f2bfca99f1018a587a8cf54fc959f2e5d ...
+        Pinned commit: 8b19813f2bfca99f1018a587a8cf54fc959f2e5d (BSD-3-Clause)
+[02/09] Mining AST extension seams & upstream blacklist ...
+[03/09] Sampling 5 orthogonal (subsystem x change_type) slots ...
+
+=== Forging task_1: Duration ParamType (click.DURATION) [Parameter Types (click.types)] ===
+  [04] Contract: 8 requirements (R1, R2, R3, R4, R5, R6, R7, R8)
+  [05] Isolated solution.patch + test_feature.py emitted
+  [06] Leak-safe instruction.md emitted (36 lines)
+  [07] Packaged -> /tmp/replay_out/task_1 (F2P=26, P2P=1991, harbor_lint=PASS)
+  [08] Gauntlet: G0:PASS G1:PASS G2:PASS G2b:PASS G3:PASS G4:PASS G5:PASS G6:PASS (kill=96.8%)
+
+=== Forging task_2: Option requires= / conflicts_with= [Core Validation (click.core)] ===
+  [04] Contract: 8 requirements (R1, R2, R3, R4, R5, R6, R7, R8)
+  [05] Isolated solution.patch + test_feature.py emitted
+  [06] Leak-safe instruction.md emitted (77 lines)
+  [07] Packaged -> /tmp/replay_out/task_2 (F2P=24, P2P=1991, harbor_lint=PASS)
+  [08] Gauntlet: G0:PASS G1:PASS G2:PASS G2b:PASS G3:PASS G4:PASS G5:PASS G6:PASS (kill=94.6%)
+
+=== Forging task_3: prompt(max_attempts=N) [Interactive Prompts (click.termui)] ===
+  [04] Contract: 8 requirements (R1, R2, R3, R4, R5, R6, R7, R8)
+  [05] Isolated solution.patch + test_feature.py emitted
+  [06] Leak-safe instruction.md emitted (52 lines)
+  [07] Packaged -> /tmp/replay_out/task_3 (F2P=27, P2P=1991, harbor_lint=PASS)
+  [08] Gauntlet: G0:PASS G1:PASS G2:PASS G2b:PASS G3:PASS G4:PASS G5:PASS G6:PASS (kill=93.9%)
+
+=== Forging task_4: Named Help Option Sections (help_group=) [Help Formatting (click.formatting)] ===
+  [04] Contract: 8 requirements (R1, R2, R3, R4, R5, R6, R7, R8)
+  [05] Isolated solution.patch + test_feature.py emitted
+  [06] Leak-safe instruction.md emitted (63 lines)
+  [07] Packaged -> /tmp/replay_out/task_4 (F2P=25, P2P=1991, harbor_lint=PASS)
+  [08] Gauntlet: G0:PASS G1:PASS G2:PASS G2b:PASS G3:PASS G4:PASS G5:PASS G6:PASS (kill=100.0%)
+
+=== Forging task_5: CliRunner Result.json() Helper [Testing Utilities (click.testing)] ===
+  [04] Contract: 8 requirements (R1, R2, R3, R4, R5, R6, R7, R8)
+  [05] Isolated solution.patch + test_feature.py emitted
+  [06] Leak-safe instruction.md emitted (55 lines)
+  [07] Packaged -> /tmp/replay_out/task_5 (F2P=32, P2P=1991, harbor_lint=PASS)
+  [08] Gauntlet: G0:PASS G1:PASS G2:PASS G2b:PASS G3:PASS G4:PASS G5:PASS G6:PASS (kill=100.0%)
+
+[09/09] Computing 5x5 Orthogonality Matrix & Ledger ...
+        Orthogonal=True (diagonal_all_pass=True, off_diagonal_all_fail=True)
+        Wrote 5 verified tasks to /tmp/replay_out/ledger.jsonl
+
+=== [3/5] Byte-identical comparison against /workspace/outputs ===
+OK: 94/94 replayed files are 100% byte-identical to committed /workspace/outputs
+
+=== [4/5] Running verify-submission & selftest ===
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "01_five_task_packages",
+      "pass": true,
+      "detail": "Found 5 task packages: ['task_1', 'task_2', 'task_3', 'task_4', 'task_5']"
+    },
+    {
+      "check": "02_package_file_completeness",
+      "pass": true,
+      "detail": "All 10 required Harbor & Track 1 files present in each task"
+    },
+    {
+      "check": "03_pinned_40char_commit_and_declarations",
+      "pass": true,
+      "detail": "base_commit=8b19813f2bfca99f1018a587a8cf54fc959f2e5d across all 5 tasks; models & tools declared"
+    },
+    {
+      "check": "04_five_distinct_subsystems",
+      "pass": true,
+      "detail": "5 disjoint Click subsystems: ['Core Validation (click.core)', 'Help Formatting (click.formatting)', 'Interactive Prompts (click.termui)', 'Parameter Types (click.types)', 'Testing Utilities (click.testing)']"
+    },
+    {
+      "check": "05_harbor_lint_and_sandbox_isolation",
+      "pass": true,
+      "detail": "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src/click'] + non-root agent"
+    },
+    {
+      "check": "06_fairness_gauntlet_G0_to_G6",
+      "pass": true,
+      "detail": "All 7 gates G0\u2013G6 PASS across 5 tasks; F2P counts=[26, 24, 27, 25, 32]; G4 kill=task_1=96.8%, task_2=94.6%, task_3=93.9%, task_4=100.0%, task_5=100.0%"
+    },
+    {
+      "check": "07_cross_task_orthogonality_5x5",
+      "pass": true,
+      "detail": "5x5 matrix orthogonal=True (diagonal 5/5 PASS, off-diagonal 20/20 FAIL)"
+    },
+    {
+      "check": "08_cassette_replay_integrity",
+      "pass": true,
+      "detail": "Verified 30 recorded LLM cassettes with matching SHA-256 prompt digests & task.toml model declarations"
+    },
+    {
+      "check": "09_selftest_gate_sensitivity_and_specificity",
+      "pass": true,
+      "detail": "Sensitivity 15/15 fixtures tripped; Specificity 5/5 real tasks clean (0 false positives)"
+    },
+    {
+      "check": "10_g2b_prompt_leakage_clean",
+      "pass": true,
+      "detail": "G2b prompt-leakage check clean across all 5 tasks (0 patch runs, 0 test/R-tag refs, 0 private names)"
+    }
+  ]
+}
+selftest: sensitivity 15/15, false positives 0/5, 51.8s
+  N1    expect G0  tripped=True
+  N2    expect G0  tripped=True
+  N3    expect G0  tripped=True
+  N4    expect G0  tripped=True
+  N5    expect G1  tripped=True
+  N6    expect G1  tripped=True
+  N9    expect G4  tripped=True
+  N10   expect G5  tripped=True
+  N12   expect G6  tripped=True
+  N7a   expect G2  tripped=True
+  N7b   expect G2  tripped=True
+  N8a   expect G3  tripped=True
+  N8b   expect G3  tripped=True
+  N11a  expect G2b tripped=True
+  N11b  expect G2b tripped=True
+
+=== [5/5] SpecForge Compact Summary ===
+Task     Slug                    F2P   P2P  Nop  Ora     Mut  Realism   G2b
+--------------------------------------------------------------------------
+task_1   duration_param_type      26  1991  0.0  1.0   96.8%  5.0/5.0  PASS
+task_2   option_dependencies      24  1991  0.0  1.0   94.6%  5.0/5.0  PASS
+task_3   prompt_max_attempts      27  1991  0.0  1.0   93.9%  5.0/5.0  PASS
+task_4   option_help_groups       25  1991  0.0  1.0  100.0%  5.0/5.0  PASS
+task_5   testing_result_json      32  1991  0.0  1.0  100.0%  4.6/5.0  PASS
+--------------------------------------------------------------------------
+Selftest sensitivity: 15/15 tripped | specificity FP: 0/5
+Red-team hardened:    16/16 passed | critical exploits: 0
+docker run --rm specforge-cleanroom  0.02s user 0.02s system 0% cpu 4:11.48 total
+=== Cleanroom host verify-submission ===
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "01_five_task_packages",
+      "pass": true,
+      "detail": "Found 5 task packages: ['task_1', 'task_2', 'task_3', 'task_4', 'task_5']"
+    },
+    {
+      "check": "02_package_file_completeness",
+      "pass": true,
+      "detail": "All 10 required Harbor & Track 1 files present in each task"
+    },
+    {
+      "check": "03_pinned_40char_commit_and_declarations",
+      "pass": true,
+      "detail": "base_commit=8b19813f2bfca99f1018a587a8cf54fc959f2e5d across all 5 tasks; models & tools declared"
+    },
+    {
+      "check": "04_five_distinct_subsystems",
+      "pass": true,
+      "detail": "5 disjoint Click subsystems: ['Core Validation (click.core)', 'Help Formatting (click.formatting)', 'Interactive Prompts (click.termui)', 'Parameter Types (click.types)', 'Testing Utilities (click.testing)']"
+    },
+    {
+      "check": "05_harbor_lint_and_sandbox_isolation",
+      "pass": true,
+      "detail": "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src/click'] + non-root agent"
+    },
+    {
+      "check": "06_fairness_gauntlet_G0_to_G6",
+      "pass": true,
+      "detail": "All 7 gates G0\u2013G6 PASS across 5 tasks; F2P counts=[26, 24, 27, 25, 32]; G4 kill=task_1=96.8%, task_2=94.6%, task_3=93.9%, task_4=100.0%, task_5=100.0%"
+    },
+    {
+      "check": "07_cross_task_orthogonality_5x5",
+      "pass": true,
+      "detail": "5x5 matrix orthogonal=True (diagonal 5/5 PASS, off-diagonal 20/20 FAIL)"
+    },
+    {
+      "check": "08_cassette_replay_integrity",
+      "pass": true,
+      "detail": "Verified 30 recorded LLM cassettes with matching SHA-256 prompt digests & task.toml model declarations"
+    },
+    {
+      "check": "09_selftest_gate_sensitivity_and_specificity",
+      "pass": true,
+      "detail": "Sensitivity 15/15 fixtures tripped; Specificity 5/5 real tasks clean (0 false positives)"
+    },
+    {
+      "check": "10_g2b_prompt_leakage_clean",
+      "pass": true,
+      "detail": "G2b prompt-leakage check clean across all 5 tasks (0 patch runs, 0 test/R-tag refs, 0 private names)"
+    }
+  ]
+}

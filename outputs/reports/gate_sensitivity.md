@@ -8,7 +8,7 @@
 | N4 | task_1 | patch re-implements blacklisted custom_version_option | G0 | FAIL | YES | `{"G0_flags": {"banned_identifier_hits_in_patch": ["custom_version_option"], "clean_apply": true}}` |
 | N5 | task_1 | feature test that passes under nop | G1 | FAIL | YES | `{"G1_strict": {"nop_feature_tests_passing": ["tests/test_feature.py::test_r1_selftest_trivially_passes"], "oracle_feature_tests_failing": []` |
 | N6 | task_5 | broken oracle (killed mutant applied to patch) | G1 | FAIL | YES | `{"G1_strict": {"nop_feature_tests_passing": [], "oracle_feature_tests_failing": ["tests/test_feature.py::test_r1_r3_repeated_calls_return_in` |
-| N9 | task_3 | weakened suite (all asserts removed) | G4 | FAIL | YES | `{"G4_kill_pct": "76.5%", "G4_mutants": 17}` |
+| N9 | task_3 | weakened suite (all asserts removed) | G4 | FAIL | YES | `{"G4_kill_pct": "72.7%", "G4_mutants": 33}` |
 | N10 | task_5 | both stub solvers fail the same F2P (instruction lacks a behaviour) | G5 | FAIL | YES | `{"classifications": {"solver_a": "spec_gap", "solver_b": "spec_gap"}, "shared_f2p_failures": ["tests/test_feature.py::test_r1_r3_repeated_ca` |
 | N12 | task_1 | trivial one-line patch, 2 F2P | G6 | FAIL | YES | `{"G6_scores": {"idiomaticity": 4, "clarity": 5, "scope": 1, "non_triviality": 1, "distinctiveness": 5}}` |
 | N7a | task_2 | test uses kwarg absent from instruction.md | G2 | FAIL | YES | `{"G2_flags": {"hidden_identifiers": ["selftest_hidden_kwarg_zq"]}}` |
@@ -26,7 +26,7 @@
 | task_4 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | no |
 | task_5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | no |
 
-Sensitivity: 15/15 fixtures trip their expected gate. Specificity: 5/5 real tasks clean. Wall time 20.5s.
+Sensitivity: 15/15 fixtures trip their expected gate. Specificity: 5/5 real tasks clean. Wall time 52.5s.
 
 Notes:
 - G1 uses repeats=1 in selftest; Harbor Docker runs 3x oracle separately.

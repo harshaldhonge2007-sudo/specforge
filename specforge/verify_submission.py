@@ -91,7 +91,7 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
     for d in task_dirs:
         cfg = tomllib.loads((d / "task.toml").read_text())
         vcfg = cfg.get("verifier", {})
-        if vcfg.get("environment_mode") != "separate" or cfg.get("artifacts") not in (["/app/src"], ["/app/src/click"]):
+        if vcfg.get("environment_mode") != "separate" or cfg.get("artifacts") != ["/app/src/click"]:
             isolation_ok = False
         if V.HARBOR.is_file():
             lp = subprocess.run([str(V.HARBOR), "lint", str(d)], capture_output=True, text=True)
@@ -100,7 +100,7 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
     record(
         "05_harbor_lint_and_sandbox_isolation",
         isolation_ok and not lint_failures,
-        "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src'] + non-root agent"
+        "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src/click'] + non-root agent"
         if (isolation_ok and not lint_failures)
         else f"isolation={isolation_ok}, lint_failures={lint_failures}",
     )
@@ -157,11 +157,16 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
             if cdata["prompt_sha256"] != expected_sha:
                 cas_ok = False
                 break
+            tcfg = tomllib.loads((out_root / cdata["task_id"] / "task.toml").read_text())
+            declared_models = set(tcfg.get("metadata", {}).get("models", []))
+            if cdata["model"] not in declared_models:
+                cas_ok = False
+                break
             cas_count += 1
     record(
         "08_cassette_replay_integrity",
         cas_ok and cas_count >= 30,
-        f"Verified {cas_count} recorded LLM cassettes with matching SHA-256 prompt digests",
+        f"Verified {cas_count} recorded LLM cassettes with matching SHA-256 prompt digests & task.toml model declarations",
     )
 
     # Check 09: Gate sensitivity & specificity (selftest)

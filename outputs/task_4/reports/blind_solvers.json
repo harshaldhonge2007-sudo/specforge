@@ -8,8 +8,8 @@
       "f2p_passed": 25,
       "f2p_total": 25,
       "f2p_failed_ids": [],
-      "p2p_passed": 1990,
-      "p2p_total": 1990,
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
       "classification": "pass"
     },
     "solver_b": {
@@ -19,8 +19,8 @@
       "f2p_passed": 25,
       "f2p_total": 25,
       "f2p_failed_ids": [],
-      "p2p_passed": 1990,
-      "p2p_total": 1990,
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
       "classification": "pass"
     }
   },

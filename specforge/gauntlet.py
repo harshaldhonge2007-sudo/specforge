@@ -733,7 +733,7 @@ def run_gauntlet(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, Any]:
     g6 = g6_realism(task_dir)
 
     summary = {
-        "task_dir": str(task_dir),
+        "task_dir": task_dir.name,
         "gates": {"G0": g0, "G1": g1, "G2": g2, "G2b": g2b, "G3": g3, "G4": g4, "G5": g5, "G6": g6},
         "all_passed": all(x["pass"] for x in (g0, g1, g2, g2b, g3, g4, g5, g6)),
     }

@@ -38,7 +38,7 @@
               "f2p": "0/?",
               "p2p": "0/?",
               "f2p_failed_ids": [],
-              "error": "Command '['git', 'apply', '--whitespace=nowarn', '/Users/harshaldhonge/Documents/InnoData/outputs/evidence/difficulty/task_1_lite_1.patch']' returned non-zero exit status 128.",
+              "error": "Command '['git', 'apply', '--whitespace=nowarn', 'outputs/evidence/difficulty/task_1_lite_1.patch']' returned non-zero exit status 128.",
               "diff_lines": 106,
               "untracked_in_src": []
             },

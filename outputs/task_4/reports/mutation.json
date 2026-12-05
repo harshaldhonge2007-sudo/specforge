@@ -1,7 +1,8 @@
 {
   "gate": "G4",
-  "mutants_total": 8,
-  "killed": 8,
+  "killed_counted_only_by_f2p": true,
+  "mutants_total": 27,
+  "killed": 27,
   "survived": 0,
   "kill_rate": 1.0,
   "kill_pct": "100.0%",
@@ -11,74 +12,272 @@
     {
       "id": "M01",
       "file": "src/click/core.py",
+      "line": 1302,
+      "operator": "getattr_default_mut",
+      "original": "group = getattr(param, \"help_group\", None)",
+      "mutated": "group = getattr(param, \"help_group\", \"__mut__\")",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_custom_parameter_without_help_group_uses_options_section"
+    },
+    {
+      "id": "M02",
+      "file": "src/click/core.py",
       "line": 1303,
       "operator": "is_none_flip",
       "original": "if group is None:",
       "mutated": "if group is not None:",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
     },
     {
-      "id": "M02",
+      "id": "M03",
+      "file": "src/click/core.py",
+      "line": 1304,
+      "operator": "drop_append_stmt",
+      "original": "ungrouped.append(rv)",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M04",
+      "file": "src/click/core.py",
+      "line": 1306,
+      "operator": "drop_grouped_append",
+      "original": "grouped.setdefault(group, []).append(rv)",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M05",
+      "file": "src/click/core.py",
+      "line": 1309,
+      "operator": "if_bare_negate",
+      "original": "if ungrouped:",
+      "mutated": "if not ungrouped:",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1310,
+      "operator": "options_label_mut",
+      "original": "sections.append((_(\"Options\"), ungrouped))",
+      "mutated": "sections.append((_(\"MutatedOptions\"), ungrouped))",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 1310,
+      "operator": "drop_append_stmt",
+      "original": "sections.append((_(\"Options\"), ungrouped))",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M08",
+      "file": "src/click/core.py",
+      "line": 1312,
+      "operator": "drop_append_stmt",
+      "original": "sections.append((heading, rows))",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 1313,
+      "operator": "if_bare_negate",
+      "original": "if sections:",
+      "mutated": "if not sections:",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_command_partitions_options_and_preserves_exact_group_title"
+    },
+    {
+      "id": "M10",
+      "file": "src/click/core.py",
+      "line": 2979,
+      "operator": "default_none_to_sentinel",
+      "original": "help_group: str | None = None,",
+      "mutated": "help_group: str | None = \"__mut__\",",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+    },
+    {
+      "id": "M11",
       "file": "src/click/core.py",
       "line": 3038,
       "operator": "and_to_or",
       "original": "if isinstance(help_group, str) and not help_group.strip():",
       "mutated": "if isinstance(help_group, str) or not help_group.strip():",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
     },
     {
-      "id": "M03",
+      "id": "M12",
+      "file": "src/click/core.py",
+      "line": 3038,
+      "operator": "isinstance_str_to_bytes",
+      "original": "if isinstance(help_group, str) and not help_group.strip():",
+      "mutated": "if isinstance(help_group, bytes) and not help_group.strip():",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+    },
+    {
+      "id": "M13",
       "file": "src/click/core.py",
       "line": 3038,
       "operator": "not_strip_flip",
       "original": "if isinstance(help_group, str) and not help_group.strip():",
       "mutated": "if isinstance(help_group, str) and bool(help_group.strip()):",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
     },
     {
-      "id": "M04",
+      "id": "M14",
+      "file": "src/click/core.py",
+      "line": 3038,
+      "operator": "drop_strip",
+      "original": "if isinstance(help_group, str) and not help_group.strip():",
+      "mutated": "if isinstance(help_group, str) and not help_group:",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+    },
+    {
+      "id": "M15",
       "file": "src/click/core.py",
       "line": 3039,
       "operator": "or_to_and",
       "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
       "mutated": "raise ValueError(\"'help_group' must be a non-empty string and None.\")",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
     },
     {
-      "id": "M05",
+      "id": "M16",
+      "file": "src/click/core.py",
+      "line": 3039,
+      "operator": "raise_to_pass",
+      "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+    },
+    {
+      "id": "M17",
       "file": "src/click/core.py",
       "line": 3039,
       "operator": "error_msg_mut",
       "original": "raise ValueError(\"'help_group' must be a non-empty string or None.\")",
       "mutated": "raise ValueError(\"mutated_error\")",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
     },
     {
-      "id": "M06",
+      "id": "M18",
+      "file": "src/click/core.py",
+      "line": 3040,
+      "operator": "help_group_assign_none",
+      "original": "self.help_group: str | None = help_group",
+      "mutated": "self.help_group: str | None = None",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]"
+    },
+    {
+      "id": "M19",
       "file": "src/click/core.py",
       "line": 3206,
       "operator": "is_not_none_flip",
       "original": "if self.help_group is not None:",
       "mutated": "if self.help_group is None:",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group"
     },
     {
-      "id": "M07",
+      "id": "M20",
+      "file": "src/click/core.py",
+      "line": 3207,
+      "operator": "info_dict_key_mut",
+      "original": "info_dict[\"help_group\"] = self.help_group",
+      "mutated": "info_dict[\"mut_help_group\"] = self.help_group",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r8_option_to_info_dict_includes_help_group"
+    },
+    {
+      "id": "M21",
+      "file": "src/click/formatting.py",
+      "line": 300,
+      "operator": "default_col_max",
+      "original": "col_max: int = 30,",
+      "mutated": "col_max: int = 1,",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+    },
+    {
+      "id": "M22",
+      "file": "src/click/formatting.py",
+      "line": 301,
+      "operator": "default_col_spacing",
+      "original": "col_spacing: int = 2,",
+      "mutated": "col_spacing: int = 0,",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+    },
+    {
+      "id": "M23",
+      "file": "src/click/formatting.py",
+      "line": 305,
+      "operator": "list_rows_empty",
+      "original": "row_list = list(rows)",
+      "mutated": "row_list = []",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+    },
+    {
+      "id": "M24",
+      "file": "src/click/formatting.py",
+      "line": 306,
+      "operator": "if_bare_negate",
+      "original": "if row_list:",
+      "mutated": "if not row_list:",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+    },
+    {
+      "id": "M25",
+      "file": "src/click/formatting.py",
+      "line": 307,
+      "operator": "drop_section_ctx",
+      "original": "with self.section(heading):",
+      "mutated": "if True:",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
+    },
+    {
+      "id": "M26",
       "file": "src/click/formatting.py",
       "line": 308,
       "operator": "col_max_const",
       "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
       "mutated": "self.write_dl(row_list, col_max=1, col_spacing=col_spacing)",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
     },
     {
-      "id": "M08",
+      "id": "M27",
       "file": "src/click/formatting.py",
       "line": 308,
       "operator": "col_spacing_const",
       "original": "self.write_dl(row_list, col_max=col_max, col_spacing=col_spacing)",
       "mutated": "self.write_dl(row_list, col_max=col_max, col_spacing=0)",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_write_grouped_dl_all_empty_and_custom_formatting_args"
     }
   ],
   "pass": true

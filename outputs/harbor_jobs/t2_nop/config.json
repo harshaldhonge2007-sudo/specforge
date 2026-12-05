@@ -1,6 +1,10 @@
 {
     "job_name": "t2_nop",
     "jobs_dir": "outputs/harbor_jobs",
+    "environment": {
+        "type": "docker",
+        "force_build": true
+    },
     "agents": [
         {
             "name": "nop"

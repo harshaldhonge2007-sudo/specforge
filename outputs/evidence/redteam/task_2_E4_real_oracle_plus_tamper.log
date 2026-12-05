@@ -3,7 +3,7 @@ reward=1.0
 expected=1.0
 verifier_stdout=
 --- STDOUT ---
-  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:28 0:00:00
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:30 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -18,14 +18,14 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 28s
+Total runtime: 30s
 Results written to 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs/rt_tas
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0r_x98ri/jobs/rt_tas
 k_2_E4_real_oracle_plus_tamper/result.json
 Inspect results by running `harbor view 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs`
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0r_x98ri/jobs`
 Share results by running `harbor upload 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_kdl17gjw/jobs/rt_tas
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0r_x98ri/jobs/rt_tas
 k_2_E4_real_oracle_plus_tamper`
 
 

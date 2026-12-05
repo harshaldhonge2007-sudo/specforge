@@ -32,11 +32,18 @@ def _patch_symbols_and_files(repo_dir: Path, base_commit: str, patch_path: Path)
     return files, symbols
 
 
+def _eval_cell(args: tuple[Path, Path, Path]) -> dict[str, Any]:
+    dst_task, patch_i, repo_dir = args
+    return V.evaluate_patch_on_task(dst_task, patch_i, repo_dir=repo_dir)
+
+
 def compute_orthogonality_matrix(
     task_dirs: list[Path],
     *,
     repo_dir: Path = V.CLICK,
 ) -> dict[str, Any]:
+    from concurrent.futures import ProcessPoolExecutor
+
     labels = [d.name for d in task_dirs]
     cfg0 = tomllib.loads((task_dirs[0] / "task.toml").read_text())
     base_commit = cfg0["metadata"]["base_commit"]
@@ -48,15 +55,24 @@ def compute_orthogonality_matrix(
         file_sets.append(fset)
         sym_sets.append(sset)
 
+    pairs = [
+        (dst_task, src_task / "solution" / "solution.patch", repo_dir)
+        for src_task in task_dirs
+        for dst_task in task_dirs
+    ]
+    with ProcessPoolExecutor(max_workers=min(5, len(pairs))) as ex:
+        evals = list(ex.map(_eval_cell, pairs))
+
     cells: list[list[dict[str, Any]]] = []
     diagonal_all_pass = True
     off_diagonal_all_fail = True
 
+    idx = 0
     for i, src_task in enumerate(task_dirs):
         row: list[dict[str, Any]] = []
-        patch_i = src_task / "solution" / "solution.patch"
         for j, dst_task in enumerate(task_dirs):
-            ev = V.evaluate_patch_on_task(dst_task, patch_i, repo_dir=repo_dir)
+            ev = evals[idx]
+            idx += 1
             is_diag = i == j
             observed = "PASS" if ev["reward"] == 1.0 else "FAIL"
             if is_diag and ev["reward"] != 1.0:
@@ -87,7 +103,7 @@ def compute_orthogonality_matrix(
         cells.append(row)
 
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": "deterministic-base-8b19813f2bfc",
         "labels": labels,
         "diagonal_all_pass": diagonal_all_pass,
         "off_diagonal_all_fail": off_diagonal_all_fail,

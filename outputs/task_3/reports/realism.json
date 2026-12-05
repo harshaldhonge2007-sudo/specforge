@@ -1,5 +1,6 @@
 {
   "gate": "G6",
+  "method": "deterministic structural heuristic (patch size, F2P count, instruction structure); NOT an independent LLM/human judge",
   "scores": {
     "idiomaticity": 5,
     "clarity": 5,

@@ -1,4 +1,4 @@
-  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:31 0:00:00
+  3/3 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:30 0:00:00
 adhoc • oracle
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃ Pass@2 ┃
@@ -13,7 +13,7 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 31s
+Total runtime: 30s
 Results written to outputs/harbor_jobs/t4_oracle3x/result.json
 Inspect results by running `harbor view outputs/harbor_jobs`
 Share results by running `harbor upload outputs/harbor_jobs/t4_oracle3x`

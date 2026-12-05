@@ -55,7 +55,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 1.1
+        "seconds": 1.2
       },
       {
         "fixture": "N3",
@@ -80,7 +80,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 1.1
+        "seconds": 1.3
       },
       {
         "fixture": "N4",
@@ -105,7 +105,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 1.3
+        "seconds": 1.1
       },
       {
         "fixture": "N5",
@@ -141,7 +141,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 12.4
+        "seconds": 13.0
       },
       {
         "fixture": "N6",
@@ -201,7 +201,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 12.7
+        "seconds": 13.7
       },
       {
         "fixture": "N9",
@@ -217,8 +217,8 @@
         },
         "tripped": true,
         "detail": {
-          "G4_kill_pct": "76.5%",
-          "G4_mutants": 17,
+          "G4_kill_pct": "72.7%",
+          "G4_mutants": 33,
           "G0_flags": {
             "clean_apply": true
           },
@@ -226,7 +226,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 6.7
+        "seconds": 12.9
       },
       {
         "fixture": "N10",
@@ -250,7 +250,7 @@
             "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]"
           ]
         },
-        "seconds": 11.9
+        "seconds": 12.6
       },
       {
         "fixture": "N12",
@@ -306,7 +306,7 @@
           "G2b_flags": {},
           "G3_flags": {}
         },
-        "seconds": 1.2
+        "seconds": 1.1
       },
       {
         "fixture": "N7b",
@@ -358,7 +358,7 @@
             ]
           }
         },
-        "seconds": 1.2
+        "seconds": 1.1
       },
       {
         "fixture": "N8b",
@@ -384,7 +384,7 @@
             ]
           }
         },
-        "seconds": 1.1
+        "seconds": 1.2
       },
       {
         "fixture": "N11a",
@@ -410,7 +410,7 @@
           },
           "G3_flags": {}
         },
-        "seconds": 1.1
+        "seconds": 1.2
       },
       {
         "fixture": "N11b",
@@ -443,7 +443,7 @@
           },
           "G3_flags": {}
         },
-        "seconds": 1.1
+        "seconds": 1.2
       }
     ]
   },
@@ -465,7 +465,7 @@
           "G6": true
         },
         "all_pass": true,
-        "seconds": 15.3
+        "seconds": 50.1
       },
       {
         "real_task": 2,
@@ -480,7 +480,7 @@
           "G6": true
         },
         "all_pass": true,
-        "seconds": 18.1
+        "seconds": 25.6
       },
       {
         "real_task": 3,
@@ -495,7 +495,7 @@
           "G6": true
         },
         "all_pass": true,
-        "seconds": 16.5
+        "seconds": 23.1
       },
       {
         "real_task": 4,
@@ -510,7 +510,7 @@
           "G6": true
         },
         "all_pass": true,
-        "seconds": 15.1
+        "seconds": 22.9
       },
       {
         "real_task": 5,
@@ -525,7 +525,7 @@
           "G6": true
         },
         "all_pass": true,
-        "seconds": 11.9
+        "seconds": 13.4
       }
     ]
   },
@@ -535,6 +535,6 @@
     "G6 is a deterministic structural heuristic, not an independent LLM/human judge.",
     "N12 fixture truncates F2P to 2 tests and replaces the patch with a one-line change."
   ],
-  "seconds": 20.5,
+  "seconds": 52.5,
   "pass": true
 }

@@ -1,5 +1,5 @@
 {
-  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_5",
+  "task_dir": "task_5",
   "gates": {
     "G0": {
       "gate": "G0",
@@ -12,6 +12,7 @@
       "outside_src_files": [],
       "banned_network_imports": [],
       "upstream_blacklist_hits": [],
+      "banned_identifier_hits_in_patch": [],
       "harbor_lint_clean": true,
       "harbor_lint_output": "",
       "pass": true
@@ -56,8 +57,8 @@
           "tests/test_feature.py::test_r8_decodes_custom_runner_charset_latin1",
           "tests/test_feature.py::test_r8_decodes_utf8_non_ascii_characters"
         ],
-        "p2p_passed": 1990,
-        "p2p_total": 1990,
+        "p2p_passed": 1991,
+        "p2p_total": 1991,
         "p2p_failed_ids": [],
         "pytest_rc": 1
       },
@@ -67,8 +68,8 @@
           "f2p_passed": 32,
           "f2p_total": 32,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         },
@@ -77,8 +78,8 @@
           "f2p_passed": 32,
           "f2p_total": 32,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         },
@@ -87,13 +88,19 @@
           "f2p_passed": 32,
           "f2p_total": 32,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         }
       ],
       "oracle_deterministic_3x": true,
+      "strict_feature_test_audit": {
+        "nop_feature_tests_passing": [],
+        "oracle_feature_tests_failing": [],
+        "feature_ids_not_in_f2p": [],
+        "f2p_ids_missing_from_suite": []
+      },
       "pass": true
     },
     "G2": {
@@ -104,6 +111,15 @@
       "hidden_identifiers": [],
       "missing_contract_names": [],
       "missing_error_phrases": [],
+      "pass": true
+    },
+    "G2b": {
+      "gate": "G2b",
+      "copied_patch_line_runs": [],
+      "named_test_functions": [],
+      "infra_references": [],
+      "requirement_tags": [],
+      "private_names_leaked": [],
       "pass": true
     },
     "G3": {
@@ -152,8 +168,9 @@
     },
     "G4": {
       "gate": "G4",
-      "mutants_total": 5,
-      "killed": 5,
+      "killed_counted_only_by_f2p": true,
+      "mutants_total": 8,
+      "killed": 8,
       "survived": 0,
       "kill_rate": 1.0,
       "kill_pct": "100.0%",
@@ -167,43 +184,78 @@
           "operator": "stdout_to_stderr",
           "original": "text = self.stdout",
           "mutated": "text = self.stderr",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
         },
         {
           "id": "M02",
           "file": "src/click/testing.py",
           "line": 320,
-          "operator": "not_strip_flip",
+          "operator": "if_not_drop",
           "original": "if not text.strip():",
-          "mutated": "if bool(text.strip()):",
-          "status": "killed"
+          "mutated": "if text.strip():",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
         },
         {
           "id": "M03",
+          "file": "src/click/testing.py",
+          "line": 320,
+          "operator": "not_strip_flip",
+          "original": "if not text.strip():",
+          "mutated": "if bool(text.strip()):",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/testing.py",
+          "line": 320,
+          "operator": "drop_strip",
+          "original": "if not text.strip():",
+          "mutated": "if not text:",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/testing.py",
+          "line": 321,
+          "operator": "raise_to_pass",
+          "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+        },
+        {
+          "id": "M06",
           "file": "src/click/testing.py",
           "line": 321,
           "operator": "error_msg_mut",
           "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
           "mutated": "raise ValueError(\"mutated_error\")",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
         },
         {
-          "id": "M04",
+          "id": "M07",
           "file": "src/click/testing.py",
           "line": 322,
           "operator": "drop_kwargs",
           "original": "return _json.loads(text, **kwargs)",
           "mutated": "return _json.loads(text)",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
         },
         {
-          "id": "M05",
+          "id": "M08",
           "file": "src/click/testing.py",
           "line": 322,
           "operator": "return_to_none",
           "original": "return _json.loads(text, **kwargs)",
           "mutated": "return None",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
         }
       ],
       "pass": true
@@ -218,8 +270,8 @@
           "f2p_passed": 32,
           "f2p_total": 32,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "classification": "pass"
         },
         "solver_b": {
@@ -229,8 +281,8 @@
           "f2p_passed": 32,
           "f2p_total": 32,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "classification": "pass"
         }
       },
@@ -239,6 +291,7 @@
     },
     "G6": {
       "gate": "G6",
+      "method": "deterministic structural heuristic (patch size, F2P count, instruction structure); NOT an independent LLM/human judge",
       "scores": {
         "idiomaticity": 5,
         "clarity": 5,

@@ -1,6 +1,6 @@
 {
     "schema_version": 3,
-    "created_at": "2026-12-05T03:28:53.739310Z",
+    "created_at": "2026-12-05T06:20:15.415267Z",
     "harbor": {
         "version": "0.25.0",
         "is_editable": false
@@ -9,16 +9,16 @@
     "retry": {
         "max_retries": 0,
         "exclude_exceptions": [
-            "RewardFileEmptyError",
+            "UnsupportedModelParametersError",
+            "AgentSafetyRefusalError",
+            "ModelNotFoundError",
+            "AgentAuthenticationError",
             "VerifierOutputParseError",
             "ApiUsageLimitError",
-            "RewardFileNotFoundError",
-            "AgentAuthenticationError",
-            "UnsupportedModelParametersError",
-            "ModelNotFoundError",
             "AgentTimeoutError",
             "VerifierTimeoutError",
-            "AgentSafetyRefusalError"
+            "RewardFileEmptyError",
+            "RewardFileNotFoundError"
         ],
         "wait_multiplier": 1.0,
         "min_wait_sec": 1.0,
@@ -31,7 +31,7 @@
                 "name": "task_5",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:5f97c8246487285e55b9c2eab51ef751c680aad4c356667faaf386830c91ba2d",
+                "digest": "sha256:65c2f07bbd311c05ab12894a47f8876b8d5a46dbbd574624d51e7612be65de3a",
                 "path": "outputs/task_5"
             },
             "install_only": false,
@@ -69,7 +69,7 @@
                 "name": "task_5",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:5f97c8246487285e55b9c2eab51ef751c680aad4c356667faaf386830c91ba2d",
+                "digest": "sha256:65c2f07bbd311c05ab12894a47f8876b8d5a46dbbd574624d51e7612be65de3a",
                 "path": "outputs/task_5"
             },
             "install_only": false,
@@ -107,7 +107,7 @@
                 "name": "task_5",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:5f97c8246487285e55b9c2eab51ef751c680aad4c356667faaf386830c91ba2d",
+                "digest": "sha256:65c2f07bbd311c05ab12894a47f8876b8d5a46dbbd574624d51e7612be65de3a",
                 "path": "outputs/task_5"
             },
             "install_only": false,

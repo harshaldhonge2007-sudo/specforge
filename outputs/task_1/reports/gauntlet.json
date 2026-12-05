@@ -1,5 +1,5 @@
 {
-  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_1",
+  "task_dir": "task_1",
   "gates": {
     "G0": {
       "gate": "G0",
@@ -13,6 +13,7 @@
       "outside_src_files": [],
       "banned_network_imports": [],
       "upstream_blacklist_hits": [],
+      "banned_identifier_hits_in_patch": [],
       "harbor_lint_clean": true,
       "harbor_lint_output": "",
       "pass": true
@@ -51,8 +52,8 @@
           "tests/test_feature.py::test_r7_option_end_to_end",
           "tests/test_feature.py::test_r8_info_dict_and_repr"
         ],
-        "p2p_passed": 1990,
-        "p2p_total": 1990,
+        "p2p_passed": 1991,
+        "p2p_total": 1991,
         "p2p_failed_ids": [],
         "pytest_rc": 1
       },
@@ -62,8 +63,8 @@
           "f2p_passed": 26,
           "f2p_total": 26,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         },
@@ -72,8 +73,8 @@
           "f2p_passed": 26,
           "f2p_total": 26,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         },
@@ -82,13 +83,19 @@
           "f2p_passed": 26,
           "f2p_total": 26,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         }
       ],
       "oracle_deterministic_3x": true,
+      "strict_feature_test_audit": {
+        "nop_feature_tests_passing": [],
+        "oracle_feature_tests_failing": [],
+        "feature_ids_not_in_f2p": [],
+        "f2p_ids_missing_from_suite": []
+      },
       "pass": true
     },
     "G2": {
@@ -100,6 +107,15 @@
       "hidden_identifiers": [],
       "missing_contract_names": [],
       "missing_error_phrases": [],
+      "pass": true
+    },
+    "G2b": {
+      "gate": "G2b",
+      "copied_patch_line_runs": [],
+      "named_test_functions": [],
+      "infra_references": [],
+      "requirement_tags": [],
+      "private_names_leaked": [],
       "pass": true
     },
     "G3": {
@@ -139,131 +155,335 @@
     },
     "G4": {
       "gate": "G4",
-      "mutants_total": 12,
-      "killed": 11,
+      "killed_counted_only_by_f2p": true,
+      "mutants_total": 31,
+      "killed": 30,
       "survived": 1,
-      "kill_rate": 0.9167,
-      "kill_pct": "91.7%",
+      "kill_rate": 0.9677,
+      "kill_pct": "96.8%",
       "threshold": 0.85,
       "survivors": [
         {
-          "id": "M11",
+          "id": "M29",
           "file": "src/click/types.py",
           "line": 955,
           "operator": "return_to_none",
           "original": "return \"DURATION\"",
           "mutated": "return None",
-          "status": "survived"
+          "status": "survived",
+          "killer_test": null
         }
       ],
       "mutants": [
         {
           "id": "M01",
           "file": "src/click/types.py",
+          "line": 902,
+          "operator": "dict_val_mut",
+          "original": "\"w\": \"weeks\",",
+          "mutated": "\"w\": \"mutated_weeks\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M02",
+          "file": "src/click/types.py",
+          "line": 903,
+          "operator": "dict_val_mut",
+          "original": "\"d\": \"days\",",
+          "mutated": "\"d\": \"mutated_days\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/types.py",
+          "line": 904,
+          "operator": "dict_val_mut",
+          "original": "\"h\": \"hours\",",
+          "mutated": "\"h\": \"mutated_hours\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/types.py",
+          "line": 905,
+          "operator": "dict_val_mut",
+          "original": "\"m\": \"minutes\",",
+          "mutated": "\"m\": \"mutated_minutes\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/types.py",
+          "line": 906,
+          "operator": "dict_val_mut",
+          "original": "\"s\": \"seconds\",",
+          "mutated": "\"s\": \"mutated_seconds\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M06",
+          "file": "src/click/types.py",
+          "line": 918,
+          "operator": "name_attr_mut",
+          "original": "name = \"duration\"",
+          "mutated": "name = \"mutated_duration\"",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_instance_and_exports"
+        },
+        {
+          "id": "M07",
+          "file": "src/click/types.py",
           "line": 924,
           "operator": "return_to_none",
           "original": "return value",
           "mutated": "return None",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r4_timedelta_passthrough"
         },
         {
-          "id": "M02",
+          "id": "M08",
+          "file": "src/click/types.py",
+          "line": 926,
+          "operator": "drop_strip",
+          "original": "text = value.strip()",
+          "mutated": "text = value",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
+        },
+        {
+          "id": "M09",
+          "file": "src/click/types.py",
+          "line": 928,
+          "operator": "zero_to_one",
+          "original": "pos = 0",
+          "mutated": "pos = 1",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M10",
           "file": "src/click/types.py",
           "line": 930,
           "operator": "lt_to_lte",
           "original": "while pos < len(text):",
           "mutated": "while pos <= len(text):",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
         },
         {
-          "id": "M03",
+          "id": "M11",
+          "file": "src/click/types.py",
+          "line": 930,
+          "operator": "lt_to_eq",
+          "original": "while pos < len(text):",
+          "mutated": "while pos == len(text):",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M12",
           "file": "src/click/types.py",
           "line": 933,
           "operator": "is_none_flip",
           "original": "if match is None:",
           "mutated": "if match is not None:",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
         },
         {
-          "id": "M04",
+          "id": "M13",
           "file": "src/click/types.py",
           "line": 934,
           "operator": "break_to_pass",
           "original": "break",
           "mutated": "pass",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r5_invalid_inputs[   ]"
         },
         {
-          "id": "M05",
+          "id": "M14",
+          "file": "src/click/types.py",
+          "line": 934,
+          "operator": "break_to_continue",
+          "original": "break",
+          "mutated": "continue",
+          "status": "killed",
+          "killer_test": "timeout_infinite_loop"
+        },
+        {
+          "id": "M15",
+          "file": "src/click/types.py",
+          "line": 936,
+          "operator": "group_idx_2_to_1",
+          "original": "unit = _DURATION_UNITS[match.group(2)]",
+          "mutated": "unit = _DURATION_UNITS[match.group(1)]",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M16",
           "file": "src/click/types.py",
           "line": 938,
           "operator": "in_to_not_in",
           "original": "if unit in fields:",
           "mutated": "if unit not in fields:",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
         },
         {
-          "id": "M06",
+          "id": "M17",
           "file": "src/click/types.py",
           "line": 939,
           "operator": "break_to_pass",
           "original": "break",
           "mutated": "pass",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_repeated_unit[1d1d]"
         },
         {
-          "id": "M07",
+          "id": "M18",
+          "file": "src/click/types.py",
+          "line": 939,
+          "operator": "break_to_continue",
+          "original": "break",
+          "mutated": "continue",
+          "status": "killed",
+          "killer_test": "timeout_infinite_loop"
+        },
+        {
+          "id": "M19",
+          "file": "src/click/types.py",
+          "line": 941,
+          "operator": "one_to_two",
+          "original": "fields[unit] = int(match.group(1))",
+          "mutated": "fields[unit] = int(match.group(2))",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M20",
+          "file": "src/click/types.py",
+          "line": 941,
+          "operator": "group_idx_1_to_2",
+          "original": "fields[unit] = int(match.group(1))",
+          "mutated": "fields[unit] = int(match.group(2))",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M21",
           "file": "src/click/types.py",
           "line": 944,
           "operator": "lt_to_lte",
           "original": "while pos < len(text) and text[pos].isspace():",
           "mutated": "while pos <= len(text) and text[pos].isspace():",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
         },
         {
-          "id": "M08",
+          "id": "M22",
+          "file": "src/click/types.py",
+          "line": 944,
+          "operator": "lt_to_eq",
+          "original": "while pos < len(text) and text[pos].isspace():",
+          "mutated": "while pos == len(text) and text[pos].isspace():",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M23",
           "file": "src/click/types.py",
           "line": 944,
           "operator": "and_to_or",
           "original": "while pos < len(text) and text[pos].isspace():",
           "mutated": "while pos < len(text) or text[pos].isspace():",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
         },
         {
-          "id": "M09",
+          "id": "M24",
           "file": "src/click/types.py",
           "line": 945,
           "operator": "inc_1_to_2",
           "original": "pos += 1",
           "mutated": "pos += 2",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
         },
         {
-          "id": "M10",
+          "id": "M25",
+          "file": "src/click/types.py",
+          "line": 945,
+          "operator": "one_to_two",
+          "original": "pos += 1",
+          "mutated": "pos += 2",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
+        },
+        {
+          "id": "M26",
+          "file": "src/click/types.py",
+          "line": 947,
+          "operator": "if_bare_negate",
+          "original": "if fields:",
+          "mutated": "if not fields:",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+        },
+        {
+          "id": "M27",
           "file": "src/click/types.py",
           "line": 948,
           "operator": "return_to_none",
           "original": "return timedelta(**fields)",
           "mutated": "return None",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
         },
         {
-          "id": "M11",
+          "id": "M28",
+          "file": "src/click/types.py",
+          "line": 955,
+          "operator": "str_return_mut",
+          "original": "return \"DURATION\"",
+          "mutated": "return \"mutated_DURATION\"",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r7_option_end_to_end"
+        },
+        {
+          "id": "M29",
           "file": "src/click/types.py",
           "line": 955,
           "operator": "return_to_none",
           "original": "return \"DURATION\"",
           "mutated": "return None",
-          "status": "survived"
+          "status": "survived",
+          "killer_test": null
         },
         {
-          "id": "M12",
+          "id": "M30",
+          "file": "src/click/types.py",
+          "line": 958,
+          "operator": "str_return_mut",
+          "original": "return \"DURATION\"",
+          "mutated": "return \"mutated_DURATION\"",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
+        },
+        {
+          "id": "M31",
           "file": "src/click/types.py",
           "line": 958,
           "operator": "return_to_none",
           "original": "return \"DURATION\"",
           "mutated": "return None",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
         }
       ],
       "pass": true
@@ -276,7 +496,7 @@
           "applied": false,
           "reward": 0.0,
           "classification": "solver_error",
-          "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', '/private/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_bs_task_1_rgqrwu0z/solver_a.patch']' returned non-zero exit status 128."
+          "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', 'solver_a.patch']' returned non-zero exit status 128."
         },
         "solver_b": {
           "model": "gemini-3-flash",
@@ -285,8 +505,8 @@
           "f2p_passed": 26,
           "f2p_total": 26,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "classification": "pass"
         }
       },
@@ -295,6 +515,7 @@
     },
     "G6": {
       "gate": "G6",
+      "method": "deterministic structural heuristic (patch size, F2P count, instruction structure); NOT an independent LLM/human judge",
       "scores": {
         "idiomaticity": 5,
         "clarity": 5,

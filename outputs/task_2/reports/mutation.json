@@ -1,220 +1,404 @@
 {
   "gate": "G4",
-  "mutants_total": 21,
-  "killed": 19,
+  "killed_counted_only_by_f2p": true,
+  "mutants_total": 37,
+  "killed": 35,
   "survived": 2,
-  "kill_rate": 0.9048,
-  "kill_pct": "90.5%",
+  "kill_rate": 0.9459,
+  "kill_pct": "94.6%",
   "threshold": 0.85,
   "survivors": [
     {
-      "id": "M06",
+      "id": "M08",
       "file": "src/click/core.py",
       "line": 1397,
       "operator": "and_to_or",
       "original": "if isinstance(p, Option) and p.opts:",
       "mutated": "if isinstance(p, Option) or p.opts:",
-      "status": "survived"
+      "status": "survived",
+      "killer_test": null
     },
     {
-      "id": "M09",
+      "id": "M14",
       "file": "src/click/core.py",
       "line": 1403,
       "operator": "continue_to_break",
       "original": "continue",
       "mutated": "break",
-      "status": "survived"
+      "status": "survived",
+      "killer_test": null
     }
   ],
   "mutants": [
     {
       "id": "M01",
       "file": "src/click/core.py",
-      "line": 1390,
-      "operator": "is_not_none_flip",
-      "original": "params_by_name = {p.name: p for p in all_params if p.name is not None}",
-      "mutated": "params_by_name = {p.name: p for p in all_params if p.name is None}",
-      "status": "killed"
+      "line": 1388,
+      "operator": "if_not_drop",
+      "original": "if not ctx.resilient_parsing:",
+      "mutated": "if ctx.resilient_parsing:",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
       "id": "M02",
       "file": "src/click/core.py",
-      "line": 1394,
-      "operator": "lt_to_lte",
-      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-      "mutated": "return src is not None and src <= ParameterSource.DEFAULT_MAP",
-      "status": "killed"
+      "line": 1390,
+      "operator": "is_not_none_flip",
+      "original": "params_by_name = {p.name: p for p in all_params if p.name is not None}",
+      "mutated": "params_by_name = {p.name: p for p in all_params if p.name is None}",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
       "id": "M03",
       "file": "src/click/core.py",
       "line": 1394,
-      "operator": "is_not_none_flip",
+      "operator": "lt_to_lte",
       "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-      "mutated": "return src is None and src < ParameterSource.DEFAULT_MAP",
-      "status": "killed"
+      "mutated": "return src is not None and src <= ParameterSource.DEFAULT_MAP",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r7_default_map_values_do_not_count_as_active"
     },
     {
       "id": "M04",
       "file": "src/click/core.py",
       "line": 1394,
-      "operator": "and_to_or",
+      "operator": "lt_to_eq",
       "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-      "mutated": "return src is not None or src < ParameterSource.DEFAULT_MAP",
-      "status": "killed"
+      "mutated": "return src is not None and src == ParameterSource.DEFAULT_MAP",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
       "id": "M05",
       "file": "src/click/core.py",
       "line": 1394,
-      "operator": "return_to_none",
+      "operator": "is_not_none_flip",
       "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
-      "mutated": "return None",
-      "status": "killed"
+      "mutated": "return src is None and src < ParameterSource.DEFAULT_MAP",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
       "id": "M06",
+      "file": "src/click/core.py",
+      "line": 1394,
+      "operator": "and_to_or",
+      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+      "mutated": "return src is not None or src < ParameterSource.DEFAULT_MAP",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+    },
+    {
+      "id": "M07",
+      "file": "src/click/core.py",
+      "line": 1394,
+      "operator": "return_to_none",
+      "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+      "mutated": "return None",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+    },
+    {
+      "id": "M08",
       "file": "src/click/core.py",
       "line": 1397,
       "operator": "and_to_or",
       "original": "if isinstance(p, Option) and p.opts:",
       "mutated": "if isinstance(p, Option) or p.opts:",
-      "status": "survived"
+      "status": "survived",
+      "killer_test": null
     },
     {
-      "id": "M07",
+      "id": "M09",
+      "file": "src/click/core.py",
+      "line": 1398,
+      "operator": "zero_to_one",
+      "original": "return p.opts[0]",
+      "mutated": "return p.opts[1]",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+    },
+    {
+      "id": "M10",
+      "file": "src/click/core.py",
+      "line": 1398,
+      "operator": "opts_idx_0_to_1",
+      "original": "return p.opts[0]",
+      "mutated": "return p.opts[1]",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+    },
+    {
+      "id": "M11",
       "file": "src/click/core.py",
       "line": 1398,
       "operator": "return_to_none",
       "original": "return p.opts[0]",
       "mutated": "return None",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
-      "id": "M08",
+      "id": "M12",
       "file": "src/click/core.py",
       "line": 1399,
       "operator": "return_to_none",
       "original": "return fallback",
       "mutated": "return None",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r6_option_first_opt_display_and_argument_target_fallback"
     },
     {
-      "id": "M09",
+      "id": "M13",
+      "file": "src/click/core.py",
+      "line": 1402,
+      "operator": "if_not_drop",
+      "original": "if not isinstance(param, Option):",
+      "mutated": "if isinstance(param, Option):",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+    },
+    {
+      "id": "M14",
       "file": "src/click/core.py",
       "line": 1403,
       "operator": "continue_to_break",
       "original": "continue",
       "mutated": "break",
-      "status": "survived"
+      "status": "survived",
+      "killer_test": null
     },
     {
-      "id": "M10",
+      "id": "M15",
       "file": "src/click/core.py",
       "line": 1405,
       "operator": "not_in_to_in",
       "original": "if target not in params_by_name:",
       "mutated": "if target in params_by_name:",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
-      "id": "M11",
+      "id": "M16",
       "file": "src/click/core.py",
       "line": 1409,
       "operator": "is_none_flip",
       "original": "if param.name is None or not _is_active(param.name):",
       "mutated": "if param.name is not None or not _is_active(param.name):",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
-      "id": "M12",
+      "id": "M17",
       "file": "src/click/core.py",
       "line": 1409,
       "operator": "or_to_and",
       "original": "if param.name is None or not _is_active(param.name):",
       "mutated": "if param.name is None and not _is_active(param.name):",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
     },
     {
-      "id": "M13",
+      "id": "M18",
       "file": "src/click/core.py",
       "line": 1410,
       "operator": "continue_to_break",
       "original": "continue",
       "mutated": "break",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
     },
     {
-      "id": "M14",
+      "id": "M19",
+      "file": "src/click/core.py",
+      "line": 1417,
+      "operator": "ctx_kw_to_none",
+      "original": "ctx=ctx,",
+      "mutated": "ctx=None,",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
+    },
+    {
+      "id": "M20",
+      "file": "src/click/core.py",
+      "line": 1420,
+      "operator": "if_not_drop",
+      "original": "if not _is_active(req_name):",
+      "mutated": "if _is_active(req_name):",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+    },
+    {
+      "id": "M21",
+      "file": "src/click/core.py",
+      "line": 1424,
+      "operator": "ctx_kw_to_none",
+      "original": "ctx=ctx,",
+      "mutated": "ctx=None,",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
+    },
+    {
+      "id": "M22",
+      "file": "src/click/core.py",
+      "line": 3009,
+      "operator": "default_none_to_sentinel",
+      "original": "requires: str | cabc.Sequence[str] | None = None,",
+      "mutated": "requires: str | cabc.Sequence[str] | None = \"__mut__\",",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+    },
+    {
+      "id": "M23",
+      "file": "src/click/core.py",
+      "line": 3010,
+      "operator": "default_none_to_sentinel",
+      "original": "conflicts_with: str | cabc.Sequence[str] | None = None,",
+      "mutated": "conflicts_with: str | cabc.Sequence[str] | None = \"__mut__\",",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+    },
+    {
+      "id": "M24",
       "file": "src/click/core.py",
       "line": 3070,
       "operator": "is_none_flip",
       "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
       "mutated": "() if requires is not None else (requires,) if isinstance(requires, str) else tuple(requires)",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
     },
     {
-      "id": "M15",
+      "id": "M25",
+      "file": "src/click/core.py",
+      "line": 3070,
+      "operator": "isinstance_str_to_bytes",
+      "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
+      "mutated": "() if requires is None else (requires,) if isinstance(requires, bytes) else tuple(requires)",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]"
+    },
+    {
+      "id": "M26",
+      "file": "src/click/core.py",
+      "line": 3070,
+      "operator": "tuple_to_set",
+      "original": "() if requires is None else (requires,) if isinstance(requires, str) else tuple(requires)",
+      "mutated": "() if requires is None else (requires,) if isinstance(requires, str) else set(requires)",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+    },
+    {
+      "id": "M27",
       "file": "src/click/core.py",
       "line": 3074,
       "operator": "is_none_flip",
       "original": "if conflicts_with is None",
       "mutated": "if conflicts_with is not None",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
     },
     {
-      "id": "M16",
+      "id": "M28",
+      "file": "src/click/core.py",
+      "line": 3076,
+      "operator": "isinstance_str_to_bytes",
+      "original": "if isinstance(conflicts_with, str)",
+      "mutated": "if isinstance(conflicts_with, bytes)",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]"
+    },
+    {
+      "id": "M29",
+      "file": "src/click/core.py",
+      "line": 3077,
+      "operator": "tuple_to_set",
+      "original": "else tuple(conflicts_with)",
+      "mutated": "else set(conflicts_with)",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
+    },
+    {
+      "id": "M30",
       "file": "src/click/core.py",
       "line": 3079,
       "operator": "is_not_none_flip",
       "original": "if self.name is not None and (",
       "mutated": "if self.name is None and (",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
     },
     {
-      "id": "M17",
+      "id": "M31",
       "file": "src/click/core.py",
       "line": 3079,
       "operator": "and_to_or",
       "original": "if self.name is not None and (",
       "mutated": "if self.name is not None or (",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
     },
     {
-      "id": "M18",
+      "id": "M32",
       "file": "src/click/core.py",
       "line": 3080,
       "operator": "in_to_not_in",
       "original": "self.name in self.requires or self.name in self.conflicts_with",
       "mutated": "self.name not in self.requires or self.name in self.conflicts_with",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
     },
     {
-      "id": "M19",
+      "id": "M33",
       "file": "src/click/core.py",
       "line": 3080,
       "operator": "or_to_and",
       "original": "self.name in self.requires or self.name in self.conflicts_with",
       "mutated": "self.name in self.requires and self.name in self.conflicts_with",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
     },
     {
-      "id": "M20",
+      "id": "M34",
       "file": "src/click/core.py",
       "line": 3083,
       "operator": "in_to_not_in",
       "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
       "mutated": "f\"Option {self.name!r} cannot reference itself not in requires or conflicts_with.\"",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
     },
     {
-      "id": "M21",
+      "id": "M35",
       "file": "src/click/core.py",
       "line": 3083,
       "operator": "or_to_and",
       "original": "f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\"",
       "mutated": "f\"Option {self.name!r} cannot reference itself in requires and conflicts_with.\"",
-      "status": "killed"
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
+    },
+    {
+      "id": "M36",
+      "file": "src/click/core.py",
+      "line": 3251,
+      "operator": "info_dict_key_mut",
+      "original": "info_dict[\"requires\"] = list(self.requires)",
+      "mutated": "info_dict[\"mut_requires\"] = list(self.requires)",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r8_to_info_dict_includes_requires_and_conflicts_with"
+    },
+    {
+      "id": "M37",
+      "file": "src/click/core.py",
+      "line": 3253,
+      "operator": "info_dict_key_mut",
+      "original": "info_dict[\"conflicts_with\"] = list(self.conflicts_with)",
+      "mutated": "info_dict[\"mut_conflicts_with\"] = list(self.conflicts_with)",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r8_to_info_dict_includes_requires_and_conflicts_with"
     }
   ],
   "pass": true

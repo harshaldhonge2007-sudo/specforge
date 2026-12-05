@@ -6,7 +6,7 @@
       "applied": false,
       "reward": 0.0,
       "classification": "solver_error",
-      "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', '/private/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_bs_task_1_rgqrwu0z/solver_a.patch']' returned non-zero exit status 128."
+      "detail": "Patch failed to apply: Command '['git', 'apply', '--whitespace=nowarn', 'solver_a.patch']' returned non-zero exit status 128."
     },
     "solver_b": {
       "model": "gemini-3-flash",
@@ -15,8 +15,8 @@
       "f2p_passed": 26,
       "f2p_total": 26,
       "f2p_failed_ids": [],
-      "p2p_passed": 1990,
-      "p2p_total": 1990,
+      "p2p_passed": 1991,
+      "p2p_total": 1991,
       "classification": "pass"
     }
   },

@@ -141,7 +141,8 @@ def _grade_one(item: dict[str, Any]) -> dict[str, Any]:
             }
         )
     except Exception as exc:
-        out.update({"applied": False, "passed": False, "reward": 0.0, "error": str(exc)[:300]})
+        msg = str(exc).replace(str(ROOT) + "/", "").replace(str(ROOT), ".")
+        out.update({"applied": False, "passed": False, "reward": 0.0, "error": msg[:300]})
     return out
 
 

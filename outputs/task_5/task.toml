@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = ["/app/src"]
+artifacts = ["/app/src/click"]
 
 [task]
 name = "specforge/testing_result_json"
@@ -18,7 +18,7 @@ base_commit = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
 subsystem = "Testing Utilities (click.testing)"
 change_type = "testing_helper_api"
 generated_by = "SpecForge"
-models = ["gemini-4-carbon"]
+models = ["gemini-3-flash", "gemini-3.5-flash-lite", "gemini-4-carbon"]
 tools = ["harbor==0.25.0", "pytest==8.4.1", "docker", "git", "specforge==1.0.0"]
 
 [verifier]

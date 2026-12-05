@@ -1,6 +1,6 @@
 {
     "schema_version": 3,
-    "created_at": "2026-12-05T03:28:20.780746Z",
+    "created_at": "2026-12-05T06:19:44.080300Z",
     "harbor": {
         "version": "0.25.0",
         "is_editable": false
@@ -9,16 +9,16 @@
     "retry": {
         "max_retries": 0,
         "exclude_exceptions": [
-            "AgentSafetyRefusalError",
-            "RewardFileEmptyError",
-            "RewardFileNotFoundError",
-            "UnsupportedModelParametersError",
             "VerifierTimeoutError",
-            "AgentTimeoutError",
             "ApiUsageLimitError",
-            "ModelNotFoundError",
             "VerifierOutputParseError",
-            "AgentAuthenticationError"
+            "ModelNotFoundError",
+            "UnsupportedModelParametersError",
+            "AgentSafetyRefusalError",
+            "AgentAuthenticationError",
+            "RewardFileEmptyError",
+            "AgentTimeoutError",
+            "RewardFileNotFoundError"
         ],
         "wait_multiplier": 1.0,
         "min_wait_sec": 1.0,
@@ -31,7 +31,7 @@
                 "name": "task_5",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:5f97c8246487285e55b9c2eab51ef751c680aad4c356667faaf386830c91ba2d",
+                "digest": "sha256:65c2f07bbd311c05ab12894a47f8876b8d5a46dbbd574624d51e7612be65de3a",
                 "path": "outputs/task_5"
             },
             "install_only": false,
@@ -49,7 +49,7 @@
             "skills": [],
             "environment": {
                 "type": "docker",
-                "force_build": false,
+                "force_build": true,
                 "delete": true,
                 "stream": false,
                 "cpu_enforcement_policy": "auto",

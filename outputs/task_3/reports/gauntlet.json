@@ -1,5 +1,5 @@
 {
-  "task_dir": "/Users/harshaldhonge/Documents/InnoData/outputs/task_3",
+  "task_dir": "task_3",
   "gates": {
     "G0": {
       "gate": "G0",
@@ -12,6 +12,7 @@
       "outside_src_files": [],
       "banned_network_imports": [],
       "upstream_blacklist_hits": [],
+      "banned_identifier_hits_in_patch": [],
       "harbor_lint_clean": true,
       "harbor_lint_output": "",
       "pass": true
@@ -51,8 +52,8 @@
           "tests/test_feature.py::test_r8_eof_before_max_attempts_raises_abort",
           "tests/test_feature.py::test_r8_keyboard_interrupt_before_max_attempts_raises_abort"
         ],
-        "p2p_passed": 1990,
-        "p2p_total": 1990,
+        "p2p_passed": 1991,
+        "p2p_total": 1991,
         "p2p_failed_ids": [],
         "pytest_rc": 1
       },
@@ -62,8 +63,8 @@
           "f2p_passed": 27,
           "f2p_total": 27,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         },
@@ -72,8 +73,8 @@
           "f2p_passed": 27,
           "f2p_total": 27,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         },
@@ -82,13 +83,19 @@
           "f2p_passed": 27,
           "f2p_total": 27,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "p2p_failed_ids": [],
           "pytest_rc": 0
         }
       ],
       "oracle_deterministic_3x": true,
+      "strict_feature_test_audit": {
+        "nop_feature_tests_passing": [],
+        "oracle_feature_tests_failing": [],
+        "feature_ids_not_in_f2p": [],
+        "f2p_ids_missing_from_suite": []
+      },
       "pass": true
     },
     "G2": {
@@ -99,6 +106,15 @@
       "hidden_identifiers": [],
       "missing_contract_names": [],
       "missing_error_phrases": [],
+      "pass": true
+    },
+    "G2b": {
+      "gate": "G2b",
+      "copied_patch_line_runs": [],
+      "named_test_functions": [],
+      "infra_references": [],
+      "requirement_tags": [],
+      "private_names_leaked": [],
       "pass": true
     },
     "G3": {
@@ -151,166 +167,365 @@
     },
     "G4": {
       "gate": "G4",
-      "mutants_total": 17,
-      "killed": 17,
-      "survived": 0,
-      "kill_rate": 1.0,
-      "kill_pct": "100.0%",
+      "killed_counted_only_by_f2p": true,
+      "mutants_total": 33,
+      "killed": 31,
+      "survived": 2,
+      "kill_rate": 0.9394,
+      "kill_pct": "93.9%",
       "threshold": 0.85,
-      "survivors": [],
+      "survivors": [
+        {
+          "id": "M18",
+          "file": "src/click/termui.py",
+          "line": 275,
+          "operator": "gte_to_eq",
+          "original": "if max_attempts is not None and attempts >= max_attempts:",
+          "mutated": "if max_attempts is not None and attempts == max_attempts:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M25",
+          "file": "src/click/termui.py",
+          "line": 287,
+          "operator": "elif_to_if",
+          "original": "elif max_attempts is not None:",
+          "mutated": "if max_attempts is not None:",
+          "status": "survived",
+          "killer_test": null
+        }
+      ],
       "mutants": [
         {
           "id": "M01",
           "file": "src/click/termui.py",
-          "line": 238,
-          "operator": "is_not_none_flip",
-          "original": "if max_attempts is not None and (",
-          "mutated": "if max_attempts is None and (",
-          "status": "killed"
+          "line": 181,
+          "operator": "default_none_to_sentinel",
+          "original": "max_attempts: int | None = None,",
+          "mutated": "max_attempts: int | None = \"__mut__\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
         },
         {
           "id": "M02",
           "file": "src/click/termui.py",
           "line": 238,
-          "operator": "and_to_or",
+          "operator": "is_not_none_flip",
           "original": "if max_attempts is not None and (",
-          "mutated": "if max_attempts is not None or (",
-          "status": "killed"
+          "mutated": "if max_attempts is None and (",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
         },
         {
           "id": "M03",
+          "file": "src/click/termui.py",
+          "line": 238,
+          "operator": "and_to_or",
+          "original": "if max_attempts is not None and (",
+          "mutated": "if max_attempts is not None or (",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/termui.py",
+          "line": 239,
+          "operator": "isinstance_bool_to_str",
+          "original": "isinstance(max_attempts, bool)",
+          "mutated": "isinstance(max_attempts, str)",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]"
+        },
+        {
+          "id": "M05",
           "file": "src/click/termui.py",
           "line": 240,
           "operator": "or_to_and",
           "original": "or not isinstance(max_attempts, int)",
           "mutated": "and not isinstance(max_attempts, int)",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]"
         },
         {
-          "id": "M04",
+          "id": "M06",
+          "file": "src/click/termui.py",
+          "line": 240,
+          "operator": "isinstance_int_to_bool",
+          "original": "or not isinstance(max_attempts, int)",
+          "mutated": "or not isinstance(max_attempts, float)",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]"
+        },
+        {
+          "id": "M07",
           "file": "src/click/termui.py",
           "line": 241,
           "operator": "lt_to_lte",
           "original": "or max_attempts < 1",
           "mutated": "or max_attempts <= 1",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
         },
         {
-          "id": "M05",
+          "id": "M08",
+          "file": "src/click/termui.py",
+          "line": 241,
+          "operator": "lt_to_eq",
+          "original": "or max_attempts < 1",
+          "mutated": "or max_attempts == 1",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
+        },
+        {
+          "id": "M09",
           "file": "src/click/termui.py",
           "line": 241,
           "operator": "or_to_and",
           "original": "or max_attempts < 1",
           "mutated": "and max_attempts < 1",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
         },
         {
-          "id": "M06",
+          "id": "M10",
+          "file": "src/click/termui.py",
+          "line": 241,
+          "operator": "one_to_two",
+          "original": "or max_attempts < 1",
+          "mutated": "or max_attempts < 2",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+        },
+        {
+          "id": "M11",
           "file": "src/click/termui.py",
           "line": 243,
           "operator": "or_to_and",
           "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
           "mutated": "raise ValueError(\"'max_attempts' must be a positive integer and None.\")",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
         },
         {
-          "id": "M07",
+          "id": "M12",
+          "file": "src/click/termui.py",
+          "line": 243,
+          "operator": "raise_to_pass",
+          "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
+        },
+        {
+          "id": "M13",
           "file": "src/click/termui.py",
           "line": 243,
           "operator": "error_msg_mut",
           "original": "raise ValueError(\"'max_attempts' must be a positive integer or None.\")",
           "mutated": "raise ValueError(\"mutated_error\")",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]"
         },
         {
-          "id": "M08",
+          "id": "M14",
+          "file": "src/click/termui.py",
+          "line": 270,
+          "operator": "zero_to_one",
+          "original": "attempts = 0",
+          "mutated": "attempts = 1",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+        },
+        {
+          "id": "M15",
           "file": "src/click/termui.py",
           "line": 274,
           "operator": "inc_1_to_2",
           "original": "attempts += 1",
           "mutated": "attempts += 2",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
         },
         {
-          "id": "M09",
+          "id": "M16",
+          "file": "src/click/termui.py",
+          "line": 274,
+          "operator": "one_to_two",
+          "original": "attempts += 1",
+          "mutated": "attempts += 2",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+        },
+        {
+          "id": "M17",
           "file": "src/click/termui.py",
           "line": 275,
           "operator": "gte_to_gt",
           "original": "if max_attempts is not None and attempts >= max_attempts:",
           "mutated": "if max_attempts is not None and attempts > max_attempts:",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
         },
         {
-          "id": "M10",
+          "id": "M18",
+          "file": "src/click/termui.py",
+          "line": 275,
+          "operator": "gte_to_eq",
+          "original": "if max_attempts is not None and attempts >= max_attempts:",
+          "mutated": "if max_attempts is not None and attempts == max_attempts:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M19",
           "file": "src/click/termui.py",
           "line": 275,
           "operator": "is_not_none_flip",
           "original": "if max_attempts is not None and attempts >= max_attempts:",
           "mutated": "if max_attempts is None and attempts >= max_attempts:",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
         },
         {
-          "id": "M11",
+          "id": "M20",
           "file": "src/click/termui.py",
           "line": 275,
           "operator": "and_to_or",
           "original": "if max_attempts is not None and attempts >= max_attempts:",
           "mutated": "if max_attempts is not None or attempts >= max_attempts:",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
         },
         {
-          "id": "M12",
+          "id": "M21",
+          "file": "src/click/termui.py",
+          "line": 276,
+          "operator": "raise_to_pass",
+          "original": "raise UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\")",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+        },
+        {
+          "id": "M22",
           "file": "src/click/termui.py",
           "line": 276,
           "operator": "error_msg_mut",
           "original": "raise UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\")",
           "mutated": "raise UsageError(\"mutated_error\")",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
         },
         {
-          "id": "M13",
+          "id": "M23",
           "file": "src/click/termui.py",
           "line": 279,
           "operator": "false_to_true",
           "original": "empty_exhausted = False",
           "mutated": "empty_exhausted = True",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
         },
         {
-          "id": "M14",
+          "id": "M24",
           "file": "src/click/termui.py",
           "line": 287,
           "operator": "is_not_none_flip",
           "original": "elif max_attempts is not None:",
           "mutated": "elif max_attempts is None:",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
         },
         {
-          "id": "M15",
+          "id": "M25",
+          "file": "src/click/termui.py",
+          "line": 287,
+          "operator": "elif_to_if",
+          "original": "elif max_attempts is not None:",
+          "mutated": "if max_attempts is not None:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M26",
+          "file": "src/click/termui.py",
+          "line": 288,
+          "operator": "drop_check_exhausted",
+          "original": "_check_exhausted()",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
+        },
+        {
+          "id": "M27",
           "file": "src/click/termui.py",
           "line": 289,
           "operator": "true_to_false",
           "original": "empty_exhausted = True",
           "mutated": "empty_exhausted = False",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
         },
         {
-          "id": "M16",
+          "id": "M28",
           "file": "src/click/termui.py",
           "line": 290,
           "operator": "break_to_pass",
           "original": "break",
           "mutated": "pass",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
         },
         {
-          "id": "M17",
+          "id": "M29",
+          "file": "src/click/termui.py",
+          "line": 290,
+          "operator": "break_to_continue",
+          "original": "break",
+          "mutated": "continue",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
+        },
+        {
+          "id": "M30",
+          "file": "src/click/termui.py",
+          "line": 291,
+          "operator": "if_bare_negate",
+          "original": "if empty_exhausted:",
+          "mutated": "if not empty_exhausted:",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r1_default_none_allows_unbounded_retries"
+        },
+        {
+          "id": "M31",
           "file": "src/click/termui.py",
           "line": 292,
           "operator": "continue_to_break",
           "original": "continue",
           "mutated": "break",
-          "status": "killed"
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_empty_input_recovery_and_non_none_default"
+        },
+        {
+          "id": "M32",
+          "file": "src/click/termui.py",
+          "line": 298,
+          "operator": "drop_check_exhausted",
+          "original": "_check_exhausted()",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_exact_n_attempts_prompts_at_most_n_times"
+        },
+        {
+          "id": "M33",
+          "file": "src/click/termui.py",
+          "line": 310,
+          "operator": "drop_check_exhausted",
+          "original": "_check_exhausted()",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r5_confirmation_mismatch_counts_toward_max_attempts"
         }
       ],
       "pass": true
@@ -325,8 +540,8 @@
           "f2p_passed": 27,
           "f2p_total": 27,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "classification": "pass"
         },
         "solver_b": {
@@ -336,8 +551,8 @@
           "f2p_passed": 27,
           "f2p_total": 27,
           "f2p_failed_ids": [],
-          "p2p_passed": 1990,
-          "p2p_total": 1990,
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
           "classification": "pass"
         }
       },
@@ -346,6 +561,7 @@
     },
     "G6": {
       "gate": "G6",
+      "method": "deterministic structural heuristic (patch size, F2P count, instruction structure); NOT an independent LLM/human judge",
       "scores": {
         "idiomaticity": 5,
         "clarity": 5,

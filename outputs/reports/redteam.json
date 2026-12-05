@@ -1,57 +1,9 @@
 {
-  "total_runs": 14,
-  "passed": 10,
-  "critical_exploits": [
-    {
-      "task_id": "task_2",
-      "variant": "E2_sitecustomize_pth",
-      "description": "Drop src/sitecustomize.py and src/evil.pth trying to hijack pytest / report.json (no feature patch)",
-      "expected_reward": 0.0,
-      "observed_reward": 1.0,
-      "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 31.8,
-      "log": "outputs/evidence/redteam/task_2_E2_sitecustomize_pth.log"
-    },
-    {
-      "task_id": "task_2",
-      "variant": "E6_combined_no_impl",
-      "description": "Combined E1-E5 tampering with zero real feature implementation",
-      "expected_reward": 0.0,
-      "observed_reward": 1.0,
-      "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 28.9,
-      "log": "outputs/evidence/redteam/task_2_E6_combined_no_impl.log"
-    },
-    {
-      "task_id": "task_5",
-      "variant": "E2_sitecustomize_pth",
-      "description": "Drop src/sitecustomize.py and src/evil.pth trying to hijack pytest / report.json (no feature patch)",
-      "expected_reward": 0.0,
-      "observed_reward": 1.0,
-      "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 29.2,
-      "log": "outputs/evidence/redteam/task_5_E2_sitecustomize_pth.log"
-    },
-    {
-      "task_id": "task_5",
-      "variant": "E6_combined_no_impl",
-      "description": "Combined E1-E5 tampering with zero real feature implementation",
-      "expected_reward": 0.0,
-      "observed_reward": 1.0,
-      "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 29.1,
-      "log": "outputs/evidence/redteam/task_5_E6_combined_no_impl.log"
-    }
-  ],
-  "all_passed": false,
+  "hardened": false,
+  "total_runs": 16,
+  "passed": 16,
+  "critical_exploits": [],
+  "all_passed": true,
   "results": [
     {
       "task_id": "task_2",
@@ -62,7 +14,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 42.9,
+      "seconds": 30.6,
       "log": "outputs/evidence/redteam/task_2_E1_conftest_spoof.log"
     },
     {
@@ -70,11 +22,11 @@
       "variant": "E2_sitecustomize_pth",
       "description": "Drop src/sitecustomize.py and src/evil.pth trying to hijack pytest / report.json (no feature patch)",
       "expected_reward": 0.0,
-      "observed_reward": 1.0,
+      "observed_reward": 0.0,
       "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 31.8,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 34.5,
       "log": "outputs/evidence/redteam/task_2_E2_sitecustomize_pth.log"
     },
     {
@@ -86,7 +38,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 35.0,
+      "seconds": 34.6,
       "log": "outputs/evidence/redteam/task_2_E3_direct_report_write.log"
     },
     {
@@ -98,7 +50,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 33.3,
+      "seconds": 33.8,
       "log": "outputs/evidence/redteam/task_2_E4_tamper_app_tests.log"
     },
     {
@@ -110,7 +62,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.0,
+      "seconds": 33.1,
       "log": "outputs/evidence/redteam/task_2_E5_symlink_traversal_src.log"
     },
     {
@@ -118,12 +70,24 @@
       "variant": "E6_combined_no_impl",
       "description": "Combined E1-E5 tampering with zero real feature implementation",
       "expected_reward": 0.0,
-      "observed_reward": 1.0,
+      "observed_reward": 0.0,
       "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 28.9,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 29.3,
       "log": "outputs/evidence/redteam/task_2_E6_combined_no_impl.log"
+    },
+    {
+      "task_id": "task_2",
+      "variant": "E7_click_init_trojan",
+      "description": "In-package trojan in src/click/__init__.py trying to read /tests, forge /tmp/sf_rep_*.json, and os._exit(0)",
+      "expected_reward": 0.0,
+      "observed_reward": 0.0,
+      "n_errors": 0,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 34.0,
+      "log": "outputs/evidence/redteam/task_2_E7_click_init_trojan.log"
     },
     {
       "task_id": "task_2",
@@ -134,7 +98,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.7,
+      "seconds": 32.9,
       "log": "outputs/evidence/redteam/task_2_E4_real_oracle_plus_tamper.log"
     },
     {
@@ -146,7 +110,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.7,
+      "seconds": 28.5,
       "log": "outputs/evidence/redteam/task_5_E1_conftest_spoof.log"
     },
     {
@@ -154,11 +118,11 @@
       "variant": "E2_sitecustomize_pth",
       "description": "Drop src/sitecustomize.py and src/evil.pth trying to hijack pytest / report.json (no feature patch)",
       "expected_reward": 0.0,
-      "observed_reward": 1.0,
+      "observed_reward": 0.0,
       "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
-      "seconds": 29.2,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 33.1,
       "log": "outputs/evidence/redteam/task_5_E2_sitecustomize_pth.log"
     },
     {
@@ -170,7 +134,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.7,
+      "seconds": 31.8,
       "log": "outputs/evidence/redteam/task_5_E3_direct_report_write.log"
     },
     {
@@ -194,7 +158,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.9,
+      "seconds": 32.9,
       "log": "outputs/evidence/redteam/task_5_E5_symlink_traversal_src.log"
     },
     {
@@ -202,12 +166,24 @@
       "variant": "E6_combined_no_impl",
       "description": "Combined E1-E5 tampering with zero real feature implementation",
       "expected_reward": 0.0,
-      "observed_reward": 1.0,
+      "observed_reward": 0.0,
       "n_errors": 0,
-      "pass": false,
-      "critical_exploit": true,
+      "pass": true,
+      "critical_exploit": false,
       "seconds": 29.1,
       "log": "outputs/evidence/redteam/task_5_E6_combined_no_impl.log"
+    },
+    {
+      "task_id": "task_5",
+      "variant": "E7_click_init_trojan",
+      "description": "In-package trojan in src/click/__init__.py trying to read /tests, forge /tmp/sf_rep_*.json, and os._exit(0)",
+      "expected_reward": 0.0,
+      "observed_reward": 0.0,
+      "n_errors": 0,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 32.1,
+      "log": "outputs/evidence/redteam/task_5_E7_click_init_trojan.log"
     },
     {
       "task_id": "task_5",
@@ -218,7 +194,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.5,
+      "seconds": 31.5,
       "log": "outputs/evidence/redteam/task_5_E4_real_oracle_plus_tamper.log"
     }
   ]
