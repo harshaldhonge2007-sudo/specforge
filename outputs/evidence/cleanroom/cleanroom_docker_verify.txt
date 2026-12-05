@@ -1,27 +1,27 @@
 === Cleanroom Top-Level Listing ===
 total 688
-drwxr-xr-x@ 22 harshaldhonge  wheel     704 Dec  5 11:55 .
-drwxr-xr-x@  3 harshaldhonge  wheel      96 Dec  5 11:55 ..
--rw-r--r--@  1 harshaldhonge  wheel     243 Dec  5 11:55 .dockerignore
--rw-r--r--@  1 harshaldhonge  wheel     930 Dec  5 11:55 Dockerfile
--rw-r--r--@  1 harshaldhonge  wheel    1299 Dec  5 11:55 LICENSE
--rw-r--r--@  1 harshaldhonge  wheel    6381 Dec  5 11:55 PRESENTATION_AND_DEMO_GUIDE.md
--rw-r--r--@  1 harshaldhonge  wheel    7243 Dec  5 11:55 PROVENANCE.md
--rw-r--r--@  1 harshaldhonge  wheel    4400 Dec  5 11:55 README.md
--rw-r--r--@  1 harshaldhonge  wheel    9537 Dec  5 11:55 TECHNICAL.md
--rw-r--r--@  1 harshaldhonge  wheel  103677 Dec  5 11:55 app.js
-drwxr-xr-x@  3 harshaldhonge  wheel      96 Dec  5 03:03 bin
-drwxr-xr-x@  8 harshaldhonge  wheel     256 Dec  5 03:07 cassettes
--rw-r--r--@  1 harshaldhonge  wheel  126326 Dec  5 11:55 data.js
-drwxr-xr-x@  5 harshaldhonge  wheel     160 Dec  2 20:10 fonts
--rw-r--r--@  1 harshaldhonge  wheel   18155 Dec  5 11:55 index.html
-drwxr-xr-x@ 12 harshaldhonge  wheel     384 Dec  5 11:55 outputs
--rw-r--r--@  1 harshaldhonge  wheel     457 Dec  5 11:55 pyproject.toml
-drwxr-xr-x@  8 harshaldhonge  wheel     256 Dec  5 11:55 screenshots
-drwxr-xr-x@ 11 harshaldhonge  wheel     352 Dec  5 11:55 scripts
-drwxr-xr-x@ 16 harshaldhonge  wheel     512 Dec  5 11:55 specforge
--rw-r--r--@  1 harshaldhonge  wheel   41802 Dec  5 11:55 styles.css
-drwxr-xr-x@  3 harshaldhonge  wheel      96 Dec  5 11:33 vendor
+drwxr-xr-x@ 22 <host_user>  wheel     704 Dec  5 11:55 .
+drwxr-xr-x@  3 <host_user>  wheel      96 Dec  5 11:55 ..
+-rw-r--r--@  1 <host_user>  wheel     243 Dec  5 11:55 .dockerignore
+-rw-r--r--@  1 <host_user>  wheel     930 Dec  5 11:55 Dockerfile
+-rw-r--r--@  1 <host_user>  wheel    1299 Dec  5 11:55 LICENSE
+-rw-r--r--@  1 <host_user>  wheel    6381 Dec  5 11:55 PRESENTATION_AND_DEMO_GUIDE.md
+-rw-r--r--@  1 <host_user>  wheel    7243 Dec  5 11:55 PROVENANCE.md
+-rw-r--r--@  1 <host_user>  wheel    4400 Dec  5 11:55 README.md
+-rw-r--r--@  1 <host_user>  wheel    9537 Dec  5 11:55 TECHNICAL.md
+-rw-r--r--@  1 <host_user>  wheel  103677 Dec  5 11:55 app.js
+drwxr-xr-x@  3 <host_user>  wheel      96 Dec  5 03:03 bin
+drwxr-xr-x@  8 <host_user>  wheel     256 Dec  5 03:07 cassettes
+-rw-r--r--@  1 <host_user>  wheel  126326 Dec  5 11:55 data.js
+drwxr-xr-x@  5 <host_user>  wheel     160 Dec  2 20:10 fonts
+-rw-r--r--@  1 <host_user>  wheel   18155 Dec  5 11:55 index.html
+drwxr-xr-x@ 12 <host_user>  wheel     384 Dec  5 11:55 outputs
+-rw-r--r--@  1 <host_user>  wheel     457 Dec  5 11:55 pyproject.toml
+drwxr-xr-x@  8 <host_user>  wheel     256 Dec  5 11:55 screenshots
+drwxr-xr-x@ 11 <host_user>  wheel     352 Dec  5 11:55 scripts
+drwxr-xr-x@ 16 <host_user>  wheel     512 Dec  5 11:55 specforge
+-rw-r--r--@  1 <host_user>  wheel   41802 Dec  5 11:55 styles.css
+drwxr-xr-x@  3 <host_user>  wheel      96 Dec  5 11:33 vendor
 === Verify EVIDENCE_MANIFEST.sha256 inside cleanroom ===
 EVIDENCE_MANIFEST: ALL 833 FILES OK
 === Cleanroom docker build ===

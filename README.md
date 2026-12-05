@@ -1,24 +1,43 @@
 # SpecForge — Contract-First Coding Task Factory (`pallets/click` @ `8.5.0`)
 
+[![SpecForge CI](https://github.com/harshaldhonge2007-sudo/specforge/actions/workflows/ci.yml/badge.svg)](https://github.com/harshaldhonge2007-sudo/specforge/actions/workflows/ci.yml)
+
 **Innodata AI Hackathon — Track 1: Coding Task Factory**
 
-## Judge Quickstart (5-Minute Offline Verification)
+## Judge Quickstart (3 Working Offline Verification Paths)
 
-No API keys or live GitHub clones required (`vendor/click.bundle` is included and SHA-verified):
+No API keys or live GitHub clones of `pallets/click` are required (`vendor/click.bundle` is included in this repository with branch `pinned-base` verified at `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
+
+### Path A — Clean-Room Docker One-Liner (Recommended, Zero Host Python/Harbor Deps)
 
 ```bash
-# 1. Unpack archive and run full Docker Clean-Room Check (zero host Python/Harbor deps; ~4m53s runtime, ~53s build)
-#    Clones vendored click.bundle -> --replay -> 94/94 byte-identical diff -> 10/10 verify -> 15/15 selftest
-unzip -q specforge_submission_final.zip -d /tmp/judge && cd /tmp/judge/specforge
+git clone https://github.com/harshaldhonge2007-sudo/specforge.git && cd specforge
 docker build -t specforge . && docker run --rm --network none specforge
-
-# 2. Local Host Compliance + Negative-Control Audit (requires Python >=3.11 + pytest==8.4.1; auto-clones ./click)
-#    Note: Check 05 runs live `harbor lint` only when `harbor` is installed; otherwise validates task.toml isolation.
-./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest
-
-# 3. Full Harbor v0.25 Container Suite (requires `harbor==0.25.0` in .venv-harbor or PATH + Docker)
-bash scripts/validate_all_harbor.sh
 ```
+
+### Path B — Direct Local Host Verification (Starts with `specforge doctor`)
+
+```bash
+git clone https://github.com/harshaldhonge2007-sudo/specforge.git && cd specforge
+python3 -m venv .venv && .venv/bin/pip install -e ./click pytest==8.4.1 openai==3.63.0 && .venv/bin/pip install --no-deps -e .
+./bin/specforge doctor
+./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest
+./bin/specforge run --repo ./click --commit 8b19813f2bfca99f1018a587a8cf54fc959f2e5d --n 5 --replay --out /tmp/sf_replay
+```
+
+### Path C — GitHub Release Archive (Pre-Packaged Zip)
+
+Download `specforge_submission_final4.zip` from the GitHub Release assets (published via `gh release create submission-final-4 specforge_submission_final4.zip specforge_submission_final4.zip.sha256 --title "SpecForge Submission Final 4"`):
+
+```bash
+unzip -q specforge_submission_final4.zip -d /tmp/judge && cd /tmp/judge/specforge
+docker build -t specforge . && docker run --rm --network none specforge
+```
+
+> **Optional Full Harbor v0.25 Container Suite** (requires `harbor==0.25.0` in `.venv-harbor` or `PATH` + Docker):
+> ```bash
+> bash scripts/validate_all_harbor.sh
+> ```
 
 **Expected Verification Outputs:**
 - `OK: 94/94 replayed files are 100% byte-identical to committed /workspace/outputs`
@@ -36,13 +55,15 @@ bash scripts/validate_all_harbor.sh
 
 ## Summary of 5 Forged Click `8.5.0` Tasks (`8b19813f2bfca99f1018a587a8cf54fc959f2e5d`)
 
+<!-- BEGIN:SYNC:TASKS_TABLE -->
 | Task | Slug | Click Subsystem | F2P / P2P | Harbor `nop` / `3× oracle` | F2P Mutation (`G4`) | Blind Diff (`lite`/`flash`/`pro`) | `G2b` / `lint` |
 |---|---|---|---|---|---|---|---|
-| `task_1` | `duration_param_type` | `click.types` | `26` / `1,991` | `0.000` / `1.000` (`3/3`) | **96.8%** (`30/31`) | `2/3` · `3/3` · `1/1` | **PASS** |
-| `task_2` | `option_dependencies` | `click.core` | `24` / `1,991` | `0.000` / `1.000` (`3/3`) | **94.6%** (`35/37`) | `2/3` · `3/3` · `1/1` | **PASS** |
-| `task_3` | `prompt_max_attempts` | `click.termui` | `27` / `1,991` | `0.000` / `1.000` (`3/3`) | **93.9%** (`31/33`) | `3/3` · `3/3` · `1/1` | **PASS** |
-| `task_4` | `option_help_groups` | `click.formatting` | `25` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** (`27/27`) | `2/3` · `3/3` · `1/1` | **PASS** |
-| `task_5` | `testing_result_json` | `click.testing` | `32` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** (`8/8`) | `3/3` · `3/3` · `1/1` | **PASS** |
+| `task_1` | `duration_param_type` | `click.types` | `26` / `1,991` | `0.000` / `1.000` (`3/3`) | **96.8%** | — | **PASS** |
+| `task_2` | `option_dependencies` | `click.core` | `24` / `1,991` | `0.000` / `1.000` (`3/3`) | **94.6%** | — | **PASS** |
+| `task_3` | `prompt_max_attempts` | `click.termui` | `27` / `1,991` | `0.000` / `1.000` (`3/3`) | **93.9%** | — | **PASS** |
+| `task_4` | `option_help_groups` | `click.formatting` | `25` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** | — | **PASS** |
+| `task_5` | `testing_result_json` | `click.testing` | `32` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** | — | **PASS** |
+<!-- END:SYNC:TASKS_TABLE -->
 
 - **Orthogonality Matrix (`outputs/reports/matrix.json`):** `5/5` diagonal PASS (`1.0`), `20/20` off-diagonal FAIL (`0.0`), `0.00` symbol Jaccard.
 - **Upstream Freshness (`outputs/reports/upstream_freshness.json`):** `0` collisions on `pallets/click` `origin/main` (`08b803cf32`, 86 commits past `8.5.0`).

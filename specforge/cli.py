@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from . import doctor as D
 from . import gauntlet as G
 from . import llm as L
 from . import matrix as M
@@ -289,6 +290,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("selftest", help="Gate sensitivity (negative controls) + specificity on the 5 real tasks")
 
+    doc_p = sub.add_parser("doctor", help="Check host dependencies (Python, git, less, pytest, Click SHA, Docker, Harbor)")
+    doc_p.add_argument("--repo", default="./click", help="Path to target git repository")
+    doc_p.add_argument(
+        "--commit",
+        default="8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+        help="Expected Click base commit SHA",
+    )
+    doc_p.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
+
     v_p = sub.add_parser("verify-submission", help="Run 10-point Track 1 Hackathon compliance audit")
     v_p.add_argument("--out", default="./outputs", help="Outputs directory containing task_1..task_5")
     v_p.add_argument("--cassettes", default="./cassettes", help="Directory containing recorded cassettes")
@@ -311,7 +321,15 @@ def main(argv: list[str] | None = None) -> None:
     _ensure_vendored_click()
     parser = build_parser()
     args = parser.parse_args(argv)
-    if args.cmd == "run":
+    if args.cmd == "doctor":
+        rep = D.run_doctor(repo_dir=Path(args.repo).resolve(), expected_commit=args.commit)
+        if args.json:
+            print(json.dumps(rep, indent=2))
+        else:
+            print(D.format_doctor_report(rep))
+        sys.exit(0 if rep["ok"] else 2)
+    elif args.cmd == "run":
+        D.preflight_or_die(repo_dir=Path(args.repo).resolve(), expected_commit=args.commit)
         sys.exit(run_pipeline(args))
     elif args.cmd == "gauntlet":
         rep = G.run_gauntlet(Path(args.task_dir).resolve())
@@ -330,6 +348,7 @@ def main(argv: list[str] | None = None) -> None:
 
         sys.exit(ST.main())
     elif args.cmd == "verify-submission":
+        D.preflight_or_die()
         rep = VS.verify_submission(
             Path(args.out).resolve(),
             Path(args.cassettes).resolve(),

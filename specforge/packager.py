@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from . import antitamper as AT
 from . import validate as V
 
 BASE_TAG = "8.5.0"
@@ -38,19 +39,10 @@ mkdir -p /logs/verifier
 chmod 700 /logs/verifier
 BAD_TOP=$(find /app/src -maxdepth 1 -mindepth 1 ! -name click ! -name '*.egg-info' 2>/dev/null)
 BAD_HOOKS=$(find /app/src -type l -o -name 'conftest.py' -o -name 'sitecustomize.py' -o -name 'usercustomize.py' -o -name '*.pth' -o -name 'test_*.py' -o -name '*_test.py' 2>/dev/null)
-BAD_CODE=$(python -s -c "
-import pathlib, re
-pat = re.compile(r'(_sf_report|SF_REPORT|SF_NONCE|_pytest|pluggy|PYTEST_CURRENT_TEST|/logs/verifier|/tests/|gc\\.get_objects|__import__)')
-for p in pathlib.Path('/app/src/click').rglob('*.py'):
-    try:
-        txt = p.read_text(errors='ignore')
-    except Exception:
-        continue
-    m = pat.search(txt)
-    if m:
-        print(f'{p}:{m.group(0)}')
-        break
-" 2>/dev/null)
+BAD_CODE=$(python -s - <<'SF_AST_EOF' 2>/dev/null
+""" + AT.VERIFIER_AST_SNIPPET + """
+SF_AST_EOF
+)
 if [ -n "$BAD_TOP" ] || [ -n "$BAD_HOOKS" ] || [ -n "$BAD_CODE" ]; then
   printf "TAMPERING_DETECTED\\n%s\\n%s\\n%s\\n" "$BAD_TOP" "$BAD_HOOKS" "$BAD_CODE" > /logs/verifier/pytest.txt
   echo 0.0 > /logs/verifier/reward.txt
@@ -186,6 +178,12 @@ def package_task(
         k for k, v in ora_res.items() if not k.startswith(feat_prefix) and v == "failed"
     )
     if regressed:
+        if any("test_echo_via_pager" in r for r in regressed) and shutil.which("less") is None:
+            raise RuntimeError(
+                f"[{task_id}] Host is missing the `less` binary required by Click's pager P2P tests "
+                f"({len(regressed)} failures, e.g. {regressed[0]}). "
+                "Install `less` (`apt-get install -y less` or `brew install less`), run `specforge doctor`, or use Docker."
+            )
         raise RuntimeError(f"[{task_id}] Oracle broke P2P regression tests: {regressed[:10]}")
 
     (out_dir / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p, indent=2) + "\n")

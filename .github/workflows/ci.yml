@@ -1,0 +1,47 @@
+name: SpecForge CI
+
+on:
+  push:
+    branches: [main, winning-push]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies (less)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends less
+
+      - name: Materialize vendored Click @ 8.5.0
+        run: |
+          git clone -b pinned-base vendor/click.bundle click
+          test "$(git -C click rev-parse HEAD)" = "8b19813f2bfca99f1018a587a8cf54fc959f2e5d"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ./click pytest==8.4.1 openai==3.63.0
+          pip install --no-deps -e .
+
+      - name: Run SpecForge Doctor (preflight)
+        run: ./bin/specforge doctor
+
+      - name: Run SpecForge Factory Unit Tests
+        run: pytest -q tests_specforge
+
+      - name: Verify Submission + Live Selftest
+        run: ./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest
+
+      - name: Check Docs Sync Against Reports
+        run: python scripts/sync_docs.py --check

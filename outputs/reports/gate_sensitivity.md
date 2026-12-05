@@ -26,7 +26,7 @@
 | task_4 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | no |
 | task_5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | no |
 
-Sensitivity: 15/15 fixtures trip their expected gate. Specificity: 5/5 real tasks clean. Wall time 51.2s.
+Sensitivity: 15/15 fixtures trip their expected gate. Specificity: 5/5 real tasks clean. Wall time 54.7s.
 
 Notes:
 - G1 uses repeats=1 in selftest; Harbor Docker runs 3x oracle separately.

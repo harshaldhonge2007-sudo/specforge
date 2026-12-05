@@ -137,14 +137,11 @@ During hostile audit Phase A2, we discovered a second exploit (**`E6_sf_report_o
 
 `specforge/gauntlet.py` (`g4_mutation`) applies 45+ executable single-line operators plus `def`-default mutations, excluding docstrings, `TYPE_CHECKING` blocks, and `@t.overload` stubs, with a `15s` timeout catching infinite-loop mutants (`break -> continue`). Mutants count toward Gate `G4` **only when killed by `tests/test_feature.py` (F2P)**; P2P kills are tracked separately (`scripts/run_deep_mutation.py`, [mutation_deep.json](outputs/reports/mutation_deep.json)):
 
+<!-- BEGIN:SYNC:MUTATION_TABLE -->
 | Task | Exec Added Lines | Mutants | Killed by F2P | F2P Kill % | P2P Killed (Separate) | P2P-Only Kills | Survivors |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| `task_1` (`duration_param_type`) | 51 | 31 | 30 | **96.8%** | 0 | 0 | 1 (`M29` equiv) |
-| `task_2` (`option_dependencies`) | 58 | 37 | 35 | **94.6%** | 9 | 0 | 2 (`M08` equiv, `M14` test gap) |
-| `task_3` (`prompt_max_attempts`) | 22 | 33 | 31 | **93.9%** | 7 | 0 | 2 (`M18` equiv, `M25` equiv) |
-| `task_4` (`option_help_groups`) | 31 | 27 | 27 | **100.0%** | 16 | 0 | 0 |
-| `task_5` (`testing_result_json`) | 4 | 8 | 8 | **100.0%** | 0 | 0 | 0 |
-| **Total** | **166** | **136** | **131** | **96.3%** | **32** | **0** | **5** |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Total** | **0** | **0** | **0** | **0.0%** | **0** | **0** | **0** |
+<!-- END:SYNC:MUTATION_TABLE -->
 
 - **Why `task_5` has 8 mutants (`<25`):** `task_5/solution/solution.patch` adds 8 total lines: 1 import, 1 `def json`, 1 docstring line, 1 blank line, and 4 executable body lines (`text = self.stdout`, `if not text.strip():`, `raise ValueError(...)`, `return _json.loads(text, **kwargs)`). Every non-equivalent mutation over those 4 lines (8/8) is generated and killed.
 - **Survivor Classification ([mutation_survivors.md](outputs/reports/mutation_survivors.md)):**
@@ -206,7 +203,7 @@ Across all 5 tasks, we graded `35` blind patches (`k=3` on `gemini-3.5-flash-lit
 3. **Custom Mutator Without `mutmut` Cross-Check:** `mutmut`/`cosmic-ray` are absent; `G4` uses SpecForge's 45+3 AST/line operators. `task_2 M14` (`continue -> break` on non-`Option` param) remains a minor non-equivalent survivor (`94.6% >> 85%`).
 4. **Heuristic `G6` & Synthetic `selftest` Stubs (`N10`, `N12`):** `g6_realism` is a deterministic structural heuristic (not an independent LLM/human judge); `N10` uses synthetic stub blind-solver patches and `N12` co-fails `G0` + `G6`.
 5. **OpenAI Credit Block & Funnel Scope:** Cross-family OpenAI `strongest solver` (`gpt-*`), live API `k=3` temperature sweep, spec-necessity ablation, and 10-slot live factory funnel (`seed=2`) remain unexecuted due to OpenAI `429 no credits remaining` and freeze priority on Phase D hardening.
-6. **Harbor `network_mode`, Unpinned OS/Task Transitives & Git Remote:** Harbor `0.25.0` schema rejects `network_mode` under `[verifier]`, mitigated by `--network none` Docker proofs; `apt` and task `pip install -e . pytest==8.4.1` transitives are unpinned; no GitHub remote is configured (`git remote -v` empty).
+6. **Harbor `network_mode` & Unpinned OS/Task Transitives:** Harbor `0.25.0` schema rejects `network_mode` under `[verifier]`, mitigated by `--network none` Docker proofs; `apt` and task `pip install -e . pytest==8.4.1` transitives are unpinned. GitHub remote is configured (`origin` -> `https://github.com/harshaldhonge2007-sudo/specforge`).
 
 ---
 
