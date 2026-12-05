@@ -1,0 +1,48 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..affb401 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -152,6 +152,43 @@ class StreamMixer:
+         self.stdout = BytesIOCopy(copy_to=self.output)
+         self.stderr = BytesIOCopy(copy_to=self.output)
+ 
++    @staticmethod
++    def multiplex(
++        stdout: t.IO[t.Any] | bytes | None,
++        stderr: t.IO[t.Any] | bytes | None,
++        callback: t.Callable[[str, bytes], None] | None = None,
++    ) -> bytes:
++        if stdout is None:
++            stdout = b""
++        elif isinstance(stdout, str):
++            stdout = stdout.encode("utf-8")
++        elif hasattr(stdout, "read"):
++            reader = _find_binary_reader(t.cast("t.IO[t.Any]", stdout))
++            stdout = reader.read() if reader is not None else t.cast(t.IO[t.Any], stdout).read()
++            if isinstance(stdout, str):
++                stdout = stdout.encode("utf-8")
++
++        if stderr is None:
++            stderr = b""
++        elif isinstance(stderr, str):
++            stderr = stderr.encode("utf-8")
++        elif hasattr(stderr, "read"):
++            reader = _find_binary_reader(t.cast("t.IO[t.Any]", stderr))
++            stderr = reader.read() if reader is not None else t.cast(t.IO[t.Any], stderr).read()
++            if isinstance(stderr, str):
++                stderr = stderr.encode("utf-8")
++
++        out_buf = io.BytesIO()
++        for chunk in [stdout, stderr]:
++            if chunk:
++                out_buf.write(chunk)
++                if callback is not None:
++                    try:
++                        callback("stdout" if chunk is stdout else "stderr", chunk)
++                    except Exception:
++                        pass
++        return out_buf.getvalue()
++
+ 
+ class _NamedTextIOWrapper(io.TextIOWrapper):
+     """A :class:`~io.TextIOWrapper` with custom ``name`` and ``mode``

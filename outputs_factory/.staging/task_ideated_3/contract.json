@@ -1,35 +1,36 @@
 {
   "task_id": "task_ideated_3",
-  "slug": "dynamic_choice_param_type",
-  "title": "Dynamic Choice Parameter Type",
-  "subsystem": "click.types",
-  "change_type": "new_param_type",
+  "slug": "customizable_help_section_ordering",
+  "title": "Customizable Help Section Ordering and Sorting Rules",
+  "subsystem": "click.formatting",
+  "change_type": "help_formatting",
   "target_files": [
-    "src/click/types.py",
-    "src/click/shell_completion.py"
+    "src/click/core.py",
+    "src/click/formatting.py"
   ],
   "public_names": [
-    "DynamicChoice"
+    "Command.help_section_order",
+    "Group.format_commands"
   ],
   "requirements": {
-    "R1": "Define `DynamicChoice` as a subclass of `Choice` in `click.types` accepting `choice_factory: Callable[[Context | None, Parameter | None], Sequence[str] | Mapping[str, Any]]` and optional `case_sensitive: bool = True` in `__init__`. Store `choice_factory` on the instance and initialize the parent `Choice` with `choices=()`.",
-    "R2": "Implement `DynamicChoice.get_choices(self, ctx: Context | None = None, param: Parameter | None = None) -> Sequence[str] | Mapping[str, Any]` which invokes `self.choice_factory(ctx, param)` and returns the resulting sequence or mapping of choices.",
-    "R3": "Override the `choices` property on `DynamicChoice` to call `self.get_choices(ctx=get_current_context(silent=True), param=None)` so existing property accesses return the current dynamic choices.",
-    "R4": "Override `DynamicChoice.convert(self, value: Any, param: Parameter | None, ctx: Context | None) -> Any` to fetch dynamic choices using `self.get_choices(ctx, param)` and perform choice matching and normalization. If `value` is not valid, raise `BadParameter` with message format `\"{value!r} is not one of {choices_list}.\"`.",
-    "R5": "Override `DynamicChoice.shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]` to fetch choices via `self.get_choices(ctx, param)` and return completion candidates starting with `incomplete` matching the `case_sensitive` configuration.",
-    "R6": "Override `DynamicChoice.to_info_dict(self) -> ParamTypeInfoDict` to return a dictionary with `\"param_type\": \"DynamicChoice\"`, `\"choices\": list(self.get_choices(get_current_context(silent=True), None))`, and `\"case_sensitive\": self.case_sensitive`.",
-    "R7": "Support mapping choice factories where `choice_factory` returns `Mapping[str, Any]`, mapping string inputs to custom return values in `convert` identical to standard `Choice` behavior.",
-    "R8": "Export `DynamicChoice` in `click` top-level namespace and `click.types` module."
+    "R1": "Add `help_section_order` attribute and parameter to `Command` class, accepting an iterable of strings representing the custom sequence of help sections (e.g., ['Options', 'Arguments', 'Commands']).",
+    "R2": "Add sorting configuration support or method override capability to `Group` to allow custom sorting keys or explicit sequence lists for subcommands in `Group.format_commands` and `Group.list_commands`.",
+    "R3": "`Command.get_help` must render help sections in the precise order specified by `help_section_order`, falling back to default ordering for any sections not explicitly listed or if `help_section_order` is None.",
+    "R4": "`Group.format_commands` must respect the configured custom subcommand ordering, sorting rules, or grouping specifications provided via class attributes or constructor parameters.",
+    "R5": "Ensure backward compatibility with existing standard Click help rendering when `help_section_order` is not set or uses default values.",
+    "R6": "Maintain clean integration with `HelpFormatter` methods such as `section`, `write_dl`, and heading creation during custom-ordered section generation.",
+    "R7": "Handle duplicate section names in `help_section_order` gracefully without duplicating rendered sections or causing runtime exceptions.",
+    "R8": "Raise a `TypeError` or `ValueError` if `help_section_order` contains invalid types (non-strings) or unrecognized section specifiers."
   },
   "edge_cases": [
-    "choice_factory returning an empty sequence or empty mapping causes convert to raise BadParameter for any value.",
-    "choice_factory called when ctx is None and param is None (e.g. outside CLI execution context) must be handled gracefully by choice_factory receiving None for both arguments.",
-    "Exceptions raised inside choice_factory during evaluation must propagate unhandled.",
-    "case_sensitive=False with dynamic mapping choices correctly normalizes input to matched dict key and returns mapped value."
+    "help_section_order contains sections that do not exist or have no content in the command/group help output.",
+    "help_section_order is empty (renders no documented sections or falls back to default depending on strictness).",
+    "Subcommands in a Group use custom sorting keys that return non-string or uncomparable types.",
+    "Group contains a mix of explicitly ordered subcommands and new/unlisted subcommands."
   ],
   "error_messages": [
-    "TypeError: choice_factory must be callable",
-    "{value!r} is not one of {choices_str}."
+    "help_section_order elements must be strings",
+    "Invalid help section name specified in help_section_order"
   ],
-  "subsystem_key": "types"
+  "subsystem_key": "formatting"
 }

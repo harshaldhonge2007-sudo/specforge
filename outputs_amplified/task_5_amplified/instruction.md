@@ -26,7 +26,7 @@ Implement `Result.json()`, `Result.ndjson()`, and `CliRunner.invoke_json()` with
 ### 1. `click.testing.Result.json`
 * **Signature:** `Result.json(self, *, strict: bool = True, **kwargs: t.Any) -> t.Any`
 * **Behavior:** Decodes JSON strictly from `self.stdout` utilizing the runner's charset/encoding settings.
-* **Empty / Whitespace Check:** If `self.stdout` is empty or consists solely of whitespace characters (i.e., `not self.stdout.strip()`), it must raise a `ValueError` with the exact message:  
+* **Empty / Whitespace Check:** If `self.stdout` is empty or consists solely of whitespace characters, it must raise a `ValueError` with the exact message:  
   `"Cannot decode JSON from empty stdout."`
 * **Valid Non-empty Values:** Supports all standard top-level JSON types (`object`, `array`, `string`, `number`, `boolean`, `null`). For example, decoding `"null"` returns `None`, decoding `"false"` returns `False`, and decoding `"0"` returns `0`.
 * **Malformed JSON:** If `self.stdout` is non-empty but contains invalid JSON, propagate `json.JSONDecodeError` unmodified.

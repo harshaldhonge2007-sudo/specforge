@@ -1,0 +1,95 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index 0eb8462..d738526 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -46,6 +46,34 @@ _FloatValueT = t.TypeVar("_FloatValueT", bound=float)
+ _FloatValueT_co = t.TypeVar("_FloatValueT_co", bound=float, covariant=True)
+ 
+ 
++class CoercionPipeline:
++    def __init__(self, validators: list[t.Callable[..., t.Any]] | None = None) -> None:
++        self.validators = list(validators) if validators is not None else []
++
++    def add(self, validator: t.Callable[..., t.Any]) -> None:
++        self.validators.append(validator)
++
++    def run(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> t.Any:
++        for v in self.validators:
++            sig = inspect.signature(v)
++            params_count = len(sig.parameters)
++            try:
++                if params_count >= 3:
++                    value = v(value, param, ctx)
++                elif params_count == 2:
++                    value = v(value, param)
++                else:
++                    value = v(value)
++            except (BadParameter, UsageError):
++                raise
++            except (ValueError, TypeError) as exc:
++                msg = str(exc)
++                if not msg:
++                    msg = str(value)
++                raise BadParameter(msg, ctx=ctx, param=param) from exc
++        return value
++
++
+ class ParamTypeInfoDict(t.TypedDict):
+     param_type: str
+     name: str
+@@ -94,6 +122,13 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+     #: Windows).
+     envvar_list_splitter: t.ClassVar[str | None] = None
+ 
++    def __init__(self) -> None:
++        self.coercion_pipeline = CoercionPipeline()
++
++    def add_validator(self, validator: t.Callable[..., t.Any]) -> te.Self:
++        self.coercion_pipeline.add(validator)
++        return self
++
+     if sys.version_info < (3, 13):
+         # ``_InputT_contra`` carries its ``Any`` default only for type
+         # checkers: ``TypeVar(default=...)`` (PEP 696) is unavailable at
+@@ -152,7 +187,8 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+         ctx: Context | None = None,
+     ) -> _ValueT_co | None:
+         if value is not None:
+-            return self.convert(value, param, ctx)
++            res = self.convert(value, param, ctx)
++            return self.coercion_pipeline.run(res, param, ctx)
+         return None
+ 
+     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+@@ -255,6 +291,7 @@ class FuncParamType(ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+     func: t.Callable[[_ValueT_contra], _ValueT_co]
+ 
+     def __init__(self, func: t.Callable[[_ValueT_contra], _ValueT_co]) -> None:
++        super().__init__()
+         self.name = func.__name__
+         self.func = func
+ 
+@@ -364,6 +401,7 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     def __init__(
+         self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
+     ) -> None:
++        super().__init__()
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
+ 
+@@ -534,6 +572,7 @@ class DateTime(ParamType[datetime]):
+     formats: cabc.Sequence[str]
+ 
+     def __init__(self, formats: cabc.Sequence[str] | None = None):
++        super().__init__()
+         self.formats = formats or [
+             "%Y-%m-%d",
+             "%Y-%m-%dT%H:%M:%S",
+@@ -636,6 +675,7 @@ class _NumberRangeBase(
+         max_open: bool = False,
+         clamp: bool = False,
+     ) -> None:
++        super().__init__()
+         self.min = min
+         self.max = max
+         self.min_open = min_open

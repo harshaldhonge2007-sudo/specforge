@@ -1,0 +1,24 @@
+[funnel] Stage 03b: Ideating 18 candidates (seed=2, replay=False) ...
+[funnel] Deterministic filter counts: {'proposed': 18, 'schema_valid': 18, 'upstream_clean': 18, 'deduped': 18, 'orthogonal_selected': 5}
+
+[funnel] Forging task_ideated_1: JSON Schema Generation from Command Hierarchies (core x cross_module_integration) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Solution diff error: Target snippet ambiguous (2 matches) in src/click/core.py
+
+[funnel] Forging task_ideated_2: CliRunner Isolated Subprocess and Stdio Stream Multiplexing (testing x testing_utilities) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 07 packager failed: [task_ideated_2] Zero F2P tests collected!
+/workspace/.venv/lib/python3.13/site-packages/_pytest/mark/structures.py:652: in __getattr__
+    warnings.warn(
+E   pytest.PytestUnknownMarkWarning: Unknown pytest.
+
+[funnel] Forging task_ideated_3: Customizable Help Section Ordering and Sorting Rules (formatting x help_formatting) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Solution diff error: Target snippet not found in src/click/core.py (edit[0]): '    def __init__(\n        self,\n        name: str | None = None,\n        context_settings: dict[st
+
+[funnel] Forging task_ideated_4: Declarative Parameter Type Coercion Pipeline and Custom Validators (types x declarative_validation) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 07 packager failed: [task_ideated_4] Feature tests failed under oracle: ['tests/test_feature.py::test_convert_runs_validators_in_order', 'tests/test_feature.py::test_exceptions_wrapping', 'tests/test_feature.py::test_flexible_signatures_sup
+
+[funnel] Forging task_ideated_5: Enhanced Shell Completion Item Annotation and Descriptions (shell_completion x shell_completion) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 07 packager failed: [task_ideated_5] Feature tests failed under oracle: ['tests/test_feature.py::test_backwards_compatibility_plain_strings', 'tests/test_feature.py::test_fish_format_completion', 'tests/test_feature.py::test_zsh_format_comp
+
+[funnel] Wrote /workspace/outputs_factory/reports/funnel.json
+[funnel] Summary counts: {"proposed": 18, "schema_valid": 18, "upstream_clean": 18, "deduped": 18, "orthogonal_selected": 5, "contract_valid": 5, "packaged": 0, "gauntlet_pass": 0, "final": 0}
+[funnel] LLM stats: calls=22, total_tokens=147442

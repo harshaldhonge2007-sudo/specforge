@@ -1,10 +1,10 @@
 ..................................................................................................................................................................................................................................x................................................................. [ 14%]
 .................................................................................................................................................................................................................................................................................................... [ 28%]
-.....................................FFFFFFFFFF..................................................................................................................................................................................................................................................... [ 43%]
+.....................................FFFFFFFFFFFFFF................................................................................................................................................................................................................................................. [ 43%]
 .................................................................................................................................................................................................................................................................................................... [ 57%]
-.................................................................................................................................................................................................................................................................................................... [ 72%]
-...............................sssssssssssssssssssss..................ss..........................................................................................................................................................................................................................s. [ 86%]
-...............................................s..................................................................................................................................................................................................................................                   [100%]
+.................................................................................................................................................................................................................................................................................................... [ 71%]
+...................................sssssssssssssssssssss..................ss........................................................................................................................................................................................................................ [ 86%]
+..s................................................s..................................................................................................................................................................................................................................               [100%]
 ================================================================================================================================================= FAILURES =================================================================================================================================================
 __________________________________________________________________________________________________________________________________________ test_result_json_valid __________________________________________________________________________________________________________________________________________
 
@@ -18,7 +18,7 @@ ________________________________________________________________________________
                ^^^^^^^^^^^
 E       AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:10: AttributeError
+tests/test_feature.py:11: AttributeError
 ____________________________________________________________________________________________________________________________________________ test_result_ndjson ____________________________________________________________________________________________________________________________________________
 
     def test_result_ndjson():  # R2, R9
@@ -32,7 +32,7 @@ ________________________________________________________________________________
                      ^^^^^^^^^^^^^
 E       AttributeError: 'Result' object has no attribute 'ndjson'
 
-tests/test_feature.py:20: AttributeError
+tests/test_feature.py:21: AttributeError
 _______________________________________________________________________________________________________________________________________ test_cli_runner_invoke_json ________________________________________________________________________________________________________________________________________
 
     def test_cli_runner_invoke_json():  # R3, R10
@@ -47,7 +47,7 @@ ________________________________________________________________________________
               ^^^^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'invoke_json'
 
-tests/test_feature.py:32: AttributeError
+tests/test_feature.py:33: AttributeError
 _______________________________________________________________________________________________________________________________ test_result_json_and_ndjson_stderr_isolation _______________________________________________________________________________________________________________________________
 
     def test_result_json_and_ndjson_stderr_isolation():  # R4
@@ -64,7 +64,7 @@ ________________________________________________________________________________
                ^^^^^^^^^^^
 E       AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:46: AttributeError
+tests/test_feature.py:47: AttributeError
 _______________________________________________________________________________________________________________________________ test_result_json_top_level_types_and_kwargs ________________________________________________________________________________________________________________________________
 
     def test_result_json_top_level_types_and_kwargs():  # R5
@@ -77,7 +77,7 @@ ________________________________________________________________________________
                ^^^^^^^^^^^^^
 E       AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:56: AttributeError
+tests/test_feature.py:57: AttributeError
 ________________________________________________________________________________________________________________________________ test_result_json_empty_raises_value_error _________________________________________________________________________________________________________________________________
 
     def test_result_json_empty_raises_value_error():  # R1, R6
@@ -91,7 +91,7 @@ ________________________________________________________________________________
                 ^^^^^^^^
 E               AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:75: AttributeError
+tests/test_feature.py:76: AttributeError
 ______________________________________________________________________________________________________________________________ test_result_json_malformed_raises_decode_error ______________________________________________________________________________________________________________________________
 
     def test_result_json_malformed_raises_decode_error():  # R7
@@ -105,7 +105,7 @@ ________________________________________________________________________________
             ^^^^^^^^
 E           AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:85: AttributeError
+tests/test_feature.py:86: AttributeError
 ____________________________________________________________________________________________________________________________________ test_result_json_nonzero_exit_code ____________________________________________________________________________________________________________________________________
 
     def test_result_json_nonzero_exit_code():  # R8
@@ -123,7 +123,7 @@ ________________________________________________________________________________
                ^^^^^^^^^^^
 E       AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:99: AttributeError
+tests/test_feature.py:100: AttributeError
 ____________________________________________________________________________________________________________________________________ test_result_json_charset_decoding _____________________________________________________________________________________________________________________________________
 
     def test_result_json_charset_decoding():  # R9
@@ -135,7 +135,7 @@ ________________________________________________________________________________
                ^^^^^^^^^^^
 E       AttributeError: 'Result' object has no attribute 'json'
 
-tests/test_feature.py:107: AttributeError
+tests/test_feature.py:108: AttributeError
 __________________________________________________________________________________________________________________________________ test_invoke_json_mismatch_raises_error __________________________________________________________________________________________________________________________________
 
     def test_invoke_json_mismatch_raises_error():  # R3
@@ -151,7 +151,61 @@ ________________________________________________________________________________
             ^^^^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'invoke_json'
 
-tests/test_feature.py:119: AttributeError
+tests/test_feature.py:120: AttributeError
+__________________________________________________________________________________________________________________________________ test_result_json_strict_mutant_killer ___________________________________________________________________________________________________________________________________
+
+    def test_result_json_strict_mutant_killer():  # R1
+        import click.testing
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(click.Command("c", callback=lambda: click.echo('{"key": 1}')))
+        # parse_float/parse_int can be passed via kwargs to ensure kwargs reach json.loads
+>       assert result.json(parse_float=float) == {"key": 1}
+               ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_feature.py:129: AttributeError
+___________________________________________________________________________________________________________________________________ test_result_json_loads_kwargs_killer ___________________________________________________________________________________________________________________________________
+
+    def test_result_json_loads_kwargs_killer():  # R5
+        import click.testing
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(click.Command("c", callback=lambda: click.echo('{"val": 1.1}')))
+        # If kwargs are dropped, parse_float won't be respected
+>       parsed = result.json(parse_float=str)
+                 ^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'json'
+
+tests/test_feature.py:138: AttributeError
+_____________________________________________________________________________________________________________________________ test_result_ndjson_line_strip_and_kwargs_killer ______________________________________________________________________________________________________________________________
+
+    def test_result_ndjson_line_strip_and_kwargs_killer():  # R2, R5
+        import click.testing
+    
+        runner = click.testing.CliRunner()
+        result = runner.invoke(click.Command("c", callback=lambda: click.echo("   \n{\"a\": 1.2}\n   ")))
+>       items = list(result.ndjson(parse_float=str))
+                     ^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'ndjson'
+
+tests/test_feature.py:147: AttributeError
+_____________________________________________________________________________________________________________________________ test_cli_runner_default_expected_exit_code_zero ______________________________________________________________________________________________________________________________
+
+    def test_cli_runner_default_expected_exit_code_zero():  # R3, R10
+        import click.testing
+    
+        @click.command()
+        def cli():
+            click.echo('{"ok": true}')
+    
+        runner = click.testing.CliRunner()
+        # Calling invoke_json without expected_exit_code must default to 0 and pass successfully
+>       res = runner.invoke_json(cli)
+              ^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'invoke_json'
+
+tests/test_feature.py:160: AttributeError
 ========================================================================================================================================= short test summary info ==========================================================================================================================================
 FAILED tests/test_feature.py::test_result_json_valid - AttributeError: 'Result' object has no attribute 'json'
 FAILED tests/test_feature.py::test_result_ndjson - AttributeError: 'Result' object has no attribute 'ndjson'
@@ -163,4 +217,8 @@ FAILED tests/test_feature.py::test_result_json_malformed_raises_decode_error - A
 FAILED tests/test_feature.py::test_result_json_nonzero_exit_code - AttributeError: 'Result' object has no attribute 'json'
 FAILED tests/test_feature.py::test_result_json_charset_decoding - AttributeError: 'Result' object has no attribute 'json'
 FAILED tests/test_feature.py::test_invoke_json_mismatch_raises_error - AttributeError: 'CliRunner' object has no attribute 'invoke_json'
-10 failed, 1990 passed, 25 skipped, 31000 deselected, 1 xfailed in 2.71s
+FAILED tests/test_feature.py::test_result_json_strict_mutant_killer - AttributeError: 'Result' object has no attribute 'json'
+FAILED tests/test_feature.py::test_result_json_loads_kwargs_killer - AttributeError: 'Result' object has no attribute 'json'
+FAILED tests/test_feature.py::test_result_ndjson_line_strip_and_kwargs_killer - AttributeError: 'Result' object has no attribute 'ndjson'
+FAILED tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero - AttributeError: 'CliRunner' object has no attribute 'invoke_json'
+14 failed, 1990 passed, 25 skipped, 31000 deselected, 1 xfailed in 2.77s

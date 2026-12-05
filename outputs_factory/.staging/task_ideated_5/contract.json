@@ -1,35 +1,34 @@
 {
   "task_id": "task_ideated_5",
-  "slug": "help_formatter_theme",
-  "title": "Help Formatter Theme Configuration",
-  "subsystem": "click.formatting",
-  "change_type": "help_formatting",
+  "slug": "enhanced_shell_completion_item_annotation",
+  "title": "Enhanced Shell Completion Item Annotation and Descriptions",
+  "subsystem": "click.shell_completion",
+  "change_type": "shell_completion",
   "target_files": [
-    "src/click/formatting.py",
+    "src/click/shell_completion.py",
+    "src/click/types.py",
     "src/click/core.py"
   ],
   "public_names": [
-    "HelpTheme",
-    "Context.help_theme"
+    "CompletionItem.description",
+    "ParamType.shell_complete"
   ],
   "requirements": {
-    "R1": "Define `@dataclass class HelpTheme` in `src/click/formatting.py` with attributes `heading: str | dict[str, Any] | None = None`, `option: str | dict[str, Any] | None = None`, `metavar: str | dict[str, Any] | None = None`, `default: str | dict[str, Any] | None = None`, and `usage: str | dict[str, Any] | None = None`.",
-    "R2": "Implement `HelpTheme.get_style_kwargs(field_name: str) -> dict[str, Any]` which returns keyword arguments for `click.style`. If the field value is a `str`, return `{'fg': field_value}`. If a `dict`, return the dictionary. If `None`, return empty `dict`. If an invalid type is provided, raise `TypeError` with message `Theme style attribute '{field_name}' must be a str, dict, or None, got {type_name}.`.",
-    "R3": "Update `Context.__init__` in `src/click/core.py` to accept `help_theme: HelpTheme | None = None`. Store as `_help_theme` internally.",
-    "R4": "Implement property `Context.help_theme -> HelpTheme | None` that returns `self._help_theme` if set, otherwise falls back to `self.parent.help_theme` if `self.parent` exists, or `None`.",
-    "R5": "Update `Context.make_formatter()` to pass `theme=self.help_theme` when instantiating `HelpFormatter`.",
-    "R6": "Update `HelpFormatter.__init__` to accept `theme: HelpTheme | None = None` and store it as `self.theme`.",
-    "R7": "Update `HelpFormatter.write_heading(heading)` to format the heading text using `click.style` with `self.theme.get_style_kwargs('heading')` when `self.theme` is provided and color rendering is enabled.",
-    "R8": "Update `HelpFormatter.write_usage(prog, args=\"\", prefix=...)` and `HelpFormatter.write_dl(...)` to apply styles for `usage`, `option`, `metavar`, and `default` from `self.theme` when color rendering is enabled."
+    "R1": "Extend `CompletionItem` dataclass or class in `src/click/shell_completion.py` to accept an optional string `description` parameter, defaulting to `None`, storing it as an attribute on the instance.",
+    "R2": "Update `ParamType.shell_complete` in `src/click/types.py` and built-in parameter types like `Choice.shell_complete` to support passing and returning `CompletionItem` instances equipped with optional `description` attributes.",
+    "R3": "Modify `BashComplete.format_completion` in `src/click/shell_completion.py` to correctly format completion items containing descriptions according to standard Bash completion expectations (or value-only fallback when unsupported/unneeded).",
+    "R4": "Modify `ZshComplete.format_completion` in `src/click/shell_completion.py` to output completion items with descriptions formatted using Zsh colon-separated or descriptive completion syntax (`value:description`).",
+    "R5": "Modify `FishComplete.format_completion` in `src/click/shell_completion.per` / `src/click/shell_completion.py` to output completion items with descriptions formatted using Fish completion syntax (`value\tdescription`).",
+    "R6": "Ensure `PowerShellComplete.format_completion` handles completion items with descriptions or standard text representation cleanly without crashing or dropping candidate items.",
+    "R7": "Maintain full backwards compatibility for custom `shell_complete` functions or third-party `ParamType` implementations that return plain strings instead of `CompletionItem` instances.",
+    "R8": "Preserve all existing public signatures and behaviors for `ShellComplete`, `get_completions`, and source generation scripts across all supported shells."
   },
   "edge_cases": [
-    "Child context with `help_theme=None` inherits `help_theme` from parent context.",
-    "When `color=False` or `color` is disabled on `HelpFormatter`, all theme styles are bypassed and text is rendered without ANSI codes.",
-    "When a field in `HelpTheme` is `None`, that specific help component is rendered without any added color or style.",
-    "When `HelpTheme` field is a dict containing multiple click.style kwargs like `{'fg': 'red', 'bold': True}`, all kwargs are correctly passed to `click.style`."
+    "CompletionItem initialized with empty string or special characters (colons, tabs, newlines) in value or description across Zsh and Fish formatters.",
+    "Mixed return types from custom `shell_complete` callables where some items are plain strings and others are `CompletionItem` instances with or without descriptions.",
+    "Choice type completions automatically generating rich descriptions (e.g. choice metadata or fallback text) or accepting explicit item configurations.",
+    "Shell completion invocation where no candidates match the current prefix, resulting in empty output formats without syntax errors."
   ],
-  "error_messages": [
-    "Theme style attribute '{field_name}' must be a str, dict, or None, got {type_name}."
-  ],
-  "subsystem_key": "formatting"
+  "error_messages": [],
+  "subsystem_key": "shell_completion"
 }

@@ -1,0 +1,36 @@
+{
+  "task_id": "task_ideated_4",
+  "slug": "declarative_parameter_type_coercion_pipeline",
+  "title": "Declarative Parameter Type Coercion Pipeline and Custom Validators",
+  "subsystem": "click.types",
+  "change_type": "declarative_validation",
+  "target_files": [
+    "src/click/types.py",
+    "src/click/core.py"
+  ],
+  "public_names": [
+    "ParamType.add_validator",
+    "CoercionPipeline"
+  ],
+  "requirements": {
+    "R1": "Introduce a `CoercionPipeline` class (or internal equivalent structure) in `click.types` that stores and executes an ordered sequence of validator and transformer callables.",
+    "R2": "Add `ParamType.add_validator(self, validator: t.Callable[[t.Any, t.Optional[Parameter], t.Optional[Context]], t.Any]) -> ParamType` method supporting method chaining, appending the callable to the parameter type's coercion pipeline.",
+    "R3": "Update `ParamType.convert(self, value: t.Any, param: t.Optional[Parameter], ctx: t.Optional[Context]) -> t.Any` to automatically run all added validators/transformers in registration order after the base type conversion completes.",
+    "R4": "Support callables taking either `(value)` or `(value, param, ctx)` or `(value, param)` via signature inspection or flexible adapter handling during pipeline execution.",
+    "R5": "Ensure validators can raise `BadParameter` or standard `ValueError` / `TypeError`, with `ValueError` and `TypeError` automatically caught and wrapped as `BadParameter` during parameter conversion.",
+    "R6": "Preserve pipeline state and chainability across inherited parameter types (e.g. `IntRange`, `Choice`, `Path`) without interfering with their standard validation logic.",
+    "R7": "Ensure `ParamType` cloning or copying operations properly duplicate or retain the attached coercion pipeline callables.",
+    "R8": "Maintain 100% backwards compatibility with existing `ParamType` subclasses that do not use `add_validator()`."
+  },
+  "edge_cases": [
+    "Calling `add_validator` multiple times builds a sequential pipeline where output of step N becomes input of step N+1.",
+    "A validator callable returns a transformed value (transformer) which is then passed to subsequent validators in the pipeline.",
+    "Raising `BadParameter` directly inside a custom validator passes the message and parameter context through unmodified.",
+    "Raising `ValueError` or `TypeError` inside a custom validator is caught and converted into a `BadParameter` exception.",
+    "Using `add_validator` on custom parameter types or composite parameter types (`Tuple`, `Choice`) without breaking their internal arity or choice-checking logic."
+  ],
+  "error_messages": [
+    "Invalid value for {param}: {message}"
+  ],
+  "subsystem_key": "types"
+}

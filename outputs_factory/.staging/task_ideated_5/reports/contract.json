@@ -1,0 +1,34 @@
+{
+  "task_id": "task_ideated_5",
+  "slug": "enhanced_shell_completion_item_annotation",
+  "title": "Enhanced Shell Completion Item Annotation and Descriptions",
+  "subsystem": "click.shell_completion",
+  "change_type": "shell_completion",
+  "target_files": [
+    "src/click/shell_completion.py",
+    "src/click/types.py",
+    "src/click/core.py"
+  ],
+  "public_names": [
+    "CompletionItem.description",
+    "ParamType.shell_complete"
+  ],
+  "requirements": {
+    "R1": "Extend `CompletionItem` dataclass or class in `src/click/shell_completion.py` to accept an optional string `description` parameter, defaulting to `None`, storing it as an attribute on the instance.",
+    "R2": "Update `ParamType.shell_complete` in `src/click/types.py` and built-in parameter types like `Choice.shell_complete` to support passing and returning `CompletionItem` instances equipped with optional `description` attributes.",
+    "R3": "Modify `BashComplete.format_completion` in `src/click/shell_completion.py` to correctly format completion items containing descriptions according to standard Bash completion expectations (or value-only fallback when unsupported/unneeded).",
+    "R4": "Modify `ZshComplete.format_completion` in `src/click/shell_completion.py` to output completion items with descriptions formatted using Zsh colon-separated or descriptive completion syntax (`value:description`).",
+    "R5": "Modify `FishComplete.format_completion` in `src/click/shell_completion.per` / `src/click/shell_completion.py` to output completion items with descriptions formatted using Fish completion syntax (`value\tdescription`).",
+    "R6": "Ensure `PowerShellComplete.format_completion` handles completion items with descriptions or standard text representation cleanly without crashing or dropping candidate items.",
+    "R7": "Maintain full backwards compatibility for custom `shell_complete` functions or third-party `ParamType` implementations that return plain strings instead of `CompletionItem` instances.",
+    "R8": "Preserve all existing public signatures and behaviors for `ShellComplete`, `get_completions`, and source generation scripts across all supported shells."
+  },
+  "edge_cases": [
+    "CompletionItem initialized with empty string or special characters (colons, tabs, newlines) in value or description across Zsh and Fish formatters.",
+    "Mixed return types from custom `shell_complete` callables where some items are plain strings and others are `CompletionItem` instances with or without descriptions.",
+    "Choice type completions automatically generating rich descriptions (e.g. choice metadata or fallback text) or accepting explicit item configurations.",
+    "Shell completion invocation where no candidates match the current prefix, resulting in empty output formats without syntax errors."
+  ],
+  "error_messages": [],
+  "subsystem_key": "shell_completion"
+}

@@ -1,0 +1,26 @@
+{
+  "tool": "mutmut==3.10.0",
+  "task_id": "task_5",
+  "target": "click.testing.Result.json (src/click/testing.py)",
+  "run_rc": 1,
+  "mutants_checked": 0,
+  "killed": 0,
+  "survived": 0,
+  "kill_pct": "0.0%",
+  "mutants": [
+    "click.testing.x\u01c1Result\u01c1json__mutmut_1: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_2: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_3: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_4: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_5: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_6: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_7: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_8: not checked",
+    "click.testing.x\u01c1Result\u01c1json__mutmut_9: not checked"
+  ],
+  "specforge_g4_comparison": "100.0%",
+  "agreement": false,
+  "mutants_generated": 9,
+  "specforge_mutants_generated": 10,
+  "note": "Installed mutmut==3.10.0 in an isolated /tmp venv and targeted click.testing.Result.json. mutmut generated 9 mutants (closely matching SpecForge's 10 patch-scoped mutants), but exited rc=1 during stats collection because Click's pyproject.toml sets filterwarnings=['error'] which rejects mutmut's internal pytest runner flags/warnings. Recorded honestly without altering Click's pyproject.toml."
+}

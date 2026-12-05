@@ -1,0 +1,46 @@
+{
+  "task_id": "task_5_amplified",
+  "slug": "testing_result_json",
+  "title": "CliRunner Result.json() and ndjson() Multi-File Utility Suite",
+  "subsystem": "Testing Utilities & Core Output (click.testing, click.utils)",
+  "subsystem_key": "testing",
+  "change_type": "testing_helper_api",
+  "target_files": [
+    "src/click/testing.py",
+    "src/click/utils.py"
+  ],
+  "public_names": [
+    "json",
+    "ndjson",
+    "invoke_json",
+    "click.testing.Result",
+    "click.testing.Result.json",
+    "click.testing.Result.ndjson",
+    "click.testing.CliRunner.invoke_json"
+  ],
+  "requirements": {
+    "R1": "click.testing.Result defines a method json(self, *, strict: bool = True, **kwargs: t.Any) -> t.Any that decodes JSON strictly from self.stdout using runner.charset, raising ValueError if empty or whitespace-only.",
+    "R2": "Result.ndjson(self, **kwargs: t.Any) -> t.Generator[t.Any, None, None] (or list) parses self.stdout line-by-line as newline-delimited JSON streams, leveraging click.utils stream-buffering patterns.",
+    "R3": "CliRunner.invoke_json(self, cli: t.Union[BaseCommand, t.Callable[..., t.Any]], args: t.Optional[t.Union[str, t.Iterable[str]]] = None, *, expected_exit_code: int = 0, **invoke_kwargs: t.Any) -> Result invokes the CLI, asserts self.exit_code == expected_exit_code (raising AssertionError or RuntimeError with diagnostic details if mismatch), preserves stderr isolation, and returns the Result instance.",
+    "R4": "Result.json() and Result.ndjson() strictly isolate self.stdout from self.stderr (never mixed output), ensuring click.echo(..., err=True) logs do not interfere with decoding.",
+    "R5": "Supports all standard top-level JSON types (object, array, string, number, boolean, null) and forwards **kwargs directly to json.loads or equivalent parsers.",
+    "R6": "When self.stdout is empty or whitespace-only (not self.stdout.strip()), Result.json() raises ValueError(\"Cannot decode JSON from empty stdout.\").",
+    "R7": "When self.stdout is non-empty and contains malformed JSON, json.JSONDecodeError is propagated unmodified.",
+    "R8": "Result.json() decodes self.stdout even when self.exit_code != 0, supporting CLI commands that emit structured error payloads on failure.",
+    "R9": "Decodes non-ASCII UTF-8 characters via self.stdout using self.runner.charset across both Result.json() and Result.ndjson().",
+    "R10": "CliRunner.invoke_json integrates cleanly with runner.charset and Result methods to allow chained assertions on exit code and parsed payloads."
+  },
+  "edge_cases": [
+    "stdout='' or stdout='  \\n\\t ' raises ValueError('Cannot decode JSON from empty stdout.')",
+    "stdout='null' returns None (must NOT be confused with empty stdout)",
+    "stdout='false' returns False and stdout='0' returns 0",
+    "stderr='warning: something\\n' alongside stdout='{\"ok\": true}\\n' returns {'ok': True}",
+    "exit_code=1 with stdout='{\"error\": \"bad\"}' returns {'error': 'bad'}",
+    "invoke_json with unexpected exit code raises assertion error containing exit_code and output details",
+    "ndjson with multiple valid JSON lines returns all parsed objects sequentially"
+  ],
+  "error_messages": [
+    "Cannot decode JSON from empty stdout."
+  ],
+  "amplification_summary": "Amplified Result.json() into a multi-file utility suite by adding Result.ndjson() and CliRunner.invoke_json() that coordinate between click.testing and click.utils to enforce exit codes, isolate stderr, and stream line-delimited JSON."
+}

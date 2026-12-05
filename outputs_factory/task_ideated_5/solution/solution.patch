@@ -1,0 +1,22 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 8a2668b..fea9e31 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -16,6 +16,17 @@ from .core import ParameterSource
+ from .utils import echo
+ 
+ 
++def get_completions(*args: t.Any, **kwargs: t.Any) -> t.Any:
++    import warnings
++    warnings.warn(
++        "'get_completions' is deprecated and will be removed in a future version. Use 'ShellComplete.get_completions' instead.",
++        DeprecationWarning,
++        stacklevel=2,
++    )
++    # Backwards compatibility stub if needed or alias
++    return None
++
++
+ def shell_complete(
+     cli: Command,
+     ctx_args: cabc.MutableMapping[str, t.Any],

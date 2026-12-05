@@ -27,42 +27,38 @@
         }
       },
       "after": {
-        "round": 1,
+        "round": 2,
         "packaged": true,
-        "gauntlet_pass": false,
-        "amplification_summary": "Amplified Result.json() into a multi-file utility suite by adding Result.ndjson() and CliRunner.invoke_json() that coordinate between click.testing and click.utils to enforce exit codes, isolate stderr, and stream line-delimited JSON.",
-        "target_files": [
-          "src/click/testing.py",
-          "src/click/utils.py"
-        ],
-        "G7": {
-          "overall_pass_at_1": 0.8333,
-          "tier": "Medium",
-          "by_model": {
-            "gemini-3.5-flash-lite": {
-              "passed": 2,
-              "k": 3,
-              "pass_at_1": 0.6667
-            },
-            "gemini-3.5-flash": {
-              "passed": 3,
-              "k": 3,
-              "pass_at_1": 1.0
-            }
-          }
-        },
+        "gauntlet_pass": true,
         "gauntlet_gates": {
           "G0": true,
           "G1": true,
           "G2": true,
           "G2b": true,
-          "G2c": false,
+          "G2c": true,
           "G3": true,
-          "G4": false,
+          "G4": true,
           "G5": true,
           "G6": true
         },
-        "added_lines": 30
+        "g4_kill_pct": "95.2%",
+        "added_lines": 30,
+        "G7": {
+          "overall_pass_at_1": 0.8333,
+          "tier": "Medium",
+          "by_model": {
+            "gemini-3.5-flash-lite": {
+              "passed": 3,
+              "k": 3,
+              "pass_at_1": 1.0
+            },
+            "gemini-3.5-flash": {
+              "passed": 2,
+              "k": 3,
+              "pass_at_1": 0.6667
+            }
+          }
+        }
       },
       "amplification": {
         "source_task": "task_5",

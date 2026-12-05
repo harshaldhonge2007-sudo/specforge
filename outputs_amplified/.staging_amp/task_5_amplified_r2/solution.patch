@@ -1,0 +1,48 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index cc123d4..64e7ebf 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -309,6 +309,21 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def json(self, *, strict: bool = True, **kwargs: t.Any) -> t.Any:
++        """Parse self.stdout as JSON, raising ValueError if empty or whitespace-only."""
++        content = self.stdout
++        if not content or not content.strip():
++            raise ValueError("Cannot decode JSON from empty stdout.")
++        import json
++        return json.loads(content, **kwargs)
++
++    def ndjson(self, **kwargs: t.Any) -> t.Generator[t.Any, None, None]:
++        """Parse self.stdout line-by-line as newline-delimited JSON streams."""
++        import json
++        for line in self.stdout.splitlines():
++            if line.strip():
++                yield json.loads(line, **kwargs)
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"
+@@ -379,6 +394,21 @@ class CliRunner:
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
+ 
++    def invoke_json(self,
++                    cli: t.Union[BaseCommand, t.Callable[..., t.Any]],
++                    args: t.Optional[t.Union[str, t.Iterable[str]]] = None,
++                    *,
++                    expected_exit_code: int = 0,
++                    **invoke_kwargs: t.Any) -> Result:
++        """Invoke CLI, assert exit_code == expected_exit_code, isolate stderr, and return Result."""
++        result = self.invoke(cli, args, **invoke_kwargs)
++        if result.exit_code != expected_exit_code:
++            raise AssertionError(
++                f"Expected exit code {expected_exit_code}, got {result.exit_code}.\n"
++                f"Stdout:\n{result.stdout}\nStderr:\n{result.stderr}"
++            )
++        return result
++
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+         for it.  The default is the `name` attribute or ``"root"`` if not

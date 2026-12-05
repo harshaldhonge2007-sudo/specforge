@@ -1,37 +1,37 @@
 {
   "task_id": "task_ideated_2",
-  "slug": "param_type_auto_discovery_via_type_hint_inspection",
-  "title": "ParamType Auto-Discovery via Type Hint Inspection",
-  "subsystem": "types",
-  "change_type": "cross_module_integration",
+  "slug": "clirunner_isolated_subprocess_stream_multiplexing",
+  "title": "CliRunner Isolated Subprocess and Stdio Stream Multiplexing",
+  "subsystem": "click.testing",
+  "change_type": "testing_utilities",
   "target_files": [
-    "src/click/types.py",
-    "src/click/core.py"
+    "src/click/testing.py"
   ],
   "public_names": [
-    "convert_type",
-    "ParamType"
+    "CliRunner.invoke_async",
+    "StreamMixer.multiplex"
   ],
   "requirements": {
-    "R1": "Expand `convert_type(ml_type: t.Any) -> ParamType` in `src/click/types.py` to inspect Python standard library types and map them to appropriate Click `ParamType` instances: `pathlib.Path` -> `click.Path`, `uuid.UUID` -> `click.UUID`, `decimal.Decimal` -> `click.FLOAT` or custom decimal handler, `ipaddress.IPv4Address` / `ipaddress.IPv6Address` / `ipaddress.ip_address` -> dedicated IP ParamType.",
-    "R2": "Ensure `convert_type` supports container annotations such as `list[T]`, `tuple[T, ...]`, and `set[T]` by inspecting inner types and wrapping or returning appropriate composite/multiple ParamTypes.",
-    "R3": "Update `Parameter.__init__` in `src/click/core.py` (and relevant subclasses like `Option` and `Argument`) to check if the `type` parameter is omitted or set to a Python type annotation when no explicit `ParamType` instance is passed, invoking `convert_type()` automatically.",
-    "R4": "Handle Optional and Union type hints (e.g., `int | None`, `t.Optional[pathlib.Path]`, `Union[str, pathlib.Path]`) gracefully during type inspection in `convert_type`, extracting the non-None or primary type when unambiguous.",
-    "R5": "Maintain full backward compatibility for existing `ParamType` instances passed directly to `type=` keyword arguments on options and arguments without triggering redundant conversion.",
-    "R6": "Support type annotation inspection for function parameters and decorators where click infers options/arguments from callback signatures or standard type hints.",
-    "R7": "Ensure correct handling of `bool` annotations, mapping them to `BoolParamType` automatically unless explicit overrides are specified.",
-    "R8": "Expose any newly introduced helper ParamTypes or mapping registries cleanly within `src/click/types.py` while preserving existing public API stability."
+    "R1": "Implement `StreamMixer.multiplex(stdout, stderr, callback=None)` to accept raw or wrapped byte/text output streams and interleave them in real time into a unified stream sequence.",
+    "R2": "Implement `CliRunner.invoke_async(cli, args=None, input=None, env=None, catch_exceptions=True, color=False, **extra)` to execute CLI commands asynchronously or under stream-multiplexed conditions returning an awaitable or handle exposing live streams.",
+    "R3": "Ensure `CliRunner.invoke_async` handles isolated subprocess execution contexts correctly when combined with stream multiplexing, preserving exit codes and exception propagation.",
+    "R4": "Integrate `StreamMixer` into `Result` so that multiplexed interleaved streams are accessible via specialized result attributes or standard output accessors.",
+    "R5": "Support custom callback functions within `StreamMixer.multiplex` that receive chunk-level stream events indicating whether data originated from stdout or stderr.",
+    "R6": "Preserve backward compatibility with existing synchronous `CliRunner.invoke` invocations while routing shared helper utilities through the updated stream architecture.",
+    "R7": "Handle stream buffer flushing correctly during high-throughput asynchronous writes to prevent deadlocks or race conditions in isolated subprocesses.",
+    "R8": "Ensure thread-safety and proper cleanup of file descriptors and temporary pipes when `invoke_async` or `StreamMixer.multiplex` terminates."
   },
   "edge_cases": [
-    "Passing an already instantiated `ParamType` object to `convert_type` returns the object unchanged.",
-    "Passing `None` or `t.Any` to `convert_type` returns `None` or an unprocessed fallback type.",
-    "Handling complex nested Unions or unresolvable Any/TypeVar annotations without raising internal TypeErrors.",
-    "Type hints containing multiple non-None types in a Union (e.g., `int | str`) should fall back or raise a descriptive configuration error if ambiguous.",
-    "Path-like types versus raw strings: `pathlib.Path` must resolve specifically to `click.Path` with appropriate defaults."
+    "Invoking a command with empty stdout and stderr streams simultaneously.",
+    "Passing non-blocking file descriptors or custom stream objects lacking standard `fileno()` support to `StreamMixer.multiplex`.",
+    "Handling exceptions raised inside user-supplied multiplex callback functions without corrupting underlying process streams.",
+    "Concurrent reading and writing on closed or half-closed pipes during sudden process termination.",
+    "Mixing text and binary streams concurrently without raising codec or decode errors."
   ],
   "error_messages": [
-    "TypeError: Could not automatically determine Click ParamType for type hint {type_hint!r}.",
-    "ValueError: Ambiguous type annotation {type_hint!r} contains multiple conflicting types."
+    "StreamMixer multiplex error: invalid stream type provided",
+    "CliRunner invoke_async failed: subprocess stream capture timeout",
+    "StreamMixer callback raised an unhandled exception during multiplexing"
   ],
-  "subsystem_key": "types"
+  "subsystem_key": "testing"
 }

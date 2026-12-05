@@ -10,8 +10,8 @@
     "solver_b": {
       "model": "gemini-3.5-flash",
       "applied": true,
-      "reward": 1.0,
-      "classification": "pass"
+      "reward": 0.0,
+      "classification": "solver_error"
     }
   },
   "shared_f2p_failures": [],

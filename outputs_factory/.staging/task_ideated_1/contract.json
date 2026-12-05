@@ -1,33 +1,34 @@
 {
   "task_id": "task_ideated_1",
-  "slug": "interactive_prompt_auto_completion_via_termui_integration",
-  "title": "Interactive Prompt Auto-Completion via Termui Integration",
-  "subsystem": "termui",
-  "change_type": "interactive_prompt",
+  "slug": "json_schema_generation_from_command_hierarchies",
+  "title": "JSON Schema Generation from Command Hierarchies",
+  "subsystem": "click.core",
+  "change_type": "cross_module_integration",
   "target_files": [
-    "src/click/termui.py",
-    "src/click/shell_completion.py"
+    "src/click/core.py",
+    "src/click/types.py"
   ],
   "public_names": [
-    "prompt",
-    "ParamType.shell_complete"
+    "Command.to_json_schema",
+    "Group.to_json_schema"
   ],
   "requirements": {
-    "R1": "When click.prompt() is invoked with a type parameter that implements shell_complete (such as Choice or Path), pressing the Tab key during input reading must trigger auto-completion using the type's shell_complete method.",
-    "R2": "The shell_complete function called from click.prompt() must receive a synthetic Context instance, a dummy Parameter instance representing the prompt, and the current partial input string entered by the user.",
-    "R3": "If multiple completion items are returned by shell_complete, pressing Tab repeatedly or displaying matches must list the possible completions cleanly in the terminal without breaking the active prompt line input stream.",
-    "R4": "Path and Choice types must correctly expose their standard shell completion items (filesystem paths and valid choice strings respectively) when invoked via prompt() tab-completion.",
-    "R5": "If click.prompt() has hide_input=True enabled, shell completion must be completely disabled to prevent leakage of sensitive input or autocomplete matches.",
-    "R6": "When no type is specified or the type does not implement shell_complete, pressing Tab must fall back to standard literal tab character insertion or do nothing, preserving backward compatibility.",
-    "R7": "Completion matches matching the current input prefix must be filtered and presented dynamically using standard termui terminal manipulation primitives.",
-    "R8": "Any exceptions raised within shell_complete during an interactive prompt session must be caught and suppressed to prevent crashing the interactive terminal prompt."
+    "R1": "Implement Command.to_json_schema(self, ctx: typing.Optional[Context] = None) -> dict which builds upon Command.to_info_dict() to return a valid JSON Schema draft-7 compliant dictionary representing the command, its parameters (options and arguments), types, constraints, descriptions, and metadata.",
+    "R2": "Implement Group.to_json_schema(self, ctx: typing.Optional[Context] = None) -> dict extending Command.to_json_schema() to recursively include subcommands under a subcommands property or definitions mapping, detailing nested command hierarchies for LLM agents, GUI builders, and CLI doc generators.",
+    "R3": "Map Click parameter types and constraints from Parameter.to_info_dict() and ParamType.to_info_dict() into JSON Schema primitive types (string, integer, number, boolean, array, object) with appropriate formatting, minimum/maximum values, choices, and required fields.",
+    "R4": "Options with multiple=True or nargs != 1 must map to JSON Schema array types with items definitions matching the underlying element type, while flag options map to boolean types.",
+    "R5": "Arguments with nargs == -1 (unbounded) or nargs > 1 must map to JSON Schema array types with appropriate minItems or maxItems constraints derived from argument definitions.",
+    "R6": "Handle missing or optional contexts gracefully by instantiating a temporary Context via make_context or fallback behavior when ctx is None during schema generation.",
+    "R7": "Ensure all public methods and added schema properties conform strictly to JSON Schema specifications without introducing external non-standard schema libraries.",
+    "R8": "Preserve all existing behavior of to_info_dict() across Command, Group, Parameter, Option, Argument, and ParamType without breaking upstream introspection expectations."
   },
   "edge_cases": [
-    "Prompt invoked with hide_input=True ignores Tab keypresses completely and does not invoke shell_complete.",
-    "Prompt invoked with a type having no shell_complete method attributes inserts literal tab characters safely.",
-    "Empty user input string triggers completion returning all available type choices or root directory paths.",
-    "No matching completions found leaves the current input buffer intact and sounds terminal bell or displays indicator if supported."
+    "Generating schema for a Group with no subcommands returns an empty subcommands mapping or omits the property cleanly.",
+    "Generating schema for a command with custom ParamType whose to_info_dict lacks explicit type mapping falls back gracefully to string schema type.",
+    "Handling mutually exclusive or complex option constraints without crashing schema generation.",
+    "Generating schema when invoked with an explicit Context object versus when ctx is None.",
+    "Commands containing cyclic references or duplicate subcommand names across nested groups are handled cleanly without infinite recursion."
   ],
   "error_messages": [],
-  "subsystem_key": "termui"
+  "subsystem_key": "core"
 }

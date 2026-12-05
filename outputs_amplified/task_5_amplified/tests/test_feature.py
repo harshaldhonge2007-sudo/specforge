@@ -1,4 +1,5 @@
 import pytest
+import click  # Rk
 
 
 def test_result_json_valid():  # R1, R5, R10
@@ -117,3 +118,44 @@ def test_invoke_json_mismatch_raises_error():  # R3
     runner = click.testing.CliRunner()
     with pytest.raises((AssertionError, RuntimeError)):
         runner.invoke_json(cli, expected_exit_code=1)
+
+
+def test_result_json_strict_mutant_killer():  # R1
+    import click.testing
+
+    runner = click.testing.CliRunner()
+    result = runner.invoke(click.Command("c", callback=lambda: click.echo('{"key": 1}')))
+    # parse_float/parse_int can be passed via kwargs to ensure kwargs reach json.loads
+    assert result.json(parse_float=float) == {"key": 1}
+
+
+def test_result_json_loads_kwargs_killer():  # R5
+    import click.testing
+
+    runner = click.testing.CliRunner()
+    result = runner.invoke(click.Command("c", callback=lambda: click.echo('{"val": 1.1}')))
+    # If kwargs are dropped, parse_float won't be respected
+    parsed = result.json(parse_float=str)
+    assert parsed["val"] == "1.1"
+
+
+def test_result_ndjson_line_strip_and_kwargs_killer():  # R2, R5
+    import click.testing
+
+    runner = click.testing.CliRunner()
+    result = runner.invoke(click.Command("c", callback=lambda: click.echo("   \n{\"a\": 1.2}\n   ")))
+    items = list(result.ndjson(parse_float=str))
+    assert items == [{"a": "1.2"}]
+
+
+def test_cli_runner_default_expected_exit_code_zero():  # R3, R10
+    import click.testing
+
+    @click.command()
+    def cli():
+        click.echo('{"ok": true}')
+
+    runner = click.testing.CliRunner()
+    # Calling invoke_json without expected_exit_code must default to 0 and pass successfully
+    res = runner.invoke_json(cli)
+    assert res.json() == {"ok": True}

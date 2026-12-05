@@ -2,10 +2,10 @@
   "gate": "G4",
   "killed_counted_only_by_f2p": true,
   "mutants_total": 21,
-  "killed": 15,
-  "survived": 6,
-  "kill_rate": 0.7143,
-  "kill_pct": "71.4%",
+  "killed": 20,
+  "survived": 1,
+  "kill_rate": 0.9524,
+  "kill_pct": "95.2%",
   "threshold": 0.85,
   "survivors": [
     {
@@ -15,56 +15,6 @@
       "operator": "default_true_to_false",
       "original": "def json(self, *, strict: bool = True, **kwargs: t.Any) -> t.Any:",
       "mutated": "def json(self, *, strict: bool = False, **kwargs: t.Any) -> t.Any:",
-      "status": "survived",
-      "killer_test": null
-    },
-    {
-      "id": "M11",
-      "file": "src/click/testing.py",
-      "line": 318,
-      "operator": "drop_kwargs",
-      "original": "return json.loads(content, **kwargs)",
-      "mutated": "return json.loads(content)",
-      "status": "survived",
-      "killer_test": null
-    },
-    {
-      "id": "M14",
-      "file": "src/click/testing.py",
-      "line": 324,
-      "operator": "drop_strip",
-      "original": "if line.strip():",
-      "mutated": "if line:",
-      "status": "survived",
-      "killer_test": null
-    },
-    {
-      "id": "M15",
-      "file": "src/click/testing.py",
-      "line": 325,
-      "operator": "drop_kwargs",
-      "original": "yield json.loads(line, **kwargs)",
-      "mutated": "yield json.loads(line)",
-      "status": "survived",
-      "killer_test": null
-    },
-    {
-      "id": "M17",
-      "file": "src/click/testing.py",
-      "line": 401,
-      "operator": "zero_to_one",
-      "original": "expected_exit_code: int = 0,",
-      "mutated": "expected_exit_code: int = 1,",
-      "status": "survived",
-      "killer_test": null
-    },
-    {
-      "id": "M18",
-      "file": "src/click/testing.py",
-      "line": 401,
-      "operator": "default_zero_to_one",
-      "original": "expected_exit_code: int = 0,",
-      "mutated": "expected_exit_code: int = 1,",
       "status": "survived",
       "killer_test": null
     }
@@ -88,7 +38,7 @@
       "original": "content = self.stdout",
       "mutated": "content = self.stderr",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M03",
@@ -98,7 +48,7 @@
       "original": "if not content or not content.strip():",
       "mutated": "if not content and not content.strip():",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M04",
@@ -108,7 +58,7 @@
       "original": "if not content or not content.strip():",
       "mutated": "if content or not content.strip():",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M05",
@@ -118,7 +68,7 @@
       "original": "if not content or not content.strip():",
       "mutated": "if not content or bool(content.strip()):",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M06",
@@ -128,7 +78,7 @@
       "original": "if not content or not content.strip():",
       "mutated": "if not content or not content:",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M07",
@@ -138,7 +88,7 @@
       "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
       "mutated": "raise TypeError(\"Cannot decode JSON from empty stdout.\")",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M08",
@@ -148,7 +98,7 @@
       "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
       "mutated": "pass",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M09",
@@ -158,7 +108,7 @@
       "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
       "mutated": "raise ValueError(\"mutated_error\")",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M10",
@@ -168,7 +118,7 @@
       "original": "return json.loads(content, **kwargs)",
       "mutated": "pass",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M11",
@@ -177,8 +127,8 @@
       "operator": "drop_kwargs",
       "original": "return json.loads(content, **kwargs)",
       "mutated": "return json.loads(content)",
-      "status": "survived",
-      "killer_test": null
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M12",
@@ -188,7 +138,7 @@
       "original": "return json.loads(content, **kwargs)",
       "mutated": "return None",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M13",
@@ -198,7 +148,7 @@
       "original": "for line in self.stdout.splitlines():",
       "mutated": "for line in self.stderr.splitlines():",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M14",
@@ -207,8 +157,8 @@
       "operator": "drop_strip",
       "original": "if line.strip():",
       "mutated": "if line:",
-      "status": "survived",
-      "killer_test": null
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M15",
@@ -217,8 +167,8 @@
       "operator": "drop_kwargs",
       "original": "yield json.loads(line, **kwargs)",
       "mutated": "yield json.loads(line)",
-      "status": "survived",
-      "killer_test": null
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M16",
@@ -228,7 +178,7 @@
       "original": "args: t.Optional[t.Union[str, t.Iterable[str]]] = None,",
       "mutated": "args: t.Optional[t.Union[str, t.Iterable[str]]] = \"__mut__\",",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M17",
@@ -237,8 +187,8 @@
       "operator": "zero_to_one",
       "original": "expected_exit_code: int = 0,",
       "mutated": "expected_exit_code: int = 1,",
-      "status": "survived",
-      "killer_test": null
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M18",
@@ -247,8 +197,8 @@
       "operator": "default_zero_to_one",
       "original": "expected_exit_code: int = 0,",
       "mutated": "expected_exit_code: int = 1,",
-      "status": "survived",
-      "killer_test": null
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M19",
@@ -258,7 +208,7 @@
       "original": "if result.exit_code != expected_exit_code:",
       "mutated": "if result.exit_code == expected_exit_code:",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M20",
@@ -268,7 +218,7 @@
       "original": "return result",
       "mutated": "pass",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     },
     {
       "id": "M21",
@@ -278,8 +228,8 @@
       "original": "return result",
       "mutated": "return None",
       "status": "killed",
-      "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+      "killer_test": "tests/test_feature.py::test_cli_runner_default_expected_exit_code_zero"
     }
   ],
-  "pass": false
+  "pass": true
 }

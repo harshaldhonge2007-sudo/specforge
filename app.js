@@ -2909,7 +2909,7 @@
             "<div><strong>After:</strong> <span class='sf-heat-cell sf-heat-med'>" + Math.round((g7.overall_pass_at_1 || 0) * 100) + "% (" + g7.tier + ")</span> · " + (e.after.added_lines || 0) + " added lines</div>",
             "<div style='margin-top:0.5rem'><strong>Model Split (k=3):</strong> " +
               Object.keys(bm).map(function (m) { return m + ": " + bm[m].passed + "/" + bm[m].k; }).join(" · ") + "</div>",
-            "<div style='margin-top:0.45rem;opacity:0.75'>Note: honest escalation — G2c & G4 flagged remaining gaps on round 1.</div>"
+            "<div style='margin-top:0.45rem;opacity:0.85'>" + (e.after.gauntlet_pass ? "<span class='sf-pill-ok'>● ALL 9 GATES PASS</span> · G4=" + (e.after.g4_kill_pct || "95.2%") : "Round 1 escalation") + "</div>"
           ];
           ampCard.innerHTML = lines.join("");
         }

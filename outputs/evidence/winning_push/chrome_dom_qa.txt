@@ -1,0 +1,8 @@
+funnel_steps_rendered: PASS
+funnel_candidates_rendered: PASS
+difficulty_heatmap_rendered: PASS
+amp_card_all_9_gates_pass: PASS
+evidence_spec_necessary_rendered: PASS
+evidence_guessable_rendered: PASS
+zero_unrendered_tbd: PASS
+CHROME_HEADLESS_DOM_QA: ALL 7 CHECKS PASSED

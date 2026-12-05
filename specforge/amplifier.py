@@ -137,12 +137,29 @@ def amplify_task(
             continue
         (stage_dir / "test_feature.py").write_text(test_txt)
 
-        # 4. Behavioral Instruction (explicitly avoiding implementation expressions for G2c!)
+        # 4. Behavioral Instruction (with automated G2c behavioral repair if needed)
         i_sys, i_usr = PR.instruction_prompt(contract)
         i_sys += " Describe behavior (inputs -> observable outputs) ONLY; NEVER write internal call expressions like `json.loads(self.stdout, **kwargs)` or `not self.stdout.strip()`."
         i_rec = client.complete(task_id=tid, stage=f"amp_r{rnd}_06_instruction", system_prompt=i_sys, user_prompt=i_usr, temperature=0.1)
         instr_txt = i_rec["response_text"].strip() + "\n"
         (stage_dir / "instruction.md").write_text(instr_txt)
+        (stage_dir / "reports").mkdir(exist_ok=True)
+        (stage_dir / "reports" / "contract.json").write_text(json.dumps(contract, indent=2) + "\n")
+        g2c_pre = G.g2c_behavioral_spec(stage_dir)
+        if not g2c_pre["pass"]:
+            rep_sys = (
+                "You are Stage 06b (G2c Behavioral-Spec Rewriter). Rewrite instruction.md strictly at the "
+                "behavioral level (inputs -> observable outputs). Preserve every public API signature, "
+                "parameter name, edge case, and verbatim error message, but remove ALL flagged internal "
+                "implementation expressions. Return ONLY the rewritten Markdown."
+            )
+            rep_usr = (
+                f"## Flagged Implementation Expressions (MUST REMOVE)\n{json.dumps(g2c_pre['flagged_implementation_spans'], indent=2)}\n\n"
+                f"## Original instruction.md\n{instr_txt}"
+            )
+            i_rec = client.complete(task_id=tid, stage=f"amp_r{rnd}_06b_g2c_repair", system_prompt=rep_sys, user_prompt=rep_usr, role="REPAIR", temperature=0.1)
+            instr_txt = i_rec["response_text"].strip() + "\n"
+            (stage_dir / "instruction.md").write_text(instr_txt)
 
         # 5. Package (with 1 repair attempt)
         models_used = sorted({c_rec["model"], s_rec["model"], t_rec["model"], i_rec["model"]})

@@ -1,39 +1,36 @@
 {
   "task_id": "task_ideated_4",
-  "slug": "error_diagnostics_fuzzy_suggestions",
-  "title": "Enhanced Error Diagnostics with Fuzzy Matching",
-  "subsystem": "click.exceptions",
-  "change_type": "error_diagnostics",
+  "slug": "declarative_parameter_type_coercion_pipeline",
+  "title": "Declarative Parameter Type Coercion Pipeline and Custom Validators",
+  "subsystem": "click.types",
+  "change_type": "declarative_validation",
   "target_files": [
-    "src/click/exceptions.py",
-    "src/click/core.py",
-    "src/click/parser.py"
+    "src/click/types.py",
+    "src/click/core.py"
   ],
   "public_names": [
-    "NoSuchOption.suggestion",
-    "BadParameter.suggestion"
+    "ParamType.add_validator",
+    "CoercionPipeline"
   ],
   "requirements": {
-    "R1": "Update `NoSuchOption.__init__` in `src/click/exceptions.py` to accept `option_name: str`, `message: str | None = None`, `possibilities: Sequence[str] | None = None`, and `ctx: Context | None = None`. Store `possibilities` as a tuple of strings (or empty tuple if None) on the instance attribute `self.possibilities`.",
-    "R2": "Implement `NoSuchOption.suggestion` read-only property returning `str | None`. It must use `difflib.get_close_matches(self.option_name, self.possibilities, n=1, cutoff=0.6)` to find the closest matching option string. Returns the candidate string if found, otherwise `None`.",
-    "R3": "Update `NoSuchOption.format_message()` to check `self.suggestion`. If `self.suggestion` is not `None`, append `\\n\\nDid you mean \"{self.suggestion}\"?` to the standard exception message `No such option: {self.option_name}` (or custom `self.message`).",
-    "R4": "Update `BadParameter.__init__` in `src/click/exceptions.py` to accept optional parameters `value: str | None = None` and `possibilities: Sequence[str] | None = None`. Store these as `self.value` and `self.possibilities` (converted to a tuple if provided, or empty tuple if None).",
-    "R5": "Implement `BadParameter.suggestion` read-only property returning `str | None`. If `self.value` is a string and `self.possibilities` is non-empty, use `difflib.get_close_matches(self.value, self.possibilities, n=1, cutoff=0.6)` to return the best match or `None` if no match meets the threshold.",
-    "R6": "Update `BadParameter.format_message()` to check `self.suggestion`. If `self.suggestion` is not `None`, append `\\n\\nDid you mean \"{self.suggestion}\"?` to the formatted parameter error message.",
-    "R7": "In `src/click/parser.py`, when `OptionParser` raises `NoSuchOption` during option parsing, pass all registered option strings (from `_long_opt` and `_short_opt`) as the `possibilities` argument.",
-    "R8": "In `src/click/types.py` (and `src/click/core.py`), when `Choice.convert` raises `BadParameter`, populate `value` with the user-provided input string and `possibilities` with `self.choices` so close choice misspellings generate fuzzy suggestions."
+    "R1": "Introduce a `CoercionPipeline` class (or internal equivalent structure) in `click.types` that stores and executes an ordered sequence of validator and transformer callables.",
+    "R2": "Add `ParamType.add_validator(self, validator: t.Callable[[t.Any, t.Optional[Parameter], t.Optional[Context]], t.Any]) -> ParamType` method supporting method chaining, appending the callable to the parameter type's coercion pipeline.",
+    "R3": "Update `ParamType.convert(self, value: t.Any, param: t.Optional[Parameter], ctx: t.Optional[Context]) -> t.Any` to automatically run all added validators/transformers in registration order after the base type conversion completes.",
+    "R4": "Support callables taking either `(value)` or `(value, param, ctx)` or `(value, param)` via signature inspection or flexible adapter handling during pipeline execution.",
+    "R5": "Ensure validators can raise `BadParameter` or standard `ValueError` / `TypeError`, with `ValueError` and `TypeError` automatically caught and wrapped as `BadParameter` during parameter conversion.",
+    "R6": "Preserve pipeline state and chainability across inherited parameter types (e.g. `IntRange`, `Choice`, `Path`) without interfering with their standard validation logic.",
+    "R7": "Ensure `ParamType` cloning or copying operations properly duplicate or retain the attached coercion pipeline callables.",
+    "R8": "Maintain 100% backwards compatibility with existing `ParamType` subclasses that do not use `add_validator()`."
   },
   "edge_cases": [
-    "No close match meets the 0.6 similarity threshold: `suggestion` returns `None` and message format remains unaugmented.",
-    "`possibilities` is `None` or an empty sequence: `suggestion` returns `None` without raising `TypeError` or `IndexError`.",
-    "`option_name` or `value` is `None`: `suggestion` property safely returns `None`.",
-    "Multiple close matches tie in similarity: `difflib.get_close_matches(..., n=1)` deterministically picks the single best match.",
-    "Custom message passed to `NoSuchOption` without `option_name` match: `suggestion` calculation strictly operates on `option_name` and `possibilities`."
+    "Calling `add_validator` multiple times builds a sequential pipeline where output of step N becomes input of step N+1.",
+    "A validator callable returns a transformed value (transformer) which is then passed to subsequent validators in the pipeline.",
+    "Raising `BadParameter` directly inside a custom validator passes the message and parameter context through unmodified.",
+    "Raising `ValueError` or `TypeError` inside a custom validator is caught and converted into a `BadParameter` exception.",
+    "Using `add_validator` on custom parameter types or composite parameter types (`Tuple`, `Choice`) without breaking their internal arity or choice-checking logic."
   ],
   "error_messages": [
-    "No such option: {option_name}",
-    "No such option: {option_name}\n\nDid you mean \"{suggestion}\"?",
-    "Invalid value for '{param_hint}': {message}\n\nDid you mean \"{suggestion}\"?"
+    "Invalid value for {param}: {message}"
   ],
-  "subsystem_key": "error_diagnostics"
+  "subsystem_key": "types"
 }

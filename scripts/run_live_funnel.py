@@ -162,12 +162,25 @@ def _forge_single_ideated_slot(
         i_rec = client.complete(task_id=tid, stage="06_instruction", system_prompt=i_sys, user_prompt=i_usr, temperature=0.1)
         instr_txt = i_rec["response_text"].strip() + "\n"
         (stage_dir / "instruction.md").write_text(instr_txt)
+        (stage_dir / "reports").mkdir(exist_ok=True)
+        (stage_dir / "reports" / "contract.json").write_text(json.dumps(contract, indent=2) + "\n")
+        g2c_pre = G.g2c_behavioral_spec(stage_dir)
+        if not g2c_pre["pass"]:
+            rep_sys = (
+                "You are Stage 06b (G2c Behavioral-Spec Rewriter). Rewrite instruction.md strictly at the "
+                "behavioral level (inputs -> observable outputs), removing ALL flagged implementation expressions "
+                "while preserving every public signature, parameter name, edge case, and exact error string."
+            )
+            rep_usr = f"## Flagged\n{json.dumps(g2c_pre['flagged_implementation_spans'], indent=2)}\n\n## Original\n{instr_txt}"
+            i_rec = client.complete(task_id=tid, stage="06b_g2c_repair", system_prompt=rep_sys, user_prompt=rep_usr, role="REPAIR", temperature=0.1)
+            instr_txt = i_rec["response_text"].strip() + "\n"
+            (stage_dir / "instruction.md").write_text(instr_txt)
     except Exception as exc:
         res["rejection_stage"] = "packaged"
         res["rejection_reason"] = f"Stage 06 instruction failed: {str(exc)[:180]}"
         return res
 
-    # Stage 07: Package (with 1 repair attempt if oracle fails F2P/P2P)
+    # Stage 07: Package (with 1 repair attempt — routes to test repair if non-F2P, else solution repair)
     task_out = out_root / tid
     models_used = sorted({c_rec["model"], s_rec["model"], t_rec["model"], i_rec["model"]})
     pkg_ok = False
@@ -181,30 +194,57 @@ def _forge_single_ideated_slot(
             last_pkg_err = str(exc)
             if attempt == 0:
                 res["repairs_attempted"] += 1
-                rep_sys = (
-                    "You are SpecForge Repair Agent. Fix the reference solution patch so all F2P and P2P tests pass. "
-                    "Emit ONLY valid JSON with key `edits` (list of {path, target, replacement} against base Click 8.5.0)."
-                )
-                rep_usr = (
-                    f"## Failure\n{last_pkg_err[-1500:]}\n\n"
-                    f"## Contract\n{json.dumps(contract, indent=2)}\n\n"
-                    f"## Base Source Excerpts\n{files_blob[:16000]}"
-                )
-                try:
-                    r_rec = client.complete(
-                        task_id=tid,
-                        stage="repair_07_solution",
-                        system_prompt=rep_sys,
-                        user_prompt=rep_usr,
-                        json_mode=True,
-                        temperature=0.1,
-                        role="REPAIR",
+                if "unexpectedly passed at unpatched base" in last_pkg_err:
+                    rep_sys = (
+                        "You are SpecForge Repair Agent. The listed tests unexpectedly PASSED on the unpatched "
+                        "Click 8.5.0 base (not F2P). Rewrite `test_feature.py` so EVERY test fails on unpatched "
+                        "base and passes only with the new feature. Keep `# Rk` tags and import `click` inside "
+                        "test bodies. Return ONLY Python code inside ```python."
                     )
-                    diff2, err2 = RLS._apply_edits_to_git_diff(repo_dir, base_commit, r_rec["response_text"])
-                    if not err2 and diff2.strip():
-                        (stage_dir / "solution.patch").write_text(diff2)
-                except Exception:
-                    break
+                    rep_usr = (
+                        f"## Non-F2P Error\n{last_pkg_err[-1200:]}\n\n"
+                        f"## Contract\n{json.dumps(contract, indent=2)}\n\n"
+                        f"## Current test_feature.py\n```python\n{(stage_dir / 'test_feature.py').read_text()}\n```"
+                    )
+                    try:
+                        r_rec = client.complete(
+                            task_id=tid,
+                            stage="repair_07_tests",
+                            system_prompt=rep_sys,
+                            user_prompt=rep_usr,
+                            temperature=0.1,
+                            role="REPAIR",
+                        )
+                        t2 = RLS._strip_fences(r_rec["response_text"], "python")
+                        compile(t2, "test_feature.py", "exec")
+                        (stage_dir / "test_feature.py").write_text(t2)
+                    except Exception:
+                        break
+                else:
+                    rep_sys = (
+                        "You are SpecForge Repair Agent. Fix the reference solution patch so all F2P and P2P tests pass. "
+                        "Emit ONLY valid JSON with key `edits` (list of {path, target, replacement} against base Click 8.5.0)."
+                    )
+                    rep_usr = (
+                        f"## Failure\n{last_pkg_err[-1500:]}\n\n"
+                        f"## Contract\n{json.dumps(contract, indent=2)}\n\n"
+                        f"## Base Source Excerpts\n{files_blob[:16000]}"
+                    )
+                    try:
+                        r_rec = client.complete(
+                            task_id=tid,
+                            stage="repair_07_solution",
+                            system_prompt=rep_sys,
+                            user_prompt=rep_usr,
+                            json_mode=True,
+                            temperature=0.1,
+                            role="REPAIR",
+                        )
+                        diff2, err2 = RLS._apply_edits_to_git_diff(repo_dir, base_commit, r_rec["response_text"])
+                        if not err2 and diff2.strip():
+                            (stage_dir / "solution.patch").write_text(diff2)
+                    except Exception:
+                        break
     if not pkg_ok:
         res["rejection_stage"] = "packaged"
         res["rejection_reason"] = f"Stage 07 packager failed: {last_pkg_err[:220]}"
@@ -262,6 +302,7 @@ def main() -> int:
     ap.add_argument("--out", default=str(ROOT / "outputs_factory"))
     ap.add_argument("--cassettes", default=str(ROOT / "cassettes_factory"))
     ap.add_argument("--replay", action="store_true")
+    ap.add_argument("--delay", type=float, default=3.0, help="Polite inter-slot delay (seconds) to avoid RPM throttling")
     args = ap.parse_args()
 
     L.load_dotenv_clean(ROOT)
@@ -298,7 +339,9 @@ def main() -> int:
     print(f"[funnel] Deterministic filter counts: {funnel['counts']}", flush=True)
 
     forge_results: list[dict[str, Any]] = []
-    for slot in selected:
+    for idx_s, slot in enumerate(selected):
+        if idx_s > 0 and not args.replay and args.delay > 0:
+            time.sleep(args.delay)
         print(f"\n[funnel] Forging {slot['task_id']}: {slot['title']} ({slot['subsystem_key']} x {slot['change_type']}) ...", flush=True)
         fr = _forge_single_ideated_slot(slot, mined, client, out_root, V.CLICK, COMMIT)
         forge_results.append(fr)
