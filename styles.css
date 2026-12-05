@@ -2189,3 +2189,177 @@ footer,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Winning-Push Views: Factory Funnel, Difficulty Ladder, Evidence Chain
+   ========================================================================== */
+.sf-badge {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.65rem;
+  border: 1px solid rgba(243, 241, 236, 0.16);
+  border-radius: 999px;
+  color: rgba(243, 241, 236, 0.75);
+}
+
+.sf-funnel-bars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.sf-funnel-step {
+  border: 1px solid rgba(243, 241, 236, 0.12);
+  background: rgba(20, 20, 22, 0.72);
+  padding: 0.75rem 0.85rem;
+  border-radius: 6px;
+}
+
+.sf-funnel-step .sf-step-num {
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #f3f1ec;
+  line-height: 1.1;
+}
+
+.sf-funnel-step .sf-step-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(243, 241, 236, 0.6);
+  margin-top: 0.25rem;
+}
+
+.sf-funnel-step .sf-step-bar {
+  height: 3px;
+  margin-top: 0.5rem;
+  background: rgba(243, 241, 236, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sf-funnel-step .sf-step-fill {
+  height: 100%;
+  background: var(--h2, #e8501a);
+}
+
+.sf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(243, 241, 236, 0.12);
+  border-radius: 6px;
+  background: rgba(16, 16, 18, 0.78);
+}
+
+.sf-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  text-align: left;
+}
+
+.sf-data-table th,
+.sf-data-table td {
+  padding: 0.62rem 0.8rem;
+  border-bottom: 1px solid rgba(243, 241, 236, 0.08);
+  vertical-align: top;
+}
+
+.sf-data-table th {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(243, 241, 236, 0.6);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.sf-diff-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .sf-diff-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sf-amp-card {
+  border: 1px solid rgba(232, 80, 26, 0.35);
+  background: rgba(24, 18, 16, 0.82);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.sf-amp-card h3 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--h2, #e8501a);
+  margin: 0 0 0.6rem;
+}
+
+.sf-heat-cell {
+  display: inline-block;
+  padding: 0.18rem 0.45rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.sf-heat-easy { background: rgba(68, 196, 124, 0.16); color: #8be8b1; }
+.sf-heat-med  { background: rgba(232, 160, 26, 0.22); color: #ffd07a; }
+.sf-heat-hard { background: rgba(232, 80, 26, 0.28); color: #ff9c78; }
+
+.sf-ev-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  font-size: 0.75rem;
+}
+
+.sf-ev-kpi {
+  border: 1px solid rgba(243, 241, 236, 0.12);
+  background: rgba(20, 20, 22, 0.72);
+  padding: 0.45rem 0.75rem;
+  border-radius: 6px;
+}
+
+.sf-ev-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.sf-ev-tab {
+  background: transparent;
+  color: rgba(243, 241, 236, 0.72);
+  border: 1px solid rgba(243, 241, 236, 0.18);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.sf-ev-tab.is-active,
+.sf-ev-tab:focus-visible {
+  border-color: var(--h2, #e8501a);
+  color: #f3f1ec;
+  background: rgba(232, 80, 26, 0.18);
+  outline: none;
+}
+
+.sf-pill-ok   { color: #8be8b1; }
+.sf-pill-warn { color: #ffd07a; }
+.sf-pill-rej  { color: #ff9c78; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-funnel-step, .sf-ev-tab { transition: none !important; }
+}

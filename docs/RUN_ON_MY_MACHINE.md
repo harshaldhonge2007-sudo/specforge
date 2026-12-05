@@ -33,3 +33,12 @@ gh release create submission-final-4 \
 
 - Open `docs/PORTAL_SUBMISSION_CHEATSHEET.md` for pre-filled Hack2Skill portal fields.
 - Record the `<= 3 min` walkthrough video following `PRESENTATION_AND_DEMO_GUIDE.md`.
+
+## 4. Optional Showcase Live Browser Screenshots (G12)
+
+Chrome remote debugging was not active during the sprint (`DevToolsActivePort` absent). Static JS/DOM/data QA passed (`node --check app.js`, `node --check data.js`, 0 external asset requests). To capture fresh screenshots of `#funnel`, `#difficulty`, and `#evidence`:
+
+```bash
+python3 -m http.server 8787 --bind 127.0.0.1
+# Open http://127.0.0.1:8787/ in Chrome and verify #funnel, #difficulty, #evidence (desktop + 390px mobile)
+```

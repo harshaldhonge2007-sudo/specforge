@@ -1,0 +1,60 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "01_five_task_packages",
+      "pass": true,
+      "detail": "Found 5 task packages: ['task_1', 'task_2', 'task_3', 'task_4', 'task_5']"
+    },
+    {
+      "check": "02_package_file_completeness",
+      "pass": true,
+      "detail": "All 10 required Harbor & Track 1 files present in each task"
+    },
+    {
+      "check": "03_pinned_40char_commit_and_declarations",
+      "pass": true,
+      "detail": "base_commit=8b19813f2bfca99f1018a587a8cf54fc959f2e5d across all 5 tasks; models & tools declared"
+    },
+    {
+      "check": "04_five_distinct_subsystems",
+      "pass": true,
+      "detail": "5 disjoint Click subsystems: ['Core Validation (click.core)', 'Help Formatting (click.formatting)', 'Interactive Prompts (click.termui)', 'Parameter Types (click.types)', 'Testing Utilities (click.testing)']"
+    },
+    {
+      "check": "05_harbor_lint_and_sandbox_isolation",
+      "pass": true,
+      "detail": "harbor lint exit 0 on all 5 tasks; separate verifier + artifacts=['/app/src/click'] + non-root agent"
+    },
+    {
+      "check": "06_fairness_gauntlet_G0_to_G6",
+      "pass": true,
+      "detail": "All 7 gates G0\u2013G6 PASS across 5 tasks; F2P counts=[26, 24, 27, 25, 32]; G4 kill=task_1=94.7%, task_2=95.5%, task_3=94.4%, task_4=100.0%, task_5=100.0%"
+    },
+    {
+      "check": "07_cross_task_orthogonality_5x5",
+      "pass": true,
+      "detail": "5x5 matrix orthogonal=True (diagonal 5/5 PASS, off-diagonal 20/20 FAIL)"
+    },
+    {
+      "check": "08_cassette_replay_integrity",
+      "pass": true,
+      "detail": "Verified 31 recorded LLM cassettes with matching SHA-256 prompt digests & task.toml model declarations"
+    },
+    {
+      "check": "09_selftest_gate_sensitivity_and_specificity",
+      "pass": true,
+      "detail": "Sensitivity 16/16 fixtures tripped; Specificity 5/5 real tasks clean (0 false positives)"
+    },
+    {
+      "check": "10_g2b_prompt_leakage_clean",
+      "pass": true,
+      "detail": "G2b prompt-leakage check clean across all 5 tasks (0 patch runs, 0 test/R-tag refs, 0 private names)"
+    },
+    {
+      "check": "11_g2c_behavioral_spec_clean",
+      "pass": true,
+      "detail": "G2c behavioral-spec check clean across all 5 tasks (0 implementation expressions in instruction.md)"
+    }
+  ]
+}

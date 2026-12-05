@@ -1,0 +1,11 @@
+=== task_1: F2P kill 36/38 (94.7%) pass=True | P2P killed=0 (P2P-only=0) ===
+  SURV M31 src/click/types.py:955 [early_return_drop] p2p_killed=False (None) | return "DURATION" -> pass
+  SURV M34 src/click/types.py:955 [return_to_none] p2p_killed=False (None) | return "DURATION" -> return None
+=== task_2: F2P kill 42/44 (95.5%) pass=True | P2P killed=9 (P2P-only=0) ===
+  SURV M09 src/click/core.py:1397 [and_to_or] p2p_killed=False (None) | if isinstance(p, Option) and p.opts: -> if isinstance(p, Option) or p.opts:
+  SURV M17 src/click/core.py:1403 [continue_to_break] p2p_killed=False (None) | continue -> break
+=== task_3: F2P kill 34/36 (94.4%) pass=True | P2P killed=7 (P2P-only=0) ===
+  SURV M20 src/click/termui.py:275 [gte_to_eq] p2p_killed=False (None) | if max_attempts is not None and attempts >= max_attempts: -> if max_attempts is not None and attempts == max_attempts:
+  SURV M28 src/click/termui.py:287 [elif_to_if] p2p_killed=False (None) | elif max_attempts is not None: -> if max_attempts is not None:
+=== task_4: F2P kill 30/30 (100.0%) pass=True | P2P killed=17 (P2P-only=0) ===
+=== task_5: F2P kill 10/10 (100.0%) pass=True | P2P killed=0 (P2P-only=0) ===

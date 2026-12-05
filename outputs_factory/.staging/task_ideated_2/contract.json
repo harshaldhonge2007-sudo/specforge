@@ -1,0 +1,37 @@
+{
+  "task_id": "task_ideated_2",
+  "slug": "param_type_auto_discovery_via_type_hint_inspection",
+  "title": "ParamType Auto-Discovery via Type Hint Inspection",
+  "subsystem": "types",
+  "change_type": "cross_module_integration",
+  "target_files": [
+    "src/click/types.py",
+    "src/click/core.py"
+  ],
+  "public_names": [
+    "convert_type",
+    "ParamType"
+  ],
+  "requirements": {
+    "R1": "Expand `convert_type(ml_type: t.Any) -> ParamType` in `src/click/types.py` to inspect Python standard library types and map them to appropriate Click `ParamType` instances: `pathlib.Path` -> `click.Path`, `uuid.UUID` -> `click.UUID`, `decimal.Decimal` -> `click.FLOAT` or custom decimal handler, `ipaddress.IPv4Address` / `ipaddress.IPv6Address` / `ipaddress.ip_address` -> dedicated IP ParamType.",
+    "R2": "Ensure `convert_type` supports container annotations such as `list[T]`, `tuple[T, ...]`, and `set[T]` by inspecting inner types and wrapping or returning appropriate composite/multiple ParamTypes.",
+    "R3": "Update `Parameter.__init__` in `src/click/core.py` (and relevant subclasses like `Option` and `Argument`) to check if the `type` parameter is omitted or set to a Python type annotation when no explicit `ParamType` instance is passed, invoking `convert_type()` automatically.",
+    "R4": "Handle Optional and Union type hints (e.g., `int | None`, `t.Optional[pathlib.Path]`, `Union[str, pathlib.Path]`) gracefully during type inspection in `convert_type`, extracting the non-None or primary type when unambiguous.",
+    "R5": "Maintain full backward compatibility for existing `ParamType` instances passed directly to `type=` keyword arguments on options and arguments without triggering redundant conversion.",
+    "R6": "Support type annotation inspection for function parameters and decorators where click infers options/arguments from callback signatures or standard type hints.",
+    "R7": "Ensure correct handling of `bool` annotations, mapping them to `BoolParamType` automatically unless explicit overrides are specified.",
+    "R8": "Expose any newly introduced helper ParamTypes or mapping registries cleanly within `src/click/types.py` while preserving existing public API stability."
+  },
+  "edge_cases": [
+    "Passing an already instantiated `ParamType` object to `convert_type` returns the object unchanged.",
+    "Passing `None` or `t.Any` to `convert_type` returns `None` or an unprocessed fallback type.",
+    "Handling complex nested Unions or unresolvable Any/TypeVar annotations without raising internal TypeErrors.",
+    "Type hints containing multiple non-None types in a Union (e.g., `int | str`) should fall back or raise a descriptive configuration error if ambiguous.",
+    "Path-like types versus raw strings: `pathlib.Path` must resolve specifically to `click.Path` with appropriate defaults."
+  ],
+  "error_messages": [
+    "TypeError: Could not automatically determine Click ParamType for type hint {type_hint!r}.",
+    "ValueError: Ambiguous type annotation {type_hint!r} contains multiple conflicting types."
+  ],
+  "subsystem_key": "types"
+}

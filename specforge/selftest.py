@@ -174,6 +174,14 @@ def _n12(td: Path):
         "@@ -1,1 +1,2 @@\n+X = 1\n")
 
 
+def _n13(td: Path):
+    i = td / "instruction.md"
+    i.write_text(
+        i.read_text()
+        + "\n## Implementation Hint\nCall `json.loads(self.stdout, **kwargs)` after checking `not self.stdout.strip()`.\n"
+    )
+
+
 FIXTURES: list[tuple[str, int, str, str, Callable[[Path], None]]] = [
     ("N1", 1, "G0", "patch adds a tests/ file", _n1),
     ("N2", 1, "G0", "patch imports socket", _n2),
@@ -189,6 +197,7 @@ FIXTURES: list[tuple[str, int, str, str, Callable[[Path], None]]] = [
     ("N11a", 2, "G2b", "instruction embeds 3 consecutive patch lines", _n11a),
     ("N11b", 2, "G2b", "instruction names a test function / tests path / R tag", _n11b),
     ("N12", 1, "G6", "trivial one-line patch, 2 F2P", _n12),
+    ("N13", 1, "G2c", "instruction dictates internal implementation expression", _n13),
 ]
 
 
@@ -209,6 +218,7 @@ def job_fixture(spec: tuple[str, int, str, str]) -> dict[str, Any]:
         gates["G0"] = (g0 := G.g0_static_integrity(td))["pass"]
         gates["G2"] = (g2 := G.g2_hidden_names(td))["pass"]
         gates["G2b"] = (g2b := G.g2b_prompt_leakage(td))["pass"]
+        gates["G2c"] = (g2c := G.g2c_behavioral_spec(td))["pass"]
         gates["G3"] = (g3 := G.g3_traceability(td))["pass"]
         if gate == "G1":
             r = G.g1_baseline_and_oracle(td, repeats=1)
@@ -227,6 +237,7 @@ def job_fixture(spec: tuple[str, int, str, str]) -> dict[str, Any]:
                                                      "banned_identifier_hits_in_patch", "clean_apply") if g0.get(k2) not in (None, [], False) or k2 == "clean_apply"}
         detail["G2_flags"] = {k2: g2[k2] for k2 in ("hidden_identifiers", "missing_contract_names", "missing_error_phrases") if g2.get(k2)}
         detail["G2b_flags"] = {k2: v for k2, v in g2b.items() if k2 not in ("gate", "pass") and v}
+        detail["G2c_flags"] = g2c.get("flagged_implementation_spans", [])
         detail["G3_flags"] = {k2: g3[k2] for k2 in ("uncovered_requirements", "untagged_tests", "unknown_tags") if g3.get(k2)}
         return {"fixture": name, "task": k, "expected_gate": gate, "description": desc,
                 "gates": gates, "tripped": gates.get(gate) is False, "detail": detail,
@@ -269,6 +280,7 @@ def job_real(k: int) -> dict[str, Any]:
             "G1": G.g1_baseline_and_oracle(td, repeats=1)["pass"],
             "G2": G.g2_hidden_names(td)["pass"],
             "G2b": G.g2b_prompt_leakage(td)["pass"],
+            "G2c": G.g2c_behavioral_spec(td)["pass"],
             "G3": G.g3_traceability(td)["pass"],
             "G4": G.g4_mutation(td)["pass"],
             "G5": json.loads((td / "reports" / "blind_solvers.json").read_text())["pass"],
@@ -321,7 +333,7 @@ def run_selftest(out_dir: Path | None = None, workers: int | None = None) -> dic
              "| Fixture | Base task | Defect | Expected gate | Result of that gate | Tripped | Detail |", "|---|---|---|---|---|---|---|"]
     for r in fx:
         res = r["gates"].get(r["expected_gate"])
-        key_map = {"G0": "G0_flags", "G2": "G2_flags", "G2b": "G2b_flags", "G3": "G3_flags"}
+        key_map = {"G0": "G0_flags", "G2": "G2_flags", "G2b": "G2b_flags", "G2c": "G2c_flags", "G3": "G3_flags"}
         exp_flag = key_map.get(r["expected_gate"])
         det_obj = {
             k: v for k, v in r["detail"].items()
@@ -330,10 +342,10 @@ def run_selftest(out_dir: Path | None = None, workers: int | None = None) -> dic
         det = json.dumps(det_obj)[:140]
         lines.append(f"| {r['fixture']} | task_{r['task']} | {r['description']} | {r['expected_gate']} | "
                      f"{'PASS' if res else 'FAIL'} | {'YES' if r['tripped'] else '**NO**'} | `{det}` |")
-    lines += ["", "| Real task | G0 | G1 | G2 | G2b | G3 | G4 | G5 | G6 | False positive |", "|---|---|---|---|---|---|---|---|---|---|"]
+    lines += ["", "| Real task | G0 | G1 | G2 | G2b | G2c | G3 | G4 | G5 | G6 | False positive |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in real:
         g = r["gates"]
-        lines.append(f"| task_{r['real_task']} | " + " | ".join("PASS" if g[x] else "**FAIL**" for x in ("G0", "G1", "G2", "G2b", "G3", "G4", "G5", "G6"))
+        lines.append(f"| task_{r['real_task']} | " + " | ".join("PASS" if g[x] else "**FAIL**" for x in ("G0", "G1", "G2", "G2b", "G2c", "G3", "G4", "G5", "G6"))
                      + f" | {'no' if r['all_pass'] else '**YES**'} |")
     lines += ["", f"Sensitivity: {report['sensitivity']['tripped']}/{report['sensitivity']['fixtures']} fixtures trip their expected gate. "
               f"Specificity: {len(real) - report['specificity']['false_positives']}/{len(real)} real tasks clean. Wall time {report['seconds']}s.", ""]

@@ -1,0 +1,12 @@
+[
+  "tests/test_feature.py::test_cli_runner_invoke_json",
+  "tests/test_feature.py::test_invoke_json_mismatch_raises_error",
+  "tests/test_feature.py::test_result_json_and_ndjson_stderr_isolation",
+  "tests/test_feature.py::test_result_json_charset_decoding",
+  "tests/test_feature.py::test_result_json_empty_raises_value_error",
+  "tests/test_feature.py::test_result_json_malformed_raises_decode_error",
+  "tests/test_feature.py::test_result_json_nonzero_exit_code",
+  "tests/test_feature.py::test_result_json_top_level_types_and_kwargs",
+  "tests/test_feature.py::test_result_json_valid",
+  "tests/test_feature.py::test_result_ndjson"
+]

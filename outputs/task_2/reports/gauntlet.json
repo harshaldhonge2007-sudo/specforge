@@ -114,6 +114,12 @@
       "private_names_leaked": [],
       "pass": true
     },
+    "G2c": {
+      "gate": "G2c",
+      "flagged_implementation_spans": [],
+      "flagged_count": 0,
+      "pass": true
+    },
     "G3": {
       "gate": "G3",
       "requirements_total": 8,
@@ -175,15 +181,15 @@
     "G4": {
       "gate": "G4",
       "killed_counted_only_by_f2p": true,
-      "mutants_total": 37,
-      "killed": 35,
+      "mutants_total": 44,
+      "killed": 42,
       "survived": 2,
-      "kill_rate": 0.9459,
-      "kill_pct": "94.6%",
+      "kill_rate": 0.9545,
+      "kill_pct": "95.5%",
       "threshold": 0.85,
       "survivors": [
         {
-          "id": "M08",
+          "id": "M09",
           "file": "src/click/core.py",
           "line": 1397,
           "operator": "and_to_or",
@@ -193,7 +199,7 @@
           "killer_test": null
         },
         {
-          "id": "M14",
+          "id": "M17",
           "file": "src/click/core.py",
           "line": 1403,
           "operator": "continue_to_break",
@@ -268,6 +274,16 @@
           "id": "M07",
           "file": "src/click/core.py",
           "line": 1394,
+          "operator": "early_return_drop",
+          "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+        },
+        {
+          "id": "M08",
+          "file": "src/click/core.py",
+          "line": 1394,
           "operator": "return_to_none",
           "original": "return src is not None and src < ParameterSource.DEFAULT_MAP",
           "mutated": "return None",
@@ -275,7 +291,7 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M08",
+          "id": "M09",
           "file": "src/click/core.py",
           "line": 1397,
           "operator": "and_to_or",
@@ -285,7 +301,7 @@
           "killer_test": null
         },
         {
-          "id": "M09",
+          "id": "M10",
           "file": "src/click/core.py",
           "line": 1398,
           "operator": "zero_to_one",
@@ -295,7 +311,17 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M10",
+          "id": "M11",
+          "file": "src/click/core.py",
+          "line": 1398,
+          "operator": "early_return_drop",
+          "original": "return p.opts[0]",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
+        },
+        {
+          "id": "M12",
           "file": "src/click/core.py",
           "line": 1398,
           "operator": "opts_idx_0_to_1",
@@ -305,7 +331,7 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M11",
+          "id": "M13",
           "file": "src/click/core.py",
           "line": 1398,
           "operator": "return_to_none",
@@ -315,7 +341,17 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M12",
+          "id": "M14",
+          "file": "src/click/core.py",
+          "line": 1399,
+          "operator": "early_return_drop",
+          "original": "return fallback",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_option_first_opt_display_and_argument_target_fallback"
+        },
+        {
+          "id": "M15",
           "file": "src/click/core.py",
           "line": 1399,
           "operator": "return_to_none",
@@ -325,7 +361,7 @@
           "killer_test": "tests/test_feature.py::test_r6_option_first_opt_display_and_argument_target_fallback"
         },
         {
-          "id": "M13",
+          "id": "M16",
           "file": "src/click/core.py",
           "line": 1402,
           "operator": "if_not_drop",
@@ -335,7 +371,7 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M14",
+          "id": "M17",
           "file": "src/click/core.py",
           "line": 1403,
           "operator": "continue_to_break",
@@ -345,7 +381,7 @@
           "killer_test": null
         },
         {
-          "id": "M15",
+          "id": "M18",
           "file": "src/click/core.py",
           "line": 1405,
           "operator": "not_in_to_in",
@@ -355,7 +391,17 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M16",
+          "id": "M19",
+          "file": "src/click/core.py",
+          "line": 1406,
+          "operator": "exc_type_to_value_error",
+          "original": "raise TypeError(",
+          "mutated": "raise ValueError(",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r5_unknown_target_in_conflicts_with_raises_type_error"
+        },
+        {
+          "id": "M20",
           "file": "src/click/core.py",
           "line": 1409,
           "operator": "is_none_flip",
@@ -365,7 +411,7 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M17",
+          "id": "M21",
           "file": "src/click/core.py",
           "line": 1409,
           "operator": "or_to_and",
@@ -375,7 +421,7 @@
           "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
         },
         {
-          "id": "M18",
+          "id": "M22",
           "file": "src/click/core.py",
           "line": 1410,
           "operator": "continue_to_break",
@@ -385,7 +431,17 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M19",
+          "id": "M23",
+          "file": "src/click/core.py",
+          "line": 1415,
+          "operator": "exc_usage_to_bad_param",
+          "original": "raise UsageError(",
+          "mutated": "raise BadParameter(",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
+        },
+        {
+          "id": "M24",
           "file": "src/click/core.py",
           "line": 1417,
           "operator": "ctx_kw_to_none",
@@ -395,7 +451,7 @@
           "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
         },
         {
-          "id": "M20",
+          "id": "M25",
           "file": "src/click/core.py",
           "line": 1420,
           "operator": "if_not_drop",
@@ -405,7 +461,17 @@
           "killer_test": "tests/test_feature.py::test_r4_active_sources_cli_env_and_prompt"
         },
         {
-          "id": "M21",
+          "id": "M26",
+          "file": "src/click/core.py",
+          "line": 1422,
+          "operator": "exc_usage_to_bad_param",
+          "original": "raise UsageError(",
+          "mutated": "raise BadParameter(",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
+        },
+        {
+          "id": "M27",
           "file": "src/click/core.py",
           "line": 1424,
           "operator": "ctx_kw_to_none",
@@ -415,7 +481,7 @@
           "killer_test": "tests/test_feature.py::test_r6_conflicts_with_checked_before_requires"
         },
         {
-          "id": "M22",
+          "id": "M28",
           "file": "src/click/core.py",
           "line": 3009,
           "operator": "default_none_to_sentinel",
@@ -425,7 +491,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M23",
+          "id": "M29",
           "file": "src/click/core.py",
           "line": 3010,
           "operator": "default_none_to_sentinel",
@@ -435,7 +501,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M24",
+          "id": "M30",
           "file": "src/click/core.py",
           "line": 3070,
           "operator": "is_none_flip",
@@ -445,7 +511,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M25",
+          "id": "M31",
           "file": "src/click/core.py",
           "line": 3070,
           "operator": "isinstance_str_to_bytes",
@@ -455,7 +521,7 @@
           "killer_test": "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]"
         },
         {
-          "id": "M26",
+          "id": "M32",
           "file": "src/click/core.py",
           "line": 3070,
           "operator": "tuple_to_set",
@@ -465,7 +531,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M27",
+          "id": "M33",
           "file": "src/click/core.py",
           "line": 3074,
           "operator": "is_none_flip",
@@ -475,7 +541,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M28",
+          "id": "M34",
           "file": "src/click/core.py",
           "line": 3076,
           "operator": "isinstance_str_to_bytes",
@@ -485,7 +551,7 @@
           "killer_test": "tests/test_feature.py::test_r2_normalization_str_and_sequences[raw_requires1-expected_requires1-raw_conflicts1-expected_conflicts1]"
         },
         {
-          "id": "M29",
+          "id": "M35",
           "file": "src/click/core.py",
           "line": 3077,
           "operator": "tuple_to_set",
@@ -495,7 +561,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M30",
+          "id": "M36",
           "file": "src/click/core.py",
           "line": 3079,
           "operator": "is_not_none_flip",
@@ -505,7 +571,7 @@
           "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
         },
         {
-          "id": "M31",
+          "id": "M37",
           "file": "src/click/core.py",
           "line": 3079,
           "operator": "and_to_or",
@@ -515,7 +581,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M32",
+          "id": "M38",
           "file": "src/click/core.py",
           "line": 3080,
           "operator": "in_to_not_in",
@@ -525,7 +591,7 @@
           "killer_test": "tests/test_feature.py::test_r1_option_init_defaults_and_decorator_forwarding"
         },
         {
-          "id": "M33",
+          "id": "M39",
           "file": "src/click/core.py",
           "line": 3080,
           "operator": "or_to_and",
@@ -535,7 +601,17 @@
           "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
         },
         {
-          "id": "M34",
+          "id": "M40",
+          "file": "src/click/core.py",
+          "line": 3082,
+          "operator": "exc_value_to_type_error",
+          "original": "raise ValueError(",
+          "mutated": "raise TypeError(",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
+        },
+        {
+          "id": "M41",
           "file": "src/click/core.py",
           "line": 3083,
           "operator": "in_to_not_in",
@@ -545,7 +621,7 @@
           "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
         },
         {
-          "id": "M35",
+          "id": "M42",
           "file": "src/click/core.py",
           "line": 3083,
           "operator": "or_to_and",
@@ -555,7 +631,7 @@
           "killer_test": "tests/test_feature.py::test_r3_self_reference_in_init_raises_value_error[decls0-kwargs0-token]"
         },
         {
-          "id": "M36",
+          "id": "M43",
           "file": "src/click/core.py",
           "line": 3251,
           "operator": "info_dict_key_mut",
@@ -565,7 +641,7 @@
           "killer_test": "tests/test_feature.py::test_r8_to_info_dict_includes_requires_and_conflicts_with"
         },
         {
-          "id": "M37",
+          "id": "M44",
           "file": "src/click/core.py",
           "line": 3253,
           "operator": "info_dict_key_mut",

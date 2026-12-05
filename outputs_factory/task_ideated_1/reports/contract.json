@@ -1,0 +1,33 @@
+{
+  "task_id": "task_ideated_1",
+  "slug": "interactive_prompt_auto_completion_via_termui_integration",
+  "title": "Interactive Prompt Auto-Completion via Termui Integration",
+  "subsystem": "termui",
+  "change_type": "interactive_prompt",
+  "target_files": [
+    "src/click/termui.py",
+    "src/click/shell_completion.py"
+  ],
+  "public_names": [
+    "prompt",
+    "ParamType.shell_complete"
+  ],
+  "requirements": {
+    "R1": "When click.prompt() is invoked with a type parameter that implements shell_complete (such as Choice or Path), pressing the Tab key during input reading must trigger auto-completion using the type's shell_complete method.",
+    "R2": "The shell_complete function called from click.prompt() must receive a synthetic Context instance, a dummy Parameter instance representing the prompt, and the current partial input string entered by the user.",
+    "R3": "If multiple completion items are returned by shell_complete, pressing Tab repeatedly or displaying matches must list the possible completions cleanly in the terminal without breaking the active prompt line input stream.",
+    "R4": "Path and Choice types must correctly expose their standard shell completion items (filesystem paths and valid choice strings respectively) when invoked via prompt() tab-completion.",
+    "R5": "If click.prompt() has hide_input=True enabled, shell completion must be completely disabled to prevent leakage of sensitive input or autocomplete matches.",
+    "R6": "When no type is specified or the type does not implement shell_complete, pressing Tab must fall back to standard literal tab character insertion or do nothing, preserving backward compatibility.",
+    "R7": "Completion matches matching the current input prefix must be filtered and presented dynamically using standard termui terminal manipulation primitives.",
+    "R8": "Any exceptions raised within shell_complete during an interactive prompt session must be caught and suppressed to prevent crashing the interactive terminal prompt."
+  },
+  "edge_cases": [
+    "Prompt invoked with hide_input=True ignores Tab keypresses completely and does not invoke shell_complete.",
+    "Prompt invoked with a type having no shell_complete method attributes inserts literal tab characters safely.",
+    "Empty user input string triggers completion returning all available type choices or root directory paths.",
+    "No matching completions found leaves the current input buffer intact and sounds terminal bell or displays indicator if supported."
+  ],
+  "error_messages": [],
+  "subsystem_key": "termui"
+}

@@ -1,0 +1,35 @@
+{
+  "task_id": "task_ideated_3",
+  "slug": "dynamic_choice_param_type",
+  "title": "Dynamic Choice Parameter Type",
+  "subsystem": "click.types",
+  "change_type": "new_param_type",
+  "target_files": [
+    "src/click/types.py",
+    "src/click/shell_completion.py"
+  ],
+  "public_names": [
+    "DynamicChoice"
+  ],
+  "requirements": {
+    "R1": "Define `DynamicChoice` as a subclass of `Choice` in `click.types` accepting `choice_factory: Callable[[Context | None, Parameter | None], Sequence[str] | Mapping[str, Any]]` and optional `case_sensitive: bool = True` in `__init__`. Store `choice_factory` on the instance and initialize the parent `Choice` with `choices=()`.",
+    "R2": "Implement `DynamicChoice.get_choices(self, ctx: Context | None = None, param: Parameter | None = None) -> Sequence[str] | Mapping[str, Any]` which invokes `self.choice_factory(ctx, param)` and returns the resulting sequence or mapping of choices.",
+    "R3": "Override the `choices` property on `DynamicChoice` to call `self.get_choices(ctx=get_current_context(silent=True), param=None)` so existing property accesses return the current dynamic choices.",
+    "R4": "Override `DynamicChoice.convert(self, value: Any, param: Parameter | None, ctx: Context | None) -> Any` to fetch dynamic choices using `self.get_choices(ctx, param)` and perform choice matching and normalization. If `value` is not valid, raise `BadParameter` with message format `\"{value!r} is not one of {choices_list}.\"`.",
+    "R5": "Override `DynamicChoice.shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]` to fetch choices via `self.get_choices(ctx, param)` and return completion candidates starting with `incomplete` matching the `case_sensitive` configuration.",
+    "R6": "Override `DynamicChoice.to_info_dict(self) -> ParamTypeInfoDict` to return a dictionary with `\"param_type\": \"DynamicChoice\"`, `\"choices\": list(self.get_choices(get_current_context(silent=True), None))`, and `\"case_sensitive\": self.case_sensitive`.",
+    "R7": "Support mapping choice factories where `choice_factory` returns `Mapping[str, Any]`, mapping string inputs to custom return values in `convert` identical to standard `Choice` behavior.",
+    "R8": "Export `DynamicChoice` in `click` top-level namespace and `click.types` module."
+  },
+  "edge_cases": [
+    "choice_factory returning an empty sequence or empty mapping causes convert to raise BadParameter for any value.",
+    "choice_factory called when ctx is None and param is None (e.g. outside CLI execution context) must be handled gracefully by choice_factory receiving None for both arguments.",
+    "Exceptions raised inside choice_factory during evaluation must propagate unhandled.",
+    "case_sensitive=False with dynamic mapping choices correctly normalizes input to matched dict key and returns mapped value."
+  ],
+  "error_messages": [
+    "TypeError: choice_factory must be callable",
+    "{value!r} is not one of {choices_str}."
+  ],
+  "subsystem_key": "types"
+}

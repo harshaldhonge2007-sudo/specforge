@@ -1,0 +1,232 @@
+{
+  "generated_at_utc": "2026-12-05T16:30:27.492651+00:00",
+  "mode": "live_gemini_api",
+  "entries": [
+    {
+      "task_id": "task_5",
+      "before": {
+        "overall_pass_at_1": 1.0,
+        "tier": "Easy",
+        "added_lines": 8,
+        "by_model": {
+          "gemini-3.5-flash-lite": {
+            "passed": 3,
+            "k": 3,
+            "pass_at_1": 1.0
+          },
+          "gemini-3-flash": {
+            "passed": 3,
+            "k": 3,
+            "pass_at_1": 1.0
+          },
+          "gemini-4-pro": {
+            "passed": 1,
+            "k": 1,
+            "pass_at_1": 1.0
+          }
+        }
+      },
+      "after": {
+        "round": 1,
+        "packaged": true,
+        "gauntlet_pass": false,
+        "amplification_summary": "Amplified Result.json() into a multi-file utility suite by adding Result.ndjson() and CliRunner.invoke_json() that coordinate between click.testing and click.utils to enforce exit codes, isolate stderr, and stream line-delimited JSON.",
+        "target_files": [
+          "src/click/testing.py",
+          "src/click/utils.py"
+        ],
+        "G7": {
+          "overall_pass_at_1": 0.8333,
+          "tier": "Medium",
+          "by_model": {
+            "gemini-3.5-flash-lite": {
+              "passed": 2,
+              "k": 3,
+              "pass_at_1": 0.6667
+            },
+            "gemini-3.5-flash": {
+              "passed": 3,
+              "k": 3,
+              "pass_at_1": 1.0
+            }
+          }
+        },
+        "gauntlet_gates": {
+          "G0": true,
+          "G1": true,
+          "G2": true,
+          "G2b": true,
+          "G2c": false,
+          "G3": true,
+          "G4": false,
+          "G5": true,
+          "G6": true
+        },
+        "added_lines": 30
+      },
+      "amplification": {
+        "source_task": "task_5",
+        "amplified_task": "task_5_amplified",
+        "rounds": [
+          {
+            "round": 1,
+            "packaged": true,
+            "gauntlet_pass": false,
+            "amplification_summary": "Amplified Result.json() into a multi-file utility suite by adding Result.ndjson() and CliRunner.invoke_json() that coordinate between click.testing and click.utils to enforce exit codes, isolate stderr, and stream line-delimited JSON.",
+            "target_files": [
+              "src/click/testing.py",
+              "src/click/utils.py"
+            ],
+            "G7": {
+              "overall_pass_at_1": 0.8333,
+              "tier": "Medium",
+              "by_model": {
+                "gemini-3.5-flash-lite": {
+                  "passed": 2,
+                  "k": 3,
+                  "pass_at_1": 0.6667
+                },
+                "gemini-3.5-flash": {
+                  "passed": 3,
+                  "k": 3,
+                  "pass_at_1": 1.0
+                }
+              }
+            },
+            "gauntlet_gates": {
+              "G0": true,
+              "G1": true,
+              "G2": true,
+              "G2b": true,
+              "G2c": false,
+              "G3": true,
+              "G4": false,
+              "G5": true,
+              "G6": true
+            },
+            "added_lines": 30
+          }
+        ],
+        "final": {
+          "round": 1,
+          "packaged": true,
+          "gauntlet_pass": false,
+          "amplification_summary": "Amplified Result.json() into a multi-file utility suite by adding Result.ndjson() and CliRunner.invoke_json() that coordinate between click.testing and click.utils to enforce exit codes, isolate stderr, and stream line-delimited JSON.",
+          "target_files": [
+            "src/click/testing.py",
+            "src/click/utils.py"
+          ],
+          "G7": {
+            "overall_pass_at_1": 0.8333,
+            "tier": "Medium",
+            "by_model": {
+              "gemini-3.5-flash-lite": {
+                "passed": 2,
+                "k": 3,
+                "pass_at_1": 0.6667
+              },
+              "gemini-3.5-flash": {
+                "passed": 3,
+                "k": 3,
+                "pass_at_1": 1.0
+              }
+            }
+          },
+          "gauntlet_gates": {
+            "G0": true,
+            "G1": true,
+            "G2": true,
+            "G2b": true,
+            "G2c": false,
+            "G3": true,
+            "G4": false,
+            "G5": true,
+            "G6": true
+          },
+          "added_lines": 30
+        }
+      }
+    },
+    {
+      "task_id": "task_3",
+      "before": {
+        "overall_pass_at_1": 1.0,
+        "tier": "Easy",
+        "added_lines": 27,
+        "by_model": {
+          "gemini-3.5-flash-lite": {
+            "passed": 3,
+            "k": 3,
+            "pass_at_1": 1.0
+          },
+          "gemini-3-flash": {
+            "passed": 3,
+            "k": 3,
+            "pass_at_1": 1.0
+          },
+          "gemini-4-pro": {
+            "passed": 1,
+            "k": 1,
+            "pass_at_1": 1.0
+          }
+        }
+      },
+      "after": {},
+      "amplification": {
+        "source_task": "task_3",
+        "amplified_task": "task_3_amplified",
+        "rounds": [
+          {
+            "round": 1,
+            "packaged": false,
+            "gauntlet_pass": false,
+            "amplification_summary": "Exposed prompt_max_attempts on click.Option and @click.option, forwarding it cleanly in Option.prompt_for_value(ctx) while ensuring correct ParameterSource precedence and conditional to_info_dict serialization.",
+            "target_files": [
+              "src/click/termui.py",
+              "src/click/core.py"
+            ],
+            "error": "05a_solution failed: Target snippet not found in src/click/core.py (edit[2]): '    def __init__(\\n        self,\\n        param_decls: list[str] | None = None,\\n        show_default: bool | str | None = '"
+          }
+        ],
+        "final": null
+      }
+    }
+  ],
+  "llm_stats": {
+    "calls": 12,
+    "prompt_tokens": 76289,
+    "completion_tokens": 12133,
+    "total_tokens": 88422,
+    "errors": 3,
+    "consecutive_errors": 0,
+    "by_role": {
+      "GENERATOR": {
+        "calls": 6,
+        "prompt_tokens": 21743,
+        "completion_tokens": 8128,
+        "total_tokens": 29871
+      },
+      "BLIND_SOLVER_A": {
+        "calls": 3,
+        "prompt_tokens": 27273,
+        "completion_tokens": 2006,
+        "total_tokens": 29279
+      },
+      "BLIND_SOLVER_B": {
+        "calls": 3,
+        "prompt_tokens": 27273,
+        "completion_tokens": 1999,
+        "total_tokens": 29272
+      }
+    },
+    "by_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 12,
+        "prompt_tokens": 76289,
+        "completion_tokens": 12133,
+        "total_tokens": 88422
+      }
+    }
+  },
+  "elapsed_seconds": 142.0
+}

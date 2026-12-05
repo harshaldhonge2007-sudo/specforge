@@ -1,15 +1,25 @@
 {
   "gate": "G4",
   "killed_counted_only_by_f2p": true,
-  "mutants_total": 31,
-  "killed": 30,
-  "survived": 1,
-  "kill_rate": 0.9677,
-  "kill_pct": "96.8%",
+  "mutants_total": 38,
+  "killed": 36,
+  "survived": 2,
+  "kill_rate": 0.9474,
+  "kill_pct": "94.7%",
   "threshold": 0.85,
   "survivors": [
     {
-      "id": "M29",
+      "id": "M31",
+      "file": "src/click/types.py",
+      "line": 955,
+      "operator": "early_return_drop",
+      "original": "return \"DURATION\"",
+      "mutated": "pass",
+      "status": "survived",
+      "killer_test": null
+    },
+    {
+      "id": "M34",
       "file": "src/click/types.py",
       "line": 955,
       "operator": "return_to_none",
@@ -84,6 +94,16 @@
       "id": "M07",
       "file": "src/click/types.py",
       "line": 924,
+      "operator": "early_return_drop",
+      "original": "return value",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r4_timedelta_passthrough"
+    },
+    {
+      "id": "M08",
+      "file": "src/click/types.py",
+      "line": 924,
       "operator": "return_to_none",
       "original": "return value",
       "mutated": "return None",
@@ -91,7 +111,7 @@
       "killer_test": "tests/test_feature.py::test_r4_timedelta_passthrough"
     },
     {
-      "id": "M08",
+      "id": "M09",
       "file": "src/click/types.py",
       "line": 926,
       "operator": "drop_strip",
@@ -101,7 +121,7 @@
       "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
     },
     {
-      "id": "M09",
+      "id": "M10",
       "file": "src/click/types.py",
       "line": 928,
       "operator": "zero_to_one",
@@ -111,7 +131,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M10",
+      "id": "M11",
       "file": "src/click/types.py",
       "line": 930,
       "operator": "lt_to_lte",
@@ -121,7 +141,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M11",
+      "id": "M12",
       "file": "src/click/types.py",
       "line": 930,
       "operator": "lt_to_eq",
@@ -131,7 +151,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M12",
+      "id": "M13",
       "file": "src/click/types.py",
       "line": 933,
       "operator": "is_none_flip",
@@ -141,7 +161,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M13",
+      "id": "M14",
       "file": "src/click/types.py",
       "line": 934,
       "operator": "break_to_pass",
@@ -151,7 +171,7 @@
       "killer_test": "tests/test_feature.py::test_r5_invalid_inputs[   ]"
     },
     {
-      "id": "M14",
+      "id": "M15",
       "file": "src/click/types.py",
       "line": 934,
       "operator": "break_to_continue",
@@ -161,7 +181,7 @@
       "killer_test": "timeout_infinite_loop"
     },
     {
-      "id": "M15",
+      "id": "M16",
       "file": "src/click/types.py",
       "line": 936,
       "operator": "group_idx_2_to_1",
@@ -171,7 +191,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M16",
+      "id": "M17",
       "file": "src/click/types.py",
       "line": 938,
       "operator": "in_to_not_in",
@@ -181,7 +201,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M17",
+      "id": "M18",
       "file": "src/click/types.py",
       "line": 939,
       "operator": "break_to_pass",
@@ -191,7 +211,7 @@
       "killer_test": "tests/test_feature.py::test_r6_repeated_unit[1d1d]"
     },
     {
-      "id": "M18",
+      "id": "M19",
       "file": "src/click/types.py",
       "line": 939,
       "operator": "break_to_continue",
@@ -201,7 +221,7 @@
       "killer_test": "timeout_infinite_loop"
     },
     {
-      "id": "M19",
+      "id": "M20",
       "file": "src/click/types.py",
       "line": 941,
       "operator": "one_to_two",
@@ -211,7 +231,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M20",
+      "id": "M21",
       "file": "src/click/types.py",
       "line": 941,
       "operator": "group_idx_1_to_2",
@@ -221,7 +241,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M21",
+      "id": "M22",
       "file": "src/click/types.py",
       "line": 944,
       "operator": "lt_to_lte",
@@ -231,7 +251,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M22",
+      "id": "M23",
       "file": "src/click/types.py",
       "line": 944,
       "operator": "lt_to_eq",
@@ -241,7 +261,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M23",
+      "id": "M24",
       "file": "src/click/types.py",
       "line": 944,
       "operator": "and_to_or",
@@ -251,7 +271,7 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M24",
+      "id": "M25",
       "file": "src/click/types.py",
       "line": 945,
       "operator": "inc_1_to_2",
@@ -261,7 +281,17 @@
       "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
     },
     {
-      "id": "M25",
+      "id": "M26",
+      "file": "src/click/types.py",
+      "line": 945,
+      "operator": "inc_1_to_0",
+      "original": "pos += 1",
+      "mutated": "pos += 0",
+      "status": "killed",
+      "killer_test": "timeout_infinite_loop"
+    },
+    {
+      "id": "M27",
       "file": "src/click/types.py",
       "line": 945,
       "operator": "one_to_two",
@@ -271,7 +301,7 @@
       "killer_test": "tests/test_feature.py::test_r3_whitespace_and_order[  1h  -expected1]"
     },
     {
-      "id": "M26",
+      "id": "M28",
       "file": "src/click/types.py",
       "line": 947,
       "operator": "if_bare_negate",
@@ -281,7 +311,17 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M27",
+      "id": "M29",
+      "file": "src/click/types.py",
+      "line": 948,
+      "operator": "early_return_drop",
+      "original": "return timedelta(**fields)",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
+    },
+    {
+      "id": "M30",
       "file": "src/click/types.py",
       "line": 948,
       "operator": "return_to_none",
@@ -291,7 +331,27 @@
       "killer_test": "tests/test_feature.py::test_r2_units[0s-expected2]"
     },
     {
-      "id": "M28",
+      "id": "M31",
+      "file": "src/click/types.py",
+      "line": 955,
+      "operator": "early_return_drop",
+      "original": "return \"DURATION\"",
+      "mutated": "pass",
+      "status": "survived",
+      "killer_test": null
+    },
+    {
+      "id": "M32",
+      "file": "src/click/types.py",
+      "line": 955,
+      "operator": "str_literal_empty",
+      "original": "return \"DURATION\"",
+      "mutated": "return \"\"",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r7_option_end_to_end"
+    },
+    {
+      "id": "M33",
       "file": "src/click/types.py",
       "line": 955,
       "operator": "str_return_mut",
@@ -301,7 +361,7 @@
       "killer_test": "tests/test_feature.py::test_r7_option_end_to_end"
     },
     {
-      "id": "M29",
+      "id": "M34",
       "file": "src/click/types.py",
       "line": 955,
       "operator": "return_to_none",
@@ -311,7 +371,27 @@
       "killer_test": null
     },
     {
-      "id": "M30",
+      "id": "M35",
+      "file": "src/click/types.py",
+      "line": 958,
+      "operator": "early_return_drop",
+      "original": "return \"DURATION\"",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
+    },
+    {
+      "id": "M36",
+      "file": "src/click/types.py",
+      "line": 958,
+      "operator": "str_literal_empty",
+      "original": "return \"DURATION\"",
+      "mutated": "return \"\"",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
+    },
+    {
+      "id": "M37",
       "file": "src/click/types.py",
       "line": 958,
       "operator": "str_return_mut",
@@ -321,7 +401,7 @@
       "killer_test": "tests/test_feature.py::test_r8_info_dict_and_repr"
     },
     {
-      "id": "M31",
+      "id": "M38",
       "file": "src/click/types.py",
       "line": 958,
       "operator": "return_to_none",

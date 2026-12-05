@@ -1,0 +1,427 @@
+{
+  "task_id": "ideation",
+  "stage": "03_ideate_seed_2",
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-12-05T16:27:49.147779+00:00",
+  "prompt_sha256": "c4e3016011ae6ba9bd7249a7b7371aacf4b1eac9476037409ec204e93faa6f9d",
+  "system_prompt": "You are Stage 03 (Feature Ideator) of SpecForge, an automated coding benchmark factory for `pallets/click` 8.5.0. Emit ONLY valid JSON containing a top-level key `candidates` (a list of at least 18 realistic, non-trivial NEW feature proposals for Click 8.5.0). Every proposal must be a genuine new feature or behavior change (NO bug fixes, NO features already in Click 8.5.0 / 8.5.1 / main, NO trivial 5-line wrappers). Prefer features that touch 2+ files or integrate across existing Click mechanisms (Context, ParameterSource, default_map, envvar, help formatting, to_info_dict, shell completion, error diagnostics).",
+  "user_prompt": "## Ideation Seed: 2\n## Allowed Change Types\n[\n  \"new_param_type\",\n  \"declarative_validation\",\n  \"cross_module_integration\",\n  \"precedence_state_semantics\",\n  \"help_formatting\",\n  \"testing_utilities\",\n  \"shell_completion\",\n  \"error_diagnostics\",\n  \"command_dispatch\",\n  \"interactive_prompt\"\n]\n\n## Click 8.5.0 AST Seams\n[\n  {\n    \"module\": \"src/click/types.py\",\n    \"subsystem\": \"types\",\n    \"classes\": [\n      {\n        \"name\": \"ParamTypeInfoDict\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"ParamType\",\n        \"methods\": [\n          \"to_info_dict\",\n          \"get_metavar\",\n          \"get_missing_message\",\n          \"convert\",\n          \"split_envvar_value\",\n          \"fail\",\n          \"shell_complete\"\n        ]\n      },\n      {\n        \"name\": \"CompositeParamType\",\n        \"methods\": [\n          \"arity\"\n        ]\n      },\n      {\n        \"name\": \"FuncParamType\",\n        \"methods\": [\n          \"to_info_dict\",\n          \"convert\"\n        ]\n      },\n      {\n        \"name\": \"UnprocessedParamType\",\n        \"methods\": [\n          \"convert\"\n        ]\n      },\n      {\n        \"name\": \"StringParamType\",\n        \"methods\": [\n          \"convert\"\n        ]\n      },\n      {\n        \"name\": \"Choice\",\n        \"methods\": [\n          \"to_info_dict\",\n          \"_normalized_mapping\",\n          \"normalize_choice\",\n          \"get_metavar\",\n          \"get_missing_message\",\n          \"convert\",\n          \"get_invalid_choice_message\",\n          \"shell_complete\"\n        ]\n      },\n      {\n        \"name\": \"DateTimeInfoDict\",\n        \"methods\": []\n      }\n    ],\n    \"functions\": [\n      \"convert_type\",\n      \"convert_type\",\n      \"convert_type\",\n      \"convert_type\"\n    ]\n  },\n  {\n    \"module\": \"src/click/core.py\",\n    \"subsystem\": \"core\",\n    \"classes\": [\n      {\n        \"name\": \"ParameterSource\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"Context\",\n        \"methods\": [\n          \"protected_args\",\n          \"to_info_dict\",\n          \"scope\",\n          \"meta\",\n          \"make_formatter\",\n          \"with_resource\",\n          \"call_on_close\",\n          \"close\"\n        ]\n      },\n      {\n        \"name\": \"Command\",\n        \"methods\": [\n          \"to_info_dict\",\n          \"get_usage\",\n          \"get_params\",\n          \"format_usage\",\n          \"collect_usage_pieces\",\n          \"get_help_option_names\",\n          \"get_help_option\",\n          \"make_parser\"\n        ]\n      },\n      {\n        \"name\": \"_FakeSubclassCheck\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"_BaseCommand\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"Group\",\n        \"methods\": [\n          \"to_info_dict\",\n          \"add_command\",\n          \"command\",\n          \"command\",\n          \"command\",\n          \"group\",\n          \"group\",\n          \"group\"\n        ]\n      },\n      {\n        \"name\": \"_MultiCommand\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"CommandCollection\",\n        \"methods\": [\n          \"add_source\",\n          \"get_command\",\n          \"list_commands\"\n        ]\n      }\n    ],\n    \"functions\": [\n      \"batch\",\n      \"augment_usage_errors\",\n      \"iter_params_for_processing\"\n    ]\n  },\n  {\n    \"module\": \"src/click/termui.py\",\n    \"subsystem\": \"termui\",\n    \"classes\": [],\n    \"functions\": [\n      \"hidden_prompt_func\",\n      \"prompt\",\n      \"prompt\",\n      \"prompt\",\n      \"confirm\",\n      \"get_pager_file\",\n      \"echo_via_pager\",\n      \"progressbar\",\n      \"progressbar\",\n      \"progressbar\",\n      \"clear\",\n      \"style\"\n    ]\n  },\n  {\n    \"module\": \"src/click/formatting.py\",\n    \"subsystem\": \"formatting\",\n    \"classes\": [\n      {\n        \"name\": \"HelpFormatter\",\n        \"methods\": [\n          \"write\",\n          \"indent\",\n          \"dedent\",\n          \"write_usage\",\n          \"write_heading\",\n          \"write_paragraph\",\n          \"write_text\",\n          \"write_dl\"\n        ]\n      }\n    ],\n    \"functions\": [\n      \"measure_table\",\n      \"iter_rows\",\n      \"wrap_text\",\n      \"join_options\"\n    ]\n  },\n  {\n    \"module\": \"src/click/testing.py\",\n    \"subsystem\": \"testing\",\n    \"classes\": [\n      {\n        \"name\": \"EchoingStdin\",\n        \"methods\": [\n          \"_echo\",\n          \"read\",\n          \"read1\",\n          \"readline\",\n          \"readlines\"\n        ]\n      },\n      {\n        \"name\": \"_FDCapture\",\n        \"methods\": [\n          \"start\",\n          \"stop\"\n        ]\n      },\n      {\n        \"name\": \"BytesIOCopy\",\n        \"methods\": [\n          \"flush\",\n          \"write\"\n        ]\n      },\n      {\n        \"name\": \"StreamMixer\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"_NamedTextIOWrapper\",\n        \"methods\": [\n          \"close\",\n          \"fileno\",\n          \"name\",\n          \"mode\"\n        ]\n      },\n      {\n        \"name\": \"Result\",\n        \"methods\": [\n          \"output\",\n          \"stdout\",\n          \"stderr\"\n        ]\n      },\n      {\n        \"name\": \"CliRunner\",\n        \"methods\": [\n          \"get_default_prog_name\",\n          \"make_env\",\n          \"isolation\",\n          \"invoke\",\n          \"isolated_filesystem\"\n        ]\n      }\n    ],\n    \"functions\": [\n      \"make_input_stream\"\n    ]\n  },\n  {\n    \"module\": \"src/click/decorators.py\",\n    \"subsystem\": \"decorators\",\n    \"classes\": [],\n    \"functions\": [\n      \"pass_context\",\n      \"pass_obj\",\n      \"make_pass_decorator\",\n      \"pass_meta_key\",\n      \"command\",\n      \"command\",\n      \"command\",\n      \"command\",\n      \"command\",\n      \"group\",\n      \"group\",\n      \"group\"\n    ]\n  },\n  {\n    \"module\": \"src/click/shell_completion.py\",\n    \"subsystem\": \"shell_completion\",\n    \"classes\": [\n      {\n        \"name\": \"CompletionItem\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"_SourceVarsDict\",\n        \"methods\": []\n      },\n      {\n        \"name\": \"ShellComplete\",\n        \"methods\": [\n          \"func_name\",\n          \"source_vars\",\n          \"source\",\n          \"get_completion_args\",\n          \"get_completions\",\n          \"format_completion\",\n          \"complete\"\n        ]\n      },\n      {\n        \"name\": \"BashComplete\",\n        \"methods\": [\n          \"_check_version\",\n          \"source\",\n          \"get_completion_args\",\n          \"format_completion\"\n        ]\n      },\n      {\n        \"name\": \"ZshComplete\",\n        \"methods\": [\n          \"get_completion_args\",\n          \"format_completion\"\n        ]\n      },\n      {\n        \"name\": \"FishComplete\",\n        \"methods\": [\n          \"get_completion_args\",\n          \"format_completion\"\n        ]\n      },\n      {\n        \"name\": \"PowerShellComplete\",\n        \"methods\": [\n          \"get_completion_args\",\n          \"format_completion\"\n        ]\n      }\n    ],\n    \"functions\": [\n      \"shell_complete\",\n      \"add_completion_class\",\n      \"get_completion_class\",\n      \"get_completion_class\",\n      \"get_completion_class\",\n      \"get_completion_class\",\n      \"get_completion_class\",\n      \"split_arg_string\"\n    ]\n  }\n]\n\n## Upstream Blacklist & Post-8.5.0 Commits (OFF-LIMITS)\n{\n  \"banned_features\": [\n    \"powershell shell completion\",\n    \"Argument(help=...)\",\n    \"Positional arguments help section\",\n    \"custom_version_option\",\n    \"_click_default_help\",\n    \"Option.get_help_spec\",\n    \"click.Path generic path_type\",\n    \"unstyle full CSI grammar\"\n  ],\n  \"banned_identifiers\": [\n    \"custom_version_option\",\n    \"get_help_spec\",\n    \"_click_default_help\",\n    \"PowerShellComplete\",\n    \"powershell_source\",\n    \"context_settings\"\n  ],\n  \"recent_changelog_identifiers\": [\n    \"Any\",\n    \"Argument\",\n    \"BytesWarning\",\n    \"COMMAND\",\n    \"Choice\",\n    \"CliRunner\",\n    \"CliRunner.invoke\",\n    \"CliRunner.isolated_filesystem\",\n    \"Command.get_help_option_names\",\n    \"Command.to_info_dict\",\n    \"CompositeParamType\",\n    \"Context.invoke()\",\n    \"DeprecationWarning\",\n    \"Enum\",\n    \"FuncParamType\",\n    \"Group\",\n    \"HelpFormatter.write_usage\",\n    \"INT\",\n    \"KeepOpenFile\",\n    \"LazyFile\",\n    \"NoSuchCommand\",\n    \"None\",\n    \"Option\",\n    \"Option.__init__\",\n    \"PAGER\",\n    \"PIL\",\n    \"PacifyFlushWrapper\",\n    \"ParamType\",\n    \"Parameter\",\n    \"Parameter.get_error_hint\",\n    \"Parameter.name\",\n    \"Parameter.to_info_dict\",\n    \"ParameterSource\",\n    \"ParameterSource.DEFAULT\",\n    \"Path\",\n    \"Pillow\",\n    \"PyJWT\",\n    \"RuntimeError\",\n    \"STRING\",\n    \"Sentinel.UNSET\",\n    \"StreamMixer\",\n    \"True\",\n    \"Tuple\",\n    \"TypeError\",\n    \"ValueError\",\n    \"_\",\n    \"_NamedTextIOWrapper\",\n    \"_click_default_help\",\n    \"_guess_type\",\n    \"allow_dash=True\",\n    \"args\",\n    \"argv\",\n    \"bash\",\n    \"bg\",\n    \"bool\",\n    \"breakpoint()\",\n    \"capture\",\n    \"click.get_pager_file\",\n    \"click.utils\",\n    \"color\"\n  ],\n  \"post_base_commits\": [\n    \"00aca23 Add `Option.get_help_spec` to extract the help's left part of an hidden option (#3821)\",\n    \"00f257b Fix race condition on `KeyboardInterrupt` in `Command.main()` (#3818)\",\n    \"05f6fd0 Always return a help record for an `Argument`\",\n    \"06b2a67 Deprecate parameter names that are: not a Python identifier, or a Python Keyword, or not lower-cased (#3866)\",\n    \"08a7bc6 Add `shtab` to third-party contrib list (#3793)\",\n    \"08b803c Python 3.11 cleanups (#3921)\",\n    \"16da191 Add a standalone application guide for Nuitka (#3897)\",\n    \"1ff766d Remove documentation changelog entry.\",\n    \"22177f8 `path_type` narrows the converted value's type for `convert` and `prompt`\",\n    \"2247b35 Add `Parameter.spec` and deprecate `human_readable_name` (#3877)\",\n    \"271effb Add `Option.get_help_spec` to return the option's help left part\",\n    \"2e2fcd5 Document Click UI scope and direction (#3898)\",\n    \"34e513b Drop `Sentinel.__copy__` and `__deepcopy__`, test its `object()` values\",\n    \"36baa15 Start 8.5.1. (#3801)\",\n    \"394088a Test frozen types; Documents type conversion\",\n    \"3cbaa76 Merge stable into main (#3876)\",\n    \"3cbcf9b Add FAQ entry about `edit()` returning immediately (#3780)\",\n    \"40134e1 Add Python 3.15 to the test matrix\",\n    \"405a548 Move common `help` argument from `Option` and `Argument` to `Parameter`\",\n    \"420c8fb Merge main into stable (#3800)\",\n    \"4295457 Fix `copy`, `deepcopy` and `pickle` of `Sentinel` members (#3805)\",\n    \"473f652 Remove issue and PR references outside the changelog (#3905)\",\n    \"4fd4206 Bump `pypa/gh-action-pypi-publish` to `v1.14.3` (#3906)\",\n    \"5125851 Stop passing a deprecated command's help text through `gettext` (#3901)\",\n    \"57d9ac6 Release 8.5.1 (#3908)\",\n    \"5c1963a Document `less` interruption behavior\",\n    \"5e7cf6b Document `less` interruption behavior (#3900)\",\n    \"685dadf Add more round-trip tests for `unstyle()`\",\n    \"68e7ea7 Release version 8.5.0 (#3787)\",\n    \"6aabf09 Stable (#3851)\",\n    \"6d34602 Additional round-trip tests for `unstyle()` (#3899)\",\n    \"6d5bac5 Move common `help` argument from `Option` and `Argument` to `Parameter` (#3861)\",\n    \"7068985 Fix short help abbreviation (#3865)\",\n    \"7944461 Merge branch 'main' into stable\",\n    \"7996a89 Help pages no longer break a line within a hyphenated word\",\n    \"7ecc8d7 Split out types tests. (#3850)\",\n    \"831a687 Merge branch 'main' into stable\",\n    \"86949d1 Make `click.Path` generic on `path_type` (#3858)\",\n    \"87f7a31 Add missing a reference for Windows and use the `kbd` role (#3829)\",\n    \"8847720 Use `t.Self` and `catch_warnings()` filter arguments\"\n  ]\n}\n\n## Existing Baseline Tasks to Avoid Duplicating\nDurationParamType/DURATION, Option(requires/conflicts_with), prompt(max_attempts), Option(help_group)/write_grouped_dl, Result.json().\n\nEmit JSON:\n{\n  \"candidates\": [\n    {\n      \"title\": \"...\",\n      \"slug\": \"snake_case_slug\",\n      \"subsystem\": \"Human Subsystem Name (click.<mod>)\",\n      \"subsystem_key\": \"types|core|termui|formatting|testing|decorators|shell_completion|utils|exceptions|parser\",\n      \"change_type\": \"<one of Allowed Change Types>\",\n      \"public_names\": [\"ClassOrFuncOrParam\", ...],\n      \"why_maintainer_accepts\": \"...\",\n      \"target_files\": [\"src/click/...\", ...],\n      \"interaction_points\": [\"Context.default_map\", ...],\n      \"expected_difficulty\": \"Medium\" | \"Hard\" | \"Easy\",\n      \"seed_brief\": \"Detailed 2-4 sentence behavioral brief describing public API, interactions, and edge cases.\"\n    }\n  ]\n}",
+  "response_text": "{\n  \"candidates\": [\n    {\n      \"title\": \"Strict Parameter Dependency Matrix for Group Options\",\n      \"slug\": \"strict_parameter_dependency_matrix\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"declarative_validation\",\n      \"public_names\": [\n        \"Parameter.requires_all\",\n        \"Parameter.mutually_exclusive\"\n      ],\n      \"why_maintainer_accepts\": \"Extends Click's parameter relationship validation beyond simple pair-wise checks into declarative matrix rules, reducing boilerplate custom validation callbacks in complex CLIs.\",\n      \"target_files\": [\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"Parameter.consume_value\",\n        \"Context.invoke\",\n        \"ParameterSource\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Add declarative `requires_all` and `mutually_exclusive` parameters to `Parameter` that raise clear usage errors during parse time if unmet. Integrates cleanly with existing parameter source resolution and works across options and arguments without custom validation hooks.\"\n    },\n    {\n      \"title\": \"Dynamic Shell Completion Item Annotations and Descriptions\",\n      \"slug\": \"dynamic_shell_completion_item_annotations\",\n      \"subsystem\": \"shell_completion\",\n      \"subsystem_key\": \"shell_completion\",\n      \"change_type\": \"shell_completion\",\n      \"public_names\": [\n        \"CompletionItem.description\",\n        \"ShellComplete.get_completions\"\n      ],\n      \"why_maintainer_accepts\": \"Brings rich metadata support to shell completions across shells that support candidate descriptions (like Zsh and Fish), greatly improving professional developer ergonomics.\",\n      \"target_files\": [\n        \"src/click/shell_completion.py\"\n      ],\n      \"interaction_points\": [\n        \"CompletionItem\",\n        \"ShellComplete.complete\",\n        \"ParamType.shell_complete\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Enhance `CompletionItem` to accept a description attribute and propagate it through `ShellComplete` formatting methods. ParamType and custom completion functions can now return annotated items that render descriptions in supported shell completion menus.\"\n    },\n    {\n      \"title\": \"Rich Structured Diagnostic Payload on BadParameter Exception\",\n      \"slug\": \"rich_structured_diagnostic_payload_on_bad_parameter\",\n      \"subsystem\": \"exceptions\",\n      \"subsystem_key\": \"exceptions\",\n      \"change_type\": \"error_diagnostics\",\n      \"public_names\": [\n        \"BadParameter.to_dict\",\n        \"UsageError.to_dict\"\n      ],\n      \"why_maintainer_accepts\": \"Enables API wrappers and test runners to inspect precise error metadata (parameter name, invalid value, source) programmatically without parsing raw formatted error strings.\",\n      \"target_files\": [\n        \"src/click/exceptions.py\",\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"BadParameter\",\n        \"UsageError\",\n        \"Context.show_try_help\"\n      ],\n      \"expected_difficulty\": \"Easy\",\n      \"seed_brief\": \"Implement a `to_dict()` method on Click exception classes (`BadParameter`, `MissingParameter`, `UsageError`) that serializes structured diagnostic metadata including parameter names, parameter sources, and invalid inputs for easier programmatic error analysis.\"\n    },\n    {\n      \"title\": \"Interactive Secret Masking and Confirmation Prompt Variant\",\n      \"slug\": \"interactive_secret_masking_and_confirmation_prompt\",\n      \"subsystem\": \"termui\",\n      \"subsystem_key\": \"termui\",\n      \"change_type\": \"interactive_prompt\",\n      \"public_names\": [\n        \"prompt\",\n        \"hidden_prompt_func\"\n      ],\n      \"why_maintainer_accepts\": \"Adds built-in confirmation verification loops for hidden/sensitive prompts, preventing user typos when entering secure tokens or passwords without writing custom wrapper loops.\",\n      \"target_files\": [\n        \"src/click/termui.py\"\n      ],\n      \"interaction_points\": [\n        \"prompt\",\n        \"hidden_prompt_func\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Introduce a `confirm_hidden` or confirmation parameter to `click.prompt()` when `hide_input=True` is enabled, forcing users to type the secret twice to verify correctness before accepting the value.\"\n    },\n    {\n      \"title\": \"ParamType Auto-Discovery via Type Hint Inspection\",\n      \"slug\": \"param_type_auto_discovery_via_type_hint_inspection\",\n      \"subsystem\": \"types\",\n      \"subsystem_key\": \"types\",\n      \"change_type\": \"cross_module_integration\",\n      \"public_names\": [\n        \"convert_type\",\n        \"ParamType\"\n      ],\n      \"why_maintainer_accepts\": \"Simplifies option and argument definitions by allowing Click to automatically infer appropriate `ParamType` instances from standard Python type annotations (e.g. `pathlib.Path`, `uuid.UUID`, `Decimal`).\",\n      \"target_files\": [\n        \"src/click/types.py\",\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"convert_type\",\n        \"Parameter.__init__\",\n        \"ParamType\"\n      ],\n      \"expected_difficulty\": \"Hard\",\n      \"seed_brief\": \"Expand `convert_type()` and parameter initialization to automatically inspect Python standard library type annotations (like `pathlib.Path`, `uuid.UUID`, `decimal.Decimal`, `ipaddress.IPv4Address`) and map them to their corresponding Click `ParamType` instances automatically.\"\n    },\n    {\n      \"title\": \"Context Meta Scoped Transaction Lifespan Manager\",\n      \"slug\": \"context_meta_scoped_transaction_lifespan_manager\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"precedence_state_semantics\",\n      \"public_names\": [\n        \"Context.scope\",\n        \"Context.meta\"\n      ],\n      \"why_maintainer_accepts\": \"Provides a robust context manager for state management in nested command invocations, guaranteeing automatic cleanup and isolation across subcommand boundaries.\",\n      \"target_files\": [\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"Context.scope\",\n        \"Context.meta\",\n        \"Context.with_resource\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Enhance `Context.scope` to support transactional rollback and automated teardown hooks for items stored in `Context.meta`, ensuring robust cleanup when subcommands raise errors or complete execution.\"\n    },\n    {\n      \"title\": \"Customizable Help Section Sorting and Ordering Policy\",\n      \"slug\": \"customizable_help_section_sorting_and_ordering_policy\",\n      \"subsystem\": \"formatting\",\n      \"subsystem_key\": \"formatting\",\n      \"change_type\": \"help_formatting\",\n      \"public_names\": [\n        \"Command.format_options\",\n        \"Command.format_help\",\n        \"HelpFormatter\"\n      ],\n      \"why_maintainer_accepts\": \"Allows large CLI applications to customize the sort order of options, arguments, and command groups in generated help text beyond simple alphabetical or definition order.\",\n      \"target_files\": [\n        \"src/click/core.py\",\n        \"src/click/formatting.py\"\n      ],\n      \"interaction_points\": [\n        \"Command.format_options\",\n        \"Command.format_help\",\n        \"Group.format_commands\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Add an extensible help section sorting hook (`get_help_sort_key`) to `Command` and `Group` enabling developers to customize the ordering of options and subcommands in generated help outputs.\"\n    },\n    {\n      \"title\": \"Streamlined CliRunner Environment Mutation Context Manager\",\n      \"slug\": \"streamlined_cli_runner_environment_mutation_context_manager\",\n      \"subsystem\": \"testing\",\n      \"subsystem_key\": \"testing\",\n      \"change_type\": \"testing_utilities\",\n      \"public_names\": [\n        \"CliRunner.isolated_environment\",\n        \"CliRunner.invoke\"\n      ],\n      \"why_maintainer_accepts\": \"Improves test isolation by providing a clean context manager for temporary environment variable overrides, working directory shifts, and stdin/stdout fixtures in a single construct.\",\n      \"target_files\": [\n        \"src/click/testing.py\"\n      ],\n      \"interaction_points\": [\n        \"CliRunner.invoke\",\n        \"CliRunner.isolated_filesystem\",\n        \"CliRunner.make_env\"\n      ],\n      \"expected_difficulty\": \"Easy\",\n      \"seed_brief\": \"Implement `CliRunner.isolated_environment()` as a unified context manager combining temporary filesystem isolation, environment variable manipulation, and simulated stdin streams for cleaner and more compact test suites.\"\n    },\n    {\n      \"title\": \"Regex Pattern ParamType with Captured Group Mapping\",\n      \"slug\": \"regex_pattern_param_type_with_captured_group_mapping\",\n      \"subsystem\": \"types\",\n      \"subsystem_key\": \"types\",\n      \"change_type\": \"new_param_type\",\n      \"public_names\": [\n        \"RegexPattern\",\n        \"REGEX\"\n      ],\n      \"why_maintainer_accepts\": \"Provides a first-class parameter type for validated regular expression inputs with optional named capture group extraction directly into option values.\",\n      \"target_files\": [\n        \"src/click/types.py\"\n      ],\n      \"interaction_points\": [\n        \"ParamType\",\n        \"convert_type\",\n        \"Parameter.type\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Introduce a `RegexPattern` parameter type (`click.REGEX`) that validates input strings against a compiled regular expression and supports automatic extraction and conversion of named capture groups into structured dictionaries.\"\n    },\n    {\n      \"title\": \"Multi-Command Dispatch with Fallback Default Command\",\n      \"slug\": \"multi_command_dispatch_with_fallback_default_command\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"command_dispatch\",\n      \"public_names\": [\n        \"Group.default_command\",\n        \"Group.get_command\"\n      ],\n      \"why_maintainer_accepts\": \"Enables groups to act as both container commands and pass-through runners (like git-style or single-purpose root commands) without requiring manual sys.argv patching.\",\n      \"target_files\": [\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"Group.invoke\",\n        \"Group.get_command\",\n        \"Group.list_commands\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Add a `default_command` attribute to `Group` allowing execution to fall back to a specified subcommand or handler function when no matching subcommand name is provided in the invocation arguments.\"\n    },\n    {\n      \"title\": \"Parameter Source Aware Default Map Resolution\",\n      \"slug\": \"parameter_source_aware_default_map_resolution\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"precedence_state_semantics\",\n      \"public_names\": [\n        \"ParameterSource\",\n        \"Context.default_map\",\n        \"Parameter.consume_value\"\n      ],\n      \"why_maintainer_accepts\": \"Refines configuration precedence rules by letting parameters explicitly distinguish whether their value originated from `default_map`, CLI flags, or environment variables.\",\n      \"target_files\": [\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"ParameterSource\",\n        \"Context.default_map\",\n        \"Parameter.full_process_value\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Expose a dedicated `ParameterSource.DEFAULT_MAP` source type so parameters can correctly track when values originate from `Context.default_map`, allowing fine-grained precedence handling between config files, env vars, and CLI flags.\"\n    },\n    {\n      \"title\": \"Customizable Help Option Metavar and Formatting Hook\",\n      \"slug\": \"customizable_help_option_metavar_and_formatting_hook\",\n      \"subsystem\": \"formatting\",\n      \"subsystem_key\": \"formatting\",\n      \"change_type\": \"help_formatting\",\n      \"public_names\": [\n        \"Command.get_help_option\",\n        \"HelpFormatter\"\n      ],\n      \"why_maintainer_accepts\": \"Enables developers to customize the display and formatting of the built-in `--help` option across entire command hierarchies cleanly.\",\n      \"target_files\": [\n        \"src/click/core.py\",\n        \"src/click/formatting.py\"\n      ],\n      \"interaction_points\": [\n        \"Command.get_help_option\",\n        \"Command.get_help_option_names\",\n        \"HelpFormatter\"\n      ],\n      \"expected_difficulty\": \"Easy\",\n      \"seed_brief\": \"Allow customization of the built-in help option's description, help text, and formatting hooks via command attributes, ensuring consistent branding and localization of `--help` documentation.\"\n    },\n    {\n      \"title\": \"Interactive Prompt Auto-Completion via Termui Integration\",\n      \"slug\": \"interactive_prompt_auto_completion_via_termui_integration\",\n      \"subsystem\": \"termui\",\n      \"subsystem_key\": \"termui\",\n      \"change_type\": \"interactive_prompt\",\n      \"public_names\": [\n        \"prompt\",\n        \"ParamType.shell_complete\"\n      ],\n      \"why_maintainer_accepts\": \"Brings shell completion intelligence into interactive `click.prompt()` sessions, enabling tab-completion for choices and paths during runtime input.\",\n      \"target_files\": [\n        \"src/click/termui.py\",\n        \"src/click/shell_completion.py\"\n      ],\n      \"interaction_points\": [\n        \"prompt\",\n        \"ParamType.shell_complete\",\n        \"Choice.shell_complete\"\n      ],\n      \"expected_difficulty\": \"Hard\",\n      \"seed_brief\": \"Integrate `ParamType.shell_complete` capabilities into interactive `click.prompt()` calls when a type is supplied, allowing interactive tab-completion of choices and paths directly in the terminal.\"\n    },\n    {\n      \"title\": \"Semantic Version Range ParamType Validation\",\n      \"slug\": \"semantic_version_range_param_type_validation\",\n      \"subsystem\": \"types\",\n      \"subsystem_key\": \"types\",\n      \"change_type\": \"new_param_type\",\n      \"public_names\": [\n        \"SemVerRange\",\n        \"SEMVER_RANGE\"\n      ],\n      \"why_maintainer_accepts\": \"Provides built-in semantic version and version constraint parsing for package managers and tooling CLIs without requiring external dependencies.\",\n      \"target_files\": [\n        \"src/click/types.py\"\n      ],\n      \"interaction_points\": [\n        \"ParamType\",\n        \"convert_type\",\n        \"Parameter.type\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Add a `SemVerRange` parameter type (`click.SEMVER_RANGE`) that validates and parses semantic version strings and version constraint expressions into structured comparator objects.\"\n    },\n    {\n      \"title\": \"Declarative Option Deprecation Warning with Expiration Version\",\n      \"slug\": \"declarative_option_deprecation_warning_with_expiration_version\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"declarative_validation\",\n      \"public_names\": [\n        \"Option.deprecated\",\n        \"Parameter.get_error_hint\"\n      ],\n      \"why_maintainer_accepts\": \"Simplifies CLI evolution by offering structured deprecation notices with target removal versions and custom warning categories when deprecated options are invoked.\",\n      \"target_files\": [\n        \"src/click/core.py\",\n        \"src/click/exceptions.py\"\n      ],\n      \"interaction_points\": [\n        \"Option.__init__\",\n        \"Parameter.consume_value\",\n        \"Context.invoke\"\n      ],\n      \"expected_difficulty\": \"Easy\",\n      \"seed_brief\": \"Enhance option and argument deprecation support to accept structured metadata (removal version, alternative flag suggestion) that emits standardized warnings and usage hints when invoked.\"\n    },\n    {\n      \"title\": \"Command Execution Time Profiling and Metrics Hook\",\n      \"slug\": \"command_execution_time_profiling_and_metrics_hook\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"cross_module_integration\",\n      \"public_names\": [\n        \"Context.meta\",\n        \"Command.invoke\"\n      ],\n      \"why_maintainer_accepts\": \"Provides built-in telemetry hooks for measuring command execution duration and recording metrics into context meta for logging and debugging.\",\n      \"target_files\": [\n        \"src/click/core.py\"\n      ],\n      \"interaction_points\": [\n        \"Command.invoke\",\n        \"Context.meta\",\n        \"Context.call_on_close\"\n      ],\n      \"expected_difficulty\": \"Easy\",\n      \"seed_brief\": \"Add automatic execution duration timing to `Command.invoke()`, recording start time, end time, and elapsed duration into `Context.meta` under a standard key for lightweight CLI performance auditing.\"\n    },\n    {\n      \"title\": \"CliRunner Stdin Stream Real-Time Chunk Injection\",\n      \"slug\": \"cli_runner_stdin_stream_real_time_chunk_injection\",\n      \"subsystem\": \"testing\",\n      \"subsystem_key\": \"testing\",\n      \"change_type\": \"testing_utilities\",\n      \"public_names\": [\n        \"CliRunner.invoke\",\n        \"EchoingStdin\"\n      ],\n      \"why_maintainer_accepts\": \"Enables rigorous testing of long-running interactive prompts and progress bars by supporting delayed or chunked stdin input injection during runner execution.\",\n      \"target_files\": [\n        \"src/click/testing.py\"\n      ],\n      \"interaction_points\": [\n        \"CliRunner.invoke\",\n        \"EchoingStdin\",\n        \"make_input_stream\"\n      ],\n      \"expected_difficulty\": \"Medium\",\n      \"seed_brief\": \"Enhance `CliRunner` and `EchoingStdin` to support generator-based or chunked input injection with artificial delays, enabling accurate test coverage for progress bars, spinners, and multi-step interactive wizard flows.\"\n    },\n    {\n      \"title\": \"Structured Command Info Dictionary Schema Versioning\",\n      \"slug\": \"structured_command_info_dictionary_schema_versioning\",\n      \"subsystem\": \"core\",\n      \"subsystem_key\": \"core\",\n      \"change_type\": \"cross_module_integration\",\n      \"public_names\": [\n        \"Command.to_info_dict\",\n        \"Group.to_info_dict\",\n        \"Parameter.to_info_dict\"\n      ],\n      \"why_maintainer_accepts\": \"Ensures stability and discoverability for introspection tools and documentation generators consuming Click's JSON info dictionary representations.\",\n      \"target_files\": [\n        \"src/click/core.py\",\n        \"src/click/types.py\"\n      ],\n      \"interaction_points\": [\n        \"Command.to_info_dict\",\n        \"Group.to_info_dict\",\n        \"Parameter.to_info_dict\",\n        \"ParamType.to_info_dict\"\n      ],\n      \"expected_difficulty\": \"Easy\",\n      \"seed_brief\": \"Add schema versioning identifiers and comprehensive metadata keys to `Command.to_info_dict()` and related introspection methods to ensure robust contract guarantees for external documentation generators and IDE integrations.\"\n    }\n  ]\n}",
+  "parsed": {
+    "candidates": [
+      {
+        "title": "Strict Parameter Dependency Matrix for Group Options",
+        "slug": "strict_parameter_dependency_matrix",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "declarative_validation",
+        "public_names": [
+          "Parameter.requires_all",
+          "Parameter.mutually_exclusive"
+        ],
+        "why_maintainer_accepts": "Extends Click's parameter relationship validation beyond simple pair-wise checks into declarative matrix rules, reducing boilerplate custom validation callbacks in complex CLIs.",
+        "target_files": [
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "Parameter.consume_value",
+          "Context.invoke",
+          "ParameterSource"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Add declarative `requires_all` and `mutually_exclusive` parameters to `Parameter` that raise clear usage errors during parse time if unmet. Integrates cleanly with existing parameter source resolution and works across options and arguments without custom validation hooks."
+      },
+      {
+        "title": "Dynamic Shell Completion Item Annotations and Descriptions",
+        "slug": "dynamic_shell_completion_item_annotations",
+        "subsystem": "shell_completion",
+        "subsystem_key": "shell_completion",
+        "change_type": "shell_completion",
+        "public_names": [
+          "CompletionItem.description",
+          "ShellComplete.get_completions"
+        ],
+        "why_maintainer_accepts": "Brings rich metadata support to shell completions across shells that support candidate descriptions (like Zsh and Fish), greatly improving professional developer ergonomics.",
+        "target_files": [
+          "src/click/shell_completion.py"
+        ],
+        "interaction_points": [
+          "CompletionItem",
+          "ShellComplete.complete",
+          "ParamType.shell_complete"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Enhance `CompletionItem` to accept a description attribute and propagate it through `ShellComplete` formatting methods. ParamType and custom completion functions can now return annotated items that render descriptions in supported shell completion menus."
+      },
+      {
+        "title": "Rich Structured Diagnostic Payload on BadParameter Exception",
+        "slug": "rich_structured_diagnostic_payload_on_bad_parameter",
+        "subsystem": "exceptions",
+        "subsystem_key": "exceptions",
+        "change_type": "error_diagnostics",
+        "public_names": [
+          "BadParameter.to_dict",
+          "UsageError.to_dict"
+        ],
+        "why_maintainer_accepts": "Enables API wrappers and test runners to inspect precise error metadata (parameter name, invalid value, source) programmatically without parsing raw formatted error strings.",
+        "target_files": [
+          "src/click/exceptions.py",
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "BadParameter",
+          "UsageError",
+          "Context.show_try_help"
+        ],
+        "expected_difficulty": "Easy",
+        "seed_brief": "Implement a `to_dict()` method on Click exception classes (`BadParameter`, `MissingParameter`, `UsageError`) that serializes structured diagnostic metadata including parameter names, parameter sources, and invalid inputs for easier programmatic error analysis."
+      },
+      {
+        "title": "Interactive Secret Masking and Confirmation Prompt Variant",
+        "slug": "interactive_secret_masking_and_confirmation_prompt",
+        "subsystem": "termui",
+        "subsystem_key": "termui",
+        "change_type": "interactive_prompt",
+        "public_names": [
+          "prompt",
+          "hidden_prompt_func"
+        ],
+        "why_maintainer_accepts": "Adds built-in confirmation verification loops for hidden/sensitive prompts, preventing user typos when entering secure tokens or passwords without writing custom wrapper loops.",
+        "target_files": [
+          "src/click/termui.py"
+        ],
+        "interaction_points": [
+          "prompt",
+          "hidden_prompt_func"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Introduce a `confirm_hidden` or confirmation parameter to `click.prompt()` when `hide_input=True` is enabled, forcing users to type the secret twice to verify correctness before accepting the value."
+      },
+      {
+        "title": "ParamType Auto-Discovery via Type Hint Inspection",
+        "slug": "param_type_auto_discovery_via_type_hint_inspection",
+        "subsystem": "types",
+        "subsystem_key": "types",
+        "change_type": "cross_module_integration",
+        "public_names": [
+          "convert_type",
+          "ParamType"
+        ],
+        "why_maintainer_accepts": "Simplifies option and argument definitions by allowing Click to automatically infer appropriate `ParamType` instances from standard Python type annotations (e.g. `pathlib.Path`, `uuid.UUID`, `Decimal`).",
+        "target_files": [
+          "src/click/types.py",
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "convert_type",
+          "Parameter.__init__",
+          "ParamType"
+        ],
+        "expected_difficulty": "Hard",
+        "seed_brief": "Expand `convert_type()` and parameter initialization to automatically inspect Python standard library type annotations (like `pathlib.Path`, `uuid.UUID`, `decimal.Decimal`, `ipaddress.IPv4Address`) and map them to their corresponding Click `ParamType` instances automatically."
+      },
+      {
+        "title": "Context Meta Scoped Transaction Lifespan Manager",
+        "slug": "context_meta_scoped_transaction_lifespan_manager",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "precedence_state_semantics",
+        "public_names": [
+          "Context.scope",
+          "Context.meta"
+        ],
+        "why_maintainer_accepts": "Provides a robust context manager for state management in nested command invocations, guaranteeing automatic cleanup and isolation across subcommand boundaries.",
+        "target_files": [
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "Context.scope",
+          "Context.meta",
+          "Context.with_resource"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Enhance `Context.scope` to support transactional rollback and automated teardown hooks for items stored in `Context.meta`, ensuring robust cleanup when subcommands raise errors or complete execution."
+      },
+      {
+        "title": "Customizable Help Section Sorting and Ordering Policy",
+        "slug": "customizable_help_section_sorting_and_ordering_policy",
+        "subsystem": "formatting",
+        "subsystem_key": "formatting",
+        "change_type": "help_formatting",
+        "public_names": [
+          "Command.format_options",
+          "Command.format_help",
+          "HelpFormatter"
+        ],
+        "why_maintainer_accepts": "Allows large CLI applications to customize the sort order of options, arguments, and command groups in generated help text beyond simple alphabetical or definition order.",
+        "target_files": [
+          "src/click/core.py",
+          "src/click/formatting.py"
+        ],
+        "interaction_points": [
+          "Command.format_options",
+          "Command.format_help",
+          "Group.format_commands"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Add an extensible help section sorting hook (`get_help_sort_key`) to `Command` and `Group` enabling developers to customize the ordering of options and subcommands in generated help outputs."
+      },
+      {
+        "title": "Streamlined CliRunner Environment Mutation Context Manager",
+        "slug": "streamlined_cli_runner_environment_mutation_context_manager",
+        "subsystem": "testing",
+        "subsystem_key": "testing",
+        "change_type": "testing_utilities",
+        "public_names": [
+          "CliRunner.isolated_environment",
+          "CliRunner.invoke"
+        ],
+        "why_maintainer_accepts": "Improves test isolation by providing a clean context manager for temporary environment variable overrides, working directory shifts, and stdin/stdout fixtures in a single construct.",
+        "target_files": [
+          "src/click/testing.py"
+        ],
+        "interaction_points": [
+          "CliRunner.invoke",
+          "CliRunner.isolated_filesystem",
+          "CliRunner.make_env"
+        ],
+        "expected_difficulty": "Easy",
+        "seed_brief": "Implement `CliRunner.isolated_environment()` as a unified context manager combining temporary filesystem isolation, environment variable manipulation, and simulated stdin streams for cleaner and more compact test suites."
+      },
+      {
+        "title": "Regex Pattern ParamType with Captured Group Mapping",
+        "slug": "regex_pattern_param_type_with_captured_group_mapping",
+        "subsystem": "types",
+        "subsystem_key": "types",
+        "change_type": "new_param_type",
+        "public_names": [
+          "RegexPattern",
+          "REGEX"
+        ],
+        "why_maintainer_accepts": "Provides a first-class parameter type for validated regular expression inputs with optional named capture group extraction directly into option values.",
+        "target_files": [
+          "src/click/types.py"
+        ],
+        "interaction_points": [
+          "ParamType",
+          "convert_type",
+          "Parameter.type"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Introduce a `RegexPattern` parameter type (`click.REGEX`) that validates input strings against a compiled regular expression and supports automatic extraction and conversion of named capture groups into structured dictionaries."
+      },
+      {
+        "title": "Multi-Command Dispatch with Fallback Default Command",
+        "slug": "multi_command_dispatch_with_fallback_default_command",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "command_dispatch",
+        "public_names": [
+          "Group.default_command",
+          "Group.get_command"
+        ],
+        "why_maintainer_accepts": "Enables groups to act as both container commands and pass-through runners (like git-style or single-purpose root commands) without requiring manual sys.argv patching.",
+        "target_files": [
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "Group.invoke",
+          "Group.get_command",
+          "Group.list_commands"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Add a `default_command` attribute to `Group` allowing execution to fall back to a specified subcommand or handler function when no matching subcommand name is provided in the invocation arguments."
+      },
+      {
+        "title": "Parameter Source Aware Default Map Resolution",
+        "slug": "parameter_source_aware_default_map_resolution",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "precedence_state_semantics",
+        "public_names": [
+          "ParameterSource",
+          "Context.default_map",
+          "Parameter.consume_value"
+        ],
+        "why_maintainer_accepts": "Refines configuration precedence rules by letting parameters explicitly distinguish whether their value originated from `default_map`, CLI flags, or environment variables.",
+        "target_files": [
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "ParameterSource",
+          "Context.default_map",
+          "Parameter.full_process_value"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Expose a dedicated `ParameterSource.DEFAULT_MAP` source type so parameters can correctly track when values originate from `Context.default_map`, allowing fine-grained precedence handling between config files, env vars, and CLI flags."
+      },
+      {
+        "title": "Customizable Help Option Metavar and Formatting Hook",
+        "slug": "customizable_help_option_metavar_and_formatting_hook",
+        "subsystem": "formatting",
+        "subsystem_key": "formatting",
+        "change_type": "help_formatting",
+        "public_names": [
+          "Command.get_help_option",
+          "HelpFormatter"
+        ],
+        "why_maintainer_accepts": "Enables developers to customize the display and formatting of the built-in `--help` option across entire command hierarchies cleanly.",
+        "target_files": [
+          "src/click/core.py",
+          "src/click/formatting.py"
+        ],
+        "interaction_points": [
+          "Command.get_help_option",
+          "Command.get_help_option_names",
+          "HelpFormatter"
+        ],
+        "expected_difficulty": "Easy",
+        "seed_brief": "Allow customization of the built-in help option's description, help text, and formatting hooks via command attributes, ensuring consistent branding and localization of `--help` documentation."
+      },
+      {
+        "title": "Interactive Prompt Auto-Completion via Termui Integration",
+        "slug": "interactive_prompt_auto_completion_via_termui_integration",
+        "subsystem": "termui",
+        "subsystem_key": "termui",
+        "change_type": "interactive_prompt",
+        "public_names": [
+          "prompt",
+          "ParamType.shell_complete"
+        ],
+        "why_maintainer_accepts": "Brings shell completion intelligence into interactive `click.prompt()` sessions, enabling tab-completion for choices and paths during runtime input.",
+        "target_files": [
+          "src/click/termui.py",
+          "src/click/shell_completion.py"
+        ],
+        "interaction_points": [
+          "prompt",
+          "ParamType.shell_complete",
+          "Choice.shell_complete"
+        ],
+        "expected_difficulty": "Hard",
+        "seed_brief": "Integrate `ParamType.shell_complete` capabilities into interactive `click.prompt()` calls when a type is supplied, allowing interactive tab-completion of choices and paths directly in the terminal."
+      },
+      {
+        "title": "Semantic Version Range ParamType Validation",
+        "slug": "semantic_version_range_param_type_validation",
+        "subsystem": "types",
+        "subsystem_key": "types",
+        "change_type": "new_param_type",
+        "public_names": [
+          "SemVerRange",
+          "SEMVER_RANGE"
+        ],
+        "why_maintainer_accepts": "Provides built-in semantic version and version constraint parsing for package managers and tooling CLIs without requiring external dependencies.",
+        "target_files": [
+          "src/click/types.py"
+        ],
+        "interaction_points": [
+          "ParamType",
+          "convert_type",
+          "Parameter.type"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Add a `SemVerRange` parameter type (`click.SEMVER_RANGE`) that validates and parses semantic version strings and version constraint expressions into structured comparator objects."
+      },
+      {
+        "title": "Declarative Option Deprecation Warning with Expiration Version",
+        "slug": "declarative_option_deprecation_warning_with_expiration_version",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "declarative_validation",
+        "public_names": [
+          "Option.deprecated",
+          "Parameter.get_error_hint"
+        ],
+        "why_maintainer_accepts": "Simplifies CLI evolution by offering structured deprecation notices with target removal versions and custom warning categories when deprecated options are invoked.",
+        "target_files": [
+          "src/click/core.py",
+          "src/click/exceptions.py"
+        ],
+        "interaction_points": [
+          "Option.__init__",
+          "Parameter.consume_value",
+          "Context.invoke"
+        ],
+        "expected_difficulty": "Easy",
+        "seed_brief": "Enhance option and argument deprecation support to accept structured metadata (removal version, alternative flag suggestion) that emits standardized warnings and usage hints when invoked."
+      },
+      {
+        "title": "Command Execution Time Profiling and Metrics Hook",
+        "slug": "command_execution_time_profiling_and_metrics_hook",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "cross_module_integration",
+        "public_names": [
+          "Context.meta",
+          "Command.invoke"
+        ],
+        "why_maintainer_accepts": "Provides built-in telemetry hooks for measuring command execution duration and recording metrics into context meta for logging and debugging.",
+        "target_files": [
+          "src/click/core.py"
+        ],
+        "interaction_points": [
+          "Command.invoke",
+          "Context.meta",
+          "Context.call_on_close"
+        ],
+        "expected_difficulty": "Easy",
+        "seed_brief": "Add automatic execution duration timing to `Command.invoke()`, recording start time, end time, and elapsed duration into `Context.meta` under a standard key for lightweight CLI performance auditing."
+      },
+      {
+        "title": "CliRunner Stdin Stream Real-Time Chunk Injection",
+        "slug": "cli_runner_stdin_stream_real_time_chunk_injection",
+        "subsystem": "testing",
+        "subsystem_key": "testing",
+        "change_type": "testing_utilities",
+        "public_names": [
+          "CliRunner.invoke",
+          "EchoingStdin"
+        ],
+        "why_maintainer_accepts": "Enables rigorous testing of long-running interactive prompts and progress bars by supporting delayed or chunked stdin input injection during runner execution.",
+        "target_files": [
+          "src/click/testing.py"
+        ],
+        "interaction_points": [
+          "CliRunner.invoke",
+          "EchoingStdin",
+          "make_input_stream"
+        ],
+        "expected_difficulty": "Medium",
+        "seed_brief": "Enhance `CliRunner` and `EchoingStdin` to support generator-based or chunked input injection with artificial delays, enabling accurate test coverage for progress bars, spinners, and multi-step interactive wizard flows."
+      },
+      {
+        "title": "Structured Command Info Dictionary Schema Versioning",
+        "slug": "structured_command_info_dictionary_schema_versioning",
+        "subsystem": "core",
+        "subsystem_key": "core",
+        "change_type": "cross_module_integration",
+        "public_names": [
+          "Command.to_info_dict",
+          "Group.to_info_dict",
+          "Parameter.to_info_dict"
+        ],
+        "why_maintainer_accepts": "Ensures stability and discoverability for introspection tools and documentation generators consuming Click's JSON info dictionary representations.",
+        "target_files": [
+          "src/click/core.py",
+          "src/click/types.py"
+        ],
+        "interaction_points": [
+          "Command.to_info_dict",
+          "Group.to_info_dict",
+          "Parameter.to_info_dict",
+          "ParamType.to_info_dict"
+        ],
+        "expected_difficulty": "Easy",
+        "seed_brief": "Add schema versioning identifiers and comprehensive metadata keys to `Command.to_info_dict()` and related introspection methods to ensure robust contract guarantees for external documentation generators and IDE integrations."
+      }
+    ]
+  },
+  "metadata": {
+    "role": "IDEATOR",
+    "api_key_env": "GEMINI_API_KEY",
+    "prompt_tokens": 4111,
+    "completion_tokens": 4745,
+    "total_tokens": 8856
+  }
+}

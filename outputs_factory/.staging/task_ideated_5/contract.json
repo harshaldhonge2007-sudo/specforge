@@ -1,0 +1,35 @@
+{
+  "task_id": "task_ideated_5",
+  "slug": "help_formatter_theme",
+  "title": "Help Formatter Theme Configuration",
+  "subsystem": "click.formatting",
+  "change_type": "help_formatting",
+  "target_files": [
+    "src/click/formatting.py",
+    "src/click/core.py"
+  ],
+  "public_names": [
+    "HelpTheme",
+    "Context.help_theme"
+  ],
+  "requirements": {
+    "R1": "Define `@dataclass class HelpTheme` in `src/click/formatting.py` with attributes `heading: str | dict[str, Any] | None = None`, `option: str | dict[str, Any] | None = None`, `metavar: str | dict[str, Any] | None = None`, `default: str | dict[str, Any] | None = None`, and `usage: str | dict[str, Any] | None = None`.",
+    "R2": "Implement `HelpTheme.get_style_kwargs(field_name: str) -> dict[str, Any]` which returns keyword arguments for `click.style`. If the field value is a `str`, return `{'fg': field_value}`. If a `dict`, return the dictionary. If `None`, return empty `dict`. If an invalid type is provided, raise `TypeError` with message `Theme style attribute '{field_name}' must be a str, dict, or None, got {type_name}.`.",
+    "R3": "Update `Context.__init__` in `src/click/core.py` to accept `help_theme: HelpTheme | None = None`. Store as `_help_theme` internally.",
+    "R4": "Implement property `Context.help_theme -> HelpTheme | None` that returns `self._help_theme` if set, otherwise falls back to `self.parent.help_theme` if `self.parent` exists, or `None`.",
+    "R5": "Update `Context.make_formatter()` to pass `theme=self.help_theme` when instantiating `HelpFormatter`.",
+    "R6": "Update `HelpFormatter.__init__` to accept `theme: HelpTheme | None = None` and store it as `self.theme`.",
+    "R7": "Update `HelpFormatter.write_heading(heading)` to format the heading text using `click.style` with `self.theme.get_style_kwargs('heading')` when `self.theme` is provided and color rendering is enabled.",
+    "R8": "Update `HelpFormatter.write_usage(prog, args=\"\", prefix=...)` and `HelpFormatter.write_dl(...)` to apply styles for `usage`, `option`, `metavar`, and `default` from `self.theme` when color rendering is enabled."
+  },
+  "edge_cases": [
+    "Child context with `help_theme=None` inherits `help_theme` from parent context.",
+    "When `color=False` or `color` is disabled on `HelpFormatter`, all theme styles are bypassed and text is rendered without ANSI codes.",
+    "When a field in `HelpTheme` is `None`, that specific help component is rendered without any added color or style.",
+    "When `HelpTheme` field is a dict containing multiple click.style kwargs like `{'fg': 'red', 'bold': True}`, all kwargs are correctly passed to `click.style`."
+  ],
+  "error_messages": [
+    "Theme style attribute '{field_name}' must be a str, dict, or None, got {type_name}."
+  ],
+  "subsystem_key": "formatting"
+}

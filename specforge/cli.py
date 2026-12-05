@@ -18,6 +18,7 @@ from typing import Any
 
 from . import doctor as D
 from . import gauntlet as G
+from . import ideator as ID
 from . import llm as L
 from . import matrix as M
 from . import packager as P
@@ -118,17 +119,29 @@ def run_pipeline(args: argparse.Namespace) -> int:
         json.dumps({"baseline": baseline, **mined}, indent=2) + "\n"
     )
 
-    # Stage 03: Slot sampler
-    print(f"[03/09] Sampling {args.n} orthogonal (subsystem x change_type) slots ...")
-    slots = SS.sample_slots(mined, n=args.n)
-    (out_root / "reports" / "sampled_slots.json").write_text(json.dumps(slots, indent=2) + "\n")
-
     client = L.CassetteClient(
         cassettes_dir,
         replay=args.replay,
         model=args.model,
         root=root,
     )
+
+    # Stage 03: Slot sampler (curated baseline or automated LLM Feature Ideator)
+    if getattr(args, "ideate", False):
+        print(f"[03/09] Running Stage 03b Feature Ideator (seed={args.seed}, n={args.n}) ...")
+        slots, funnel = ID.ideate_slots(
+            mined,
+            client,
+            repo_dir,
+            base_commit,
+            n=args.n,
+            seed=args.seed,
+        )
+        (out_root / "reports" / "funnel.json").write_text(json.dumps(funnel, indent=2) + "\n")
+    else:
+        print(f"[03/09] Sampling {args.n} orthogonal (subsystem x change_type) slots ...")
+        slots = SS.sample_slots(mined, n=args.n, seed=getattr(args, "seed", 0))
+    (out_root / "reports" / "sampled_slots.json").write_text(json.dumps(slots, indent=2) + "\n")
 
     kept_dirs: list[Path] = []
     for slot in slots:
@@ -190,6 +203,33 @@ def run_pipeline(args: argparse.Namespace) -> int:
         )
         instr_txt = i_rec["response_text"].strip() + "\n"
         (stage_dir / "instruction.md").write_text(instr_txt)
+        (stage_dir / "reports").mkdir(exist_ok=True)
+        (stage_dir / "reports" / "contract.json").write_text(json.dumps(contract, indent=2) + "\n")
+        g2c_pre = G.g2c_behavioral_spec(stage_dir)
+        i_models = {i_rec["model"]}
+        if not g2c_pre["pass"]:
+            rep_sys = (
+                "You are Stage 06b (G2c Behavioral-Spec Rewriter) of SpecForge. "
+                "Rewrite instruction.md strictly at the behavioral level (inputs -> observable outputs). "
+                "Preserve EVERY public API signature, parameter name, edge case, and verbatim error message "
+                "from the contract, but remove ALL internal implementation expressions (such as "
+                "`json.loads(self.stdout, **kwargs)` or `not self.stdout.strip()`). Return ONLY the rewritten Markdown."
+            )
+            rep_usr = (
+                f"## Flagged Implementation Expressions (MUST REMOVE)\n{json.dumps(g2c_pre['flagged_implementation_spans'], indent=2)}\n\n"
+                f"## Original instruction.md\n{instr_txt}"
+            )
+            i_rec = client.complete(
+                task_id=tid,
+                stage="06_instruction_g2c_repair",
+                system_prompt=rep_sys,
+                user_prompt=rep_usr,
+                role="REPAIR",
+            )
+            i_models.add(i_rec["model"])
+            instr_txt = i_rec["response_text"].strip() + "\n"
+            (stage_dir / "instruction.md").write_text(instr_txt)
+            print(f"  [06b] G2c caught {g2c_pre['flagged_count']} impl span(s) -> auto-rewrote behavioral instruction.md")
         print(f"  [06] Leak-safe instruction.md emitted ({len(instr_txt.splitlines())} lines)")
 
         # Stage 08a: Resolve/run Blind Solvers from instruction ONLY before packaging
@@ -216,7 +256,7 @@ def run_pipeline(args: argparse.Namespace) -> int:
                     c_rec["model"],
                     s_rec["model"],
                     t_rec["model"],
-                    i_rec["model"],
+                    *i_models,
                     *(m for m, _ in solver_patches.values()),
                 }
             )
@@ -280,6 +320,8 @@ def build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--out", default="./outputs", help="Output directory for Harbor task packages")
     run_p.add_argument("--cassettes", default="./cassettes", help="Directory for LLM record/replay cassettes")
     run_p.add_argument("--model", default="gpt-4.1", help="Model ID for live LLM calls")
+    run_p.add_argument("--seed", type=int, default=0, help="Slot/ideation seed (0 = curated baseline)")
+    run_p.add_argument("--ideate", action="store_true", help="Use Stage 03b LLM Feature Ideator + deterministic funnel instead of curated slots")
     run_p.add_argument("--replay", action="store_true", help="Replay recorded LLM cassettes offline (no API key)")
 
     g_p = sub.add_parser("gauntlet", help="Run G0-G6 Fairness Gauntlet on an existing task package")

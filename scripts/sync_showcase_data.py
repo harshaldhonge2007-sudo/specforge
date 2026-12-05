@@ -446,6 +446,23 @@ def main() -> None:
         }
         if (ufr := (json.loads((out_root / "reports" / "upstream_freshness.json").read_text()) if (out_root / "reports" / "upstream_freshness.json").is_file() else None))
         else None,
+        "flakinessMatrix": json.loads((out_root / "reports" / "flakiness_matrix.json").read_text())
+        if (out_root / "reports" / "flakiness_matrix.json").is_file()
+        else None,
+        "factoryFunnel": json.loads((ROOT / "outputs_factory" / "reports" / "funnel.json").read_text())
+        if (ROOT / "outputs_factory" / "reports" / "funnel.json").is_file()
+        else None,
+        "difficultyLadder": {
+            "baseline": json.loads((out_root / "reports" / "difficulty.json").read_text()).get("tasks", {})
+            if (out_root / "reports" / "difficulty.json").is_file()
+            else {},
+            "amplification": json.loads((out_root / "reports" / "difficulty_ladder.json").read_text())
+            if (out_root / "reports" / "difficulty_ladder.json").is_file()
+            else None,
+        },
+        "requirementEvidence": json.loads((out_root / "reports" / "requirement_evidence.json").read_text())
+        if (out_root / "reports" / "requirement_evidence.json").is_file()
+        else None,
         "complianceChecks": compliance["checks"],
         "limitations": [
             f"Verified on pallets/click tag 8.5.0 ({base_commit}); upstream origin/main ({ufr['origin_main_sha'][:10] if ufr else 'checked'}) has 0 symbol hits across all 5 tasks.",

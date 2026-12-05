@@ -1,0 +1,613 @@
+{
+  "counts": {
+    "proposed": 18,
+    "schema_valid": 18,
+    "upstream_clean": 18,
+    "deduped": 18,
+    "orthogonal_selected": 5,
+    "contract_valid": 2,
+    "packaged": 0,
+    "gauntlet_pass": 0,
+    "final": 0
+  },
+  "candidates": [
+    {
+      "index": 0,
+      "slug": "strict_parameter_dependency_matrix",
+      "title": "Strict Parameter Dependency Matrix for Group Options",
+      "subsystem_key": "core",
+      "change_type": "declarative_validation",
+      "public_names": [
+        "Parameter.requires_all",
+        "Parameter.mutually_exclusive"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 1,
+      "slug": "dynamic_shell_completion_item_annotations",
+      "title": "Dynamic Shell Completion Item Annotations and Descriptions",
+      "subsystem_key": "shell_completion",
+      "change_type": "shell_completion",
+      "public_names": [
+        "CompletionItem.description",
+        "ShellComplete.get_completions"
+      ],
+      "target_files": [
+        "src/click/shell_completion.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 2,
+      "slug": "rich_structured_diagnostic_payload_on_bad_parameter",
+      "title": "Rich Structured Diagnostic Payload on BadParameter Exception",
+      "subsystem_key": "exceptions",
+      "change_type": "error_diagnostics",
+      "public_names": [
+        "BadParameter.to_dict",
+        "UsageError.to_dict"
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Easy",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 3,
+      "slug": "interactive_secret_masking_and_confirmation_prompt",
+      "title": "Interactive Secret Masking and Confirmation Prompt Variant",
+      "subsystem_key": "termui",
+      "change_type": "interactive_prompt",
+      "public_names": [
+        "prompt",
+        "hidden_prompt_func"
+      ],
+      "target_files": [
+        "src/click/termui.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 4,
+      "slug": "param_type_auto_discovery_via_type_hint_inspection",
+      "title": "ParamType Auto-Discovery via Type Hint Inspection",
+      "subsystem_key": "types",
+      "change_type": "cross_module_integration",
+      "public_names": [
+        "convert_type",
+        "ParamType"
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Hard",
+      "status": "rejected",
+      "rejection_stage": "packaged",
+      "rejection_reason": "Stage 05a solution failed: Live LLM error for (task_ideated_2, 05a_solution_retry, role=GENERATOR, model=gemini-3.5-flash-lite): RateLimitError"
+    },
+    {
+      "index": 5,
+      "slug": "context_meta_scoped_transaction_lifespan_manager",
+      "title": "Context Meta Scoped Transaction Lifespan Manager",
+      "subsystem_key": "core",
+      "change_type": "precedence_state_semantics",
+      "public_names": [
+        "Context.scope",
+        "Context.meta"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "contract_valid",
+      "rejection_reason": "Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached."
+    },
+    {
+      "index": 6,
+      "slug": "customizable_help_section_sorting_and_ordering_policy",
+      "title": "Customizable Help Section Sorting and Ordering Policy",
+      "subsystem_key": "formatting",
+      "change_type": "help_formatting",
+      "public_names": [
+        "Command.format_options",
+        "Command.format_help",
+        "HelpFormatter"
+      ],
+      "target_files": [
+        "src/click/core.py",
+        "src/click/formatting.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "contract_valid",
+      "rejection_reason": "Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached."
+    },
+    {
+      "index": 7,
+      "slug": "streamlined_cli_runner_environment_mutation_context_manager",
+      "title": "Streamlined CliRunner Environment Mutation Context Manager",
+      "subsystem_key": "testing",
+      "change_type": "testing_utilities",
+      "public_names": [
+        "CliRunner.isolated_environment",
+        "CliRunner.invoke"
+      ],
+      "target_files": [
+        "src/click/testing.py"
+      ],
+      "expected_difficulty": "Easy",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 8,
+      "slug": "regex_pattern_param_type_with_captured_group_mapping",
+      "title": "Regex Pattern ParamType with Captured Group Mapping",
+      "subsystem_key": "types",
+      "change_type": "new_param_type",
+      "public_names": [
+        "RegexPattern",
+        "REGEX"
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 9,
+      "slug": "multi_command_dispatch_with_fallback_default_command",
+      "title": "Multi-Command Dispatch with Fallback Default Command",
+      "subsystem_key": "core",
+      "change_type": "command_dispatch",
+      "public_names": [
+        "Group.default_command",
+        "Group.get_command"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 10,
+      "slug": "parameter_source_aware_default_map_resolution",
+      "title": "Parameter Source Aware Default Map Resolution",
+      "subsystem_key": "core",
+      "change_type": "precedence_state_semantics",
+      "public_names": [
+        "ParameterSource",
+        "Context.default_map",
+        "Parameter.consume_value"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 11,
+      "slug": "customizable_help_option_metavar_and_formatting_hook",
+      "title": "Customizable Help Option Metavar and Formatting Hook",
+      "subsystem_key": "formatting",
+      "change_type": "help_formatting",
+      "public_names": [
+        "Command.get_help_option",
+        "HelpFormatter"
+      ],
+      "target_files": [
+        "src/click/core.py",
+        "src/click/formatting.py"
+      ],
+      "expected_difficulty": "Easy",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 12,
+      "slug": "interactive_prompt_auto_completion_via_termui_integration",
+      "title": "Interactive Prompt Auto-Completion via Termui Integration",
+      "subsystem_key": "termui",
+      "change_type": "interactive_prompt",
+      "public_names": [
+        "prompt",
+        "ParamType.shell_complete"
+      ],
+      "target_files": [
+        "src/click/termui.py",
+        "src/click/shell_completion.py"
+      ],
+      "expected_difficulty": "Hard",
+      "status": "rejected",
+      "rejection_stage": "packaged",
+      "rejection_reason": "Stage 07 packager failed: [task_ideated_1] Feature tests unexpectedly passed at unpatched base (not F2P): ['tests/test_feature.py::test_r1_prompt_shell_complete_integration', 'tests/test_feature.py::test_r3_multiple_completion_items', 'tests/test"
+    },
+    {
+      "index": 13,
+      "slug": "semantic_version_range_param_type_validation",
+      "title": "Semantic Version Range ParamType Validation",
+      "subsystem_key": "types",
+      "change_type": "new_param_type",
+      "public_names": [
+        "SemVerRange",
+        "SEMVER_RANGE"
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 14,
+      "slug": "declarative_option_deprecation_warning_with_expiration_version",
+      "title": "Declarative Option Deprecation Warning with Expiration Version",
+      "subsystem_key": "core",
+      "change_type": "declarative_validation",
+      "public_names": [
+        "Option.deprecated",
+        "Parameter.get_error_hint"
+      ],
+      "target_files": [
+        "src/click/core.py",
+        "src/click/exceptions.py"
+      ],
+      "expected_difficulty": "Easy",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 15,
+      "slug": "command_execution_time_profiling_and_metrics_hook",
+      "title": "Command Execution Time Profiling and Metrics Hook",
+      "subsystem_key": "core",
+      "change_type": "cross_module_integration",
+      "public_names": [
+        "Context.meta",
+        "Command.invoke"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "expected_difficulty": "Easy",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    },
+    {
+      "index": 16,
+      "slug": "cli_runner_stdin_stream_real_time_chunk_injection",
+      "title": "CliRunner Stdin Stream Real-Time Chunk Injection",
+      "subsystem_key": "testing",
+      "change_type": "testing_utilities",
+      "public_names": [
+        "CliRunner.invoke",
+        "EchoingStdin"
+      ],
+      "target_files": [
+        "src/click/testing.py"
+      ],
+      "expected_difficulty": "Medium",
+      "status": "rejected",
+      "rejection_stage": "contract_valid",
+      "rejection_reason": "Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached."
+    },
+    {
+      "index": 17,
+      "slug": "structured_command_info_dictionary_schema_versioning",
+      "title": "Structured Command Info Dictionary Schema Versioning",
+      "subsystem_key": "core",
+      "change_type": "cross_module_integration",
+      "public_names": [
+        "Command.to_info_dict",
+        "Group.to_info_dict",
+        "Parameter.to_info_dict"
+      ],
+      "target_files": [
+        "src/click/core.py",
+        "src/click/types.py"
+      ],
+      "expected_difficulty": "Easy",
+      "status": "rejected",
+      "rejection_stage": "orthogonal_selected",
+      "rejection_reason": "Cap reached (top 5 already selected)"
+    }
+  ],
+  "selected_slots": [
+    {
+      "task_id": "task_ideated_1",
+      "number": "01",
+      "slug": "interactive_prompt_auto_completion_via_termui_integration",
+      "subsystem": "termui",
+      "subsystem_key": "termui",
+      "change_type": "interactive_prompt",
+      "slot_label": "termui x interactive_prompt",
+      "title": "Interactive Prompt Auto-Completion via Termui Integration",
+      "target_files": [
+        "src/click/termui.py",
+        "src/click/shell_completion.py"
+      ],
+      "public_names": [
+        "prompt",
+        "ParamType.shell_complete"
+      ],
+      "why_maintainer_accepts": "Brings shell completion intelligence into interactive `click.prompt()` sessions, enabling tab-completion for choices and paths during runtime input.",
+      "interaction_points": [
+        "prompt",
+        "ParamType.shell_complete",
+        "Choice.shell_complete"
+      ],
+      "expected_difficulty": "Hard",
+      "seam_anchor": "prompt, ParamType.shell_complete, Choice.shell_complete",
+      "seed_brief": "Integrate `ParamType.shell_complete` capabilities into interactive `click.prompt()` calls when a type is supplied, allowing interactive tab-completion of choices and paths directly in the terminal."
+    },
+    {
+      "task_id": "task_ideated_2",
+      "number": "02",
+      "slug": "param_type_auto_discovery_via_type_hint_inspection",
+      "subsystem": "types",
+      "subsystem_key": "types",
+      "change_type": "cross_module_integration",
+      "slot_label": "types x cross_module_integration",
+      "title": "ParamType Auto-Discovery via Type Hint Inspection",
+      "target_files": [
+        "src/click/types.py",
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "convert_type",
+        "ParamType"
+      ],
+      "why_maintainer_accepts": "Simplifies option and argument definitions by allowing Click to automatically infer appropriate `ParamType` instances from standard Python type annotations (e.g. `pathlib.Path`, `uuid.UUID`, `Decimal`).",
+      "interaction_points": [
+        "convert_type",
+        "Parameter.__init__",
+        "ParamType"
+      ],
+      "expected_difficulty": "Hard",
+      "seam_anchor": "convert_type, Parameter.__init__, ParamType",
+      "seed_brief": "Expand `convert_type()` and parameter initialization to automatically inspect Python standard library type annotations (like `pathlib.Path`, `uuid.UUID`, `decimal.Decimal`, `ipaddress.IPv4Address`) and map them to their corresponding Click `ParamType` instances automatically."
+    },
+    {
+      "task_id": "task_ideated_3",
+      "number": "03",
+      "slug": "customizable_help_section_sorting_and_ordering_policy",
+      "subsystem": "formatting",
+      "subsystem_key": "formatting",
+      "change_type": "help_formatting",
+      "slot_label": "formatting x help_formatting",
+      "title": "Customizable Help Section Sorting and Ordering Policy",
+      "target_files": [
+        "src/click/core.py",
+        "src/click/formatting.py"
+      ],
+      "public_names": [
+        "Command.format_options",
+        "Command.format_help",
+        "HelpFormatter"
+      ],
+      "why_maintainer_accepts": "Allows large CLI applications to customize the sort order of options, arguments, and command groups in generated help text beyond simple alphabetical or definition order.",
+      "interaction_points": [
+        "Command.format_options",
+        "Command.format_help",
+        "Group.format_commands"
+      ],
+      "expected_difficulty": "Medium",
+      "seam_anchor": "Command.format_options, Command.format_help, Group.format_commands",
+      "seed_brief": "Add an extensible help section sorting hook (`get_help_sort_key`) to `Command` and `Group` enabling developers to customize the ordering of options and subcommands in generated help outputs."
+    },
+    {
+      "task_id": "task_ideated_4",
+      "number": "04",
+      "slug": "cli_runner_stdin_stream_real_time_chunk_injection",
+      "subsystem": "testing",
+      "subsystem_key": "testing",
+      "change_type": "testing_utilities",
+      "slot_label": "testing x testing_utilities",
+      "title": "CliRunner Stdin Stream Real-Time Chunk Injection",
+      "target_files": [
+        "src/click/testing.py"
+      ],
+      "public_names": [
+        "CliRunner.invoke",
+        "EchoingStdin"
+      ],
+      "why_maintainer_accepts": "Enables rigorous testing of long-running interactive prompts and progress bars by supporting delayed or chunked stdin input injection during runner execution.",
+      "interaction_points": [
+        "CliRunner.invoke",
+        "EchoingStdin",
+        "make_input_stream"
+      ],
+      "expected_difficulty": "Medium",
+      "seam_anchor": "CliRunner.invoke, EchoingStdin, make_input_stream",
+      "seed_brief": "Enhance `CliRunner` and `EchoingStdin` to support generator-based or chunked input injection with artificial delays, enabling accurate test coverage for progress bars, spinners, and multi-step interactive wizard flows."
+    },
+    {
+      "task_id": "task_ideated_5",
+      "number": "05",
+      "slug": "context_meta_scoped_transaction_lifespan_manager",
+      "subsystem": "core",
+      "subsystem_key": "core",
+      "change_type": "precedence_state_semantics",
+      "slot_label": "core x precedence_state_semantics",
+      "title": "Context Meta Scoped Transaction Lifespan Manager",
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "public_names": [
+        "Context.scope",
+        "Context.meta"
+      ],
+      "why_maintainer_accepts": "Provides a robust context manager for state management in nested command invocations, guaranteeing automatic cleanup and isolation across subcommand boundaries.",
+      "interaction_points": [
+        "Context.scope",
+        "Context.meta",
+        "Context.with_resource"
+      ],
+      "expected_difficulty": "Medium",
+      "seam_anchor": "Context.scope, Context.meta, Context.with_resource",
+      "seed_brief": "Enhance `Context.scope` to support transactional rollback and automated teardown hooks for items stored in `Context.meta`, ensuring robust cleanup when subcommands raise errors or complete execution."
+    }
+  ],
+  "model": "gemini-3.5-flash-lite",
+  "seed": 2,
+  "prompt_sha256": "c4e3016011ae6ba9bd7249a7b7371aacf4b1eac9476037409ec204e93faa6f9d",
+  "yield_rate_of_selected": 0.0,
+  "forge_results": [
+    {
+      "task_id": "task_ideated_1",
+      "slug": "interactive_prompt_auto_completion_via_termui_integration",
+      "title": "Interactive Prompt Auto-Completion via Termui Integration",
+      "subsystem_key": "termui",
+      "change_type": "interactive_prompt",
+      "contract_valid": true,
+      "packaged": false,
+      "gauntlet_pass": false,
+      "rejection_stage": "packaged",
+      "rejection_reason": "Stage 07 packager failed: [task_ideated_1] Feature tests unexpectedly passed at unpatched base (not F2P): ['tests/test_feature.py::test_r1_prompt_shell_complete_integration', 'tests/test_feature.py::test_r3_multiple_completion_items', 'tests/test",
+      "repairs_attempted": 1
+    },
+    {
+      "task_id": "task_ideated_2",
+      "slug": "param_type_auto_discovery_via_type_hint_inspection",
+      "title": "ParamType Auto-Discovery via Type Hint Inspection",
+      "subsystem_key": "types",
+      "change_type": "cross_module_integration",
+      "contract_valid": true,
+      "packaged": false,
+      "gauntlet_pass": false,
+      "rejection_stage": "packaged",
+      "rejection_reason": "Stage 05a solution failed: Live LLM error for (task_ideated_2, 05a_solution_retry, role=GENERATOR, model=gemini-3.5-flash-lite): RateLimitError",
+      "repairs_attempted": 0
+    },
+    {
+      "task_id": "task_ideated_3",
+      "slug": "customizable_help_section_sorting_and_ordering_policy",
+      "title": "Customizable Help Section Sorting and Ordering Policy",
+      "subsystem_key": "formatting",
+      "change_type": "help_formatting",
+      "contract_valid": false,
+      "packaged": false,
+      "gauntlet_pass": false,
+      "rejection_stage": "contract_valid",
+      "rejection_reason": "Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached.",
+      "repairs_attempted": 0
+    },
+    {
+      "task_id": "task_ideated_4",
+      "slug": "cli_runner_stdin_stream_real_time_chunk_injection",
+      "title": "CliRunner Stdin Stream Real-Time Chunk Injection",
+      "subsystem_key": "testing",
+      "change_type": "testing_utilities",
+      "contract_valid": false,
+      "packaged": false,
+      "gauntlet_pass": false,
+      "rejection_stage": "contract_valid",
+      "rejection_reason": "Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached.",
+      "repairs_attempted": 0
+    },
+    {
+      "task_id": "task_ideated_5",
+      "slug": "context_meta_scoped_transaction_lifespan_manager",
+      "title": "Context Meta Scoped Transaction Lifespan Manager",
+      "subsystem_key": "core",
+      "change_type": "precedence_state_semantics",
+      "contract_valid": false,
+      "packaged": false,
+      "gauntlet_pass": false,
+      "rejection_stage": "contract_valid",
+      "rejection_reason": "Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached.",
+      "repairs_attempted": 0
+    }
+  ],
+  "llm_stats": {
+    "calls": 8,
+    "prompt_tokens": 41505,
+    "completion_tokens": 10391,
+    "total_tokens": 51896,
+    "errors": 6,
+    "consecutive_errors": 4,
+    "by_role": {
+      "IDEATOR": {
+        "calls": 1,
+        "prompt_tokens": 4111,
+        "completion_tokens": 4745,
+        "total_tokens": 8856
+      },
+      "CONTRACT": {
+        "calls": 2,
+        "prompt_tokens": 3175,
+        "completion_tokens": 1363,
+        "total_tokens": 4538
+      },
+      "SOLUTION": {
+        "calls": 2,
+        "prompt_tokens": 27230,
+        "completion_tokens": 1744,
+        "total_tokens": 28974
+      },
+      "TESTS": {
+        "calls": 1,
+        "prompt_tokens": 726,
+        "completion_tokens": 1191,
+        "total_tokens": 1917
+      },
+      "INSTRUCTION": {
+        "calls": 1,
+        "prompt_tokens": 688,
+        "completion_tokens": 679,
+        "total_tokens": 1367
+      },
+      "REPAIR": {
+        "calls": 1,
+        "prompt_tokens": 5575,
+        "completion_tokens": 669,
+        "total_tokens": 6244
+      }
+    },
+    "by_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 8,
+        "prompt_tokens": 41505,
+        "completion_tokens": 10391,
+        "total_tokens": 51896
+      }
+    }
+  },
+  "elapsed_seconds": 107.9,
+  "generated_at_utc": "2026-12-05T16:29:07.571278+00:00",
+  "mode": "live_gemini_api"
+}

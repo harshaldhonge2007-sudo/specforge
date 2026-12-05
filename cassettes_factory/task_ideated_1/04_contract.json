@@ -1,0 +1,49 @@
+{
+  "task_id": "task_ideated_1",
+  "stage": "04_contract",
+  "model": "gemini-3.5-flash-lite",
+  "recorded_at": "2026-12-05T16:27:58.429420+00:00",
+  "prompt_sha256": "62d33910f2eb28e876e1ebb0d8f412bb92d0e862cba0d367448b070103b7e899",
+  "system_prompt": "You are Stage 04 (Contract Architect) of SpecForge. Emit ONLY valid JSON specifying a crisp, unambiguous Feature Contract for pallets/click 8.5.0. Every public identifier, parameter name, return value, edge case, and exact error message template must be pinned so independent solution, test, and instruction generators cannot drift.",
+  "user_prompt": "## Sampled Slot\n{\n  \"task_id\": \"task_ideated_1\",\n  \"number\": \"01\",\n  \"slug\": \"interactive_prompt_auto_completion_via_termui_integration\",\n  \"subsystem\": \"termui\",\n  \"subsystem_key\": \"termui\",\n  \"change_type\": \"interactive_prompt\",\n  \"slot_label\": \"termui x interactive_prompt\",\n  \"title\": \"Interactive Prompt Auto-Completion via Termui Integration\",\n  \"target_files\": [\n    \"src/click/termui.py\",\n    \"src/click/shell_completion.py\"\n  ],\n  \"public_names\": [\n    \"prompt\",\n    \"ParamType.shell_complete\"\n  ],\n  \"why_maintainer_accepts\": \"Brings shell completion intelligence into interactive `click.prompt()` sessions, enabling tab-completion for choices and paths during runtime input.\",\n  \"interaction_points\": [\n    \"prompt\",\n    \"ParamType.shell_complete\",\n    \"Choice.shell_complete\"\n  ],\n  \"expected_difficulty\": \"Hard\",\n  \"seam_anchor\": \"prompt, ParamType.shell_complete, Choice.shell_complete\",\n  \"seed_brief\": \"Integrate `ParamType.shell_complete` capabilities into interactive `click.prompt()` calls when a type is supplied, allowing interactive tab-completion of choices and paths directly in the terminal.\"\n}\n\n## Upstream Blacklist (off-limits)\n[\n  \"powershell shell completion\",\n  \"Argument(help=...)\",\n  \"Positional arguments help section\",\n  \"custom_version_option\",\n  \"_click_default_help\",\n  \"Option.get_help_spec\",\n  \"click.Path generic path_type\",\n  \"unstyle full CSI grammar\"\n]\n\n## Target Seam Context\n{\n  \"module\": \"src/click/termui.py\",\n  \"subsystem\": \"termui\",\n  \"classes\": [],\n  \"functions\": [\n    \"hidden_prompt_func\",\n    \"prompt\",\n    \"prompt\",\n    \"prompt\",\n    \"confirm\",\n    \"get_pager_file\",\n    \"echo_via_pager\",\n    \"progressbar\",\n    \"progressbar\",\n    \"progressbar\",\n    \"clear\",\n    \"style\",\n    \"unstyle\",\n    \"secho\",\n    \"edit\",\n    \"edit\",\n    \"edit\",\n    \"edit\",\n    \"launch\",\n    \"getchar\",\n    \"raw_terminal\",\n    \"pause\"\n  ]\n}\n\nEmit JSON with keys: task_id, slug, title, subsystem, change_type, target_files, public_names (list[str]), requirements (dict R1..R8), edge_cases (list[str]), error_messages (list[str]).",
+  "response_text": "{\n  \"task_id\": \"task_ideated_1\",\n  \"slug\": \"interactive_prompt_auto_completion_via_termui_integration\",\n  \"title\": \"Interactive Prompt Auto-Completion via Termui Integration\",\n  \"subsystem\": \"termui\",\n  \"change_type\": \"interactive_prompt\",\n  \"target_files\": [\n    \"src/click/termui.py\",\n    \"src/click/shell_completion.py\"\n  ],\n  \"public_names\": [\n    \"prompt\",\n    \"ParamType.shell_complete\"\n  ],\n  \"requirements\": {\n    \"R1\": \"When click.prompt() is invoked with a type parameter that implements shell_complete (such as Choice or Path), pressing the Tab key during input reading must trigger auto-completion using the type's shell_complete method.\",\n    \"R2\": \"The shell_complete function called from click.prompt() must receive a synthetic Context instance, a dummy Parameter instance representing the prompt, and the current partial input string entered by the user.\",\n    \"R3\": \"If multiple completion items are returned by shell_complete, pressing Tab repeatedly or displaying matches must list the possible completions cleanly in the terminal without breaking the active prompt line input stream.\",\n    \"R4\": \"Path and Choice types must correctly expose their standard shell completion items (filesystem paths and valid choice strings respectively) when invoked via prompt() tab-completion.\",\n    \"R5\": \"If click.prompt() has hide_input=True enabled, shell completion must be completely disabled to prevent leakage of sensitive input or autocomplete matches.\",\n    \"R6\": \"When no type is specified or the type does not implement shell_complete, pressing Tab must fall back to standard literal tab character insertion or do nothing, preserving backward compatibility.\",\n    \"R7\": \"Completion matches matching the current input prefix must be filtered and presented dynamically using standard termui terminal manipulation primitives.\",\n    \"R8\": \"Any exceptions raised within shell_complete during an interactive prompt session must be caught and suppressed to prevent crashing the interactive terminal prompt.\"\n  },\n  \"edge_cases\": [\n    \"Prompt invoked with hide_input=True ignores Tab keypresses completely and does not invoke shell_complete.\",\n    \"Prompt invoked with a type having no shell_complete method attributes inserts literal tab characters safely.\",\n    \"Empty user input string triggers completion returning all available type choices or root directory paths.\",\n    \"No matching completions found leaves the current input buffer intact and sounds terminal bell or displays indicator if supported.\"\n  ],\n  \"error_messages\": []\n}",
+  "parsed": {
+    "task_id": "task_ideated_1",
+    "slug": "interactive_prompt_auto_completion_via_termui_integration",
+    "title": "Interactive Prompt Auto-Completion via Termui Integration",
+    "subsystem": "termui",
+    "change_type": "interactive_prompt",
+    "target_files": [
+      "src/click/termui.py",
+      "src/click/shell_completion.py"
+    ],
+    "public_names": [
+      "prompt",
+      "ParamType.shell_complete"
+    ],
+    "requirements": {
+      "R1": "When click.prompt() is invoked with a type parameter that implements shell_complete (such as Choice or Path), pressing the Tab key during input reading must trigger auto-completion using the type's shell_complete method.",
+      "R2": "The shell_complete function called from click.prompt() must receive a synthetic Context instance, a dummy Parameter instance representing the prompt, and the current partial input string entered by the user.",
+      "R3": "If multiple completion items are returned by shell_complete, pressing Tab repeatedly or displaying matches must list the possible completions cleanly in the terminal without breaking the active prompt line input stream.",
+      "R4": "Path and Choice types must correctly expose their standard shell completion items (filesystem paths and valid choice strings respectively) when invoked via prompt() tab-completion.",
+      "R5": "If click.prompt() has hide_input=True enabled, shell completion must be completely disabled to prevent leakage of sensitive input or autocomplete matches.",
+      "R6": "When no type is specified or the type does not implement shell_complete, pressing Tab must fall back to standard literal tab character insertion or do nothing, preserving backward compatibility.",
+      "R7": "Completion matches matching the current input prefix must be filtered and presented dynamically using standard termui terminal manipulation primitives.",
+      "R8": "Any exceptions raised within shell_complete during an interactive prompt session must be caught and suppressed to prevent crashing the interactive terminal prompt."
+    },
+    "edge_cases": [
+      "Prompt invoked with hide_input=True ignores Tab keypresses completely and does not invoke shell_complete.",
+      "Prompt invoked with a type having no shell_complete method attributes inserts literal tab characters safely.",
+      "Empty user input string triggers completion returning all available type choices or root directory paths.",
+      "No matching completions found leaves the current input buffer intact and sounds terminal bell or displays indicator if supported."
+    ],
+    "error_messages": []
+  },
+  "metadata": {
+    "role": "CONTRACT",
+    "api_key_env": "GEMINI_API_KEY",
+    "prompt_tokens": 728,
+    "completion_tokens": 567,
+    "total_tokens": 1295
+  }
+}

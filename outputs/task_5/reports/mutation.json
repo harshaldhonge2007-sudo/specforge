@@ -1,8 +1,8 @@
 {
   "gate": "G4",
   "killed_counted_only_by_f2p": true,
-  "mutants_total": 8,
-  "killed": 8,
+  "mutants_total": 10,
+  "killed": 10,
   "survived": 0,
   "kill_rate": 1.0,
   "kill_pct": "100.0%",
@@ -53,6 +53,16 @@
       "id": "M05",
       "file": "src/click/testing.py",
       "line": 321,
+      "operator": "exc_value_to_type_error",
+      "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+      "mutated": "raise TypeError(\"Cannot decode JSON from empty stdout.\")",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+    },
+    {
+      "id": "M06",
+      "file": "src/click/testing.py",
+      "line": 321,
       "operator": "raise_to_pass",
       "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
       "mutated": "pass",
@@ -60,7 +70,7 @@
       "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
     },
     {
-      "id": "M06",
+      "id": "M07",
       "file": "src/click/testing.py",
       "line": 321,
       "operator": "error_msg_mut",
@@ -70,7 +80,17 @@
       "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
     },
     {
-      "id": "M07",
+      "id": "M08",
+      "file": "src/click/testing.py",
+      "line": 322,
+      "operator": "early_return_drop",
+      "original": "return _json.loads(text, **kwargs)",
+      "mutated": "pass",
+      "status": "killed",
+      "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
+    },
+    {
+      "id": "M09",
       "file": "src/click/testing.py",
       "line": 322,
       "operator": "drop_kwargs",
@@ -80,7 +100,7 @@
       "killer_test": "tests/test_feature.py::test_r1_r3_repeated_calls_return_independent_decoded_objects"
     },
     {
-      "id": "M08",
+      "id": "M10",
       "file": "src/click/testing.py",
       "line": 322,
       "operator": "return_to_none",

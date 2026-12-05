@@ -58,11 +58,11 @@ docker build -t specforge . && docker run --rm --network none specforge
 <!-- BEGIN:SYNC:TASKS_TABLE -->
 | Task | Slug | Click Subsystem | F2P / P2P | Harbor `nop` / `3× oracle` | F2P Mutation (`G4`) | Blind Diff (`lite`/`flash`/`pro`) | `G2b` / `lint` |
 |---|---|---|---|---|---|---|---|
-| `task_1` | `duration_param_type` | `click.types` | `26` / `1,991` | `0.000` / `1.000` (`3/3`) | **96.8%** | — | **PASS** |
-| `task_2` | `option_dependencies` | `click.core` | `24` / `1,991` | `0.000` / `1.000` (`3/3`) | **94.6%** | — | **PASS** |
-| `task_3` | `prompt_max_attempts` | `click.termui` | `27` / `1,991` | `0.000` / `1.000` (`3/3`) | **93.9%** | — | **PASS** |
-| `task_4` | `option_help_groups` | `click.formatting` | `25` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** | — | **PASS** |
-| `task_5` | `testing_result_json` | `click.testing` | `32` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** | — | **PASS** |
+| `task_1` | `duration_param_type` | `click.types` | `26` / `1,991` | `0.000` / `1.000` (`3/3`) | **94.7%** (`36/38`) | `2/3` · `3/3` · `1/1` | **PASS** |
+| `task_2` | `option_dependencies` | `click.core` | `24` / `1,991` | `0.000` / `1.000` (`3/3`) | **95.5%** (`42/44`) | `2/3` · `3/3` · `1/1` | **PASS** |
+| `task_3` | `prompt_max_attempts` | `click.termui` | `27` / `1,991` | `0.000` / `1.000` (`3/3`) | **94.4%** (`34/36`) | `3/3` · `3/3` · `1/1` | **PASS** |
+| `task_4` | `option_help_groups` | `click.formatting` | `25` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** (`30/30`) | `2/3` · `3/3` · `1/1` | **PASS** |
+| `task_5` | `testing_result_json` | `click.testing` | `32` / `1,991` | `0.000` / `1.000` (`3/3`) | **100.0%** (`10/10`) | `3/3` · `3/3` · `1/1` | **PASS** |
 <!-- END:SYNC:TASKS_TABLE -->
 
 - **Orthogonality Matrix (`outputs/reports/matrix.json`):** `5/5` diagonal PASS (`1.0`), `20/20` off-diagonal FAIL (`0.0`), `0.00` symbol Jaccard.

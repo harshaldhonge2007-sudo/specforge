@@ -1,0 +1,21 @@
+[funnel] Stage 03b: Ideating 18 candidates (seed=2, replay=False) ...
+[funnel] Deterministic filter counts: {'proposed': 18, 'schema_valid': 18, 'upstream_clean': 17, 'deduped': 17, 'orthogonal_selected': 5}
+
+[funnel] Forging task_ideated_1: Async Command Invocation Testing Utility (testing x testing_utilities) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Expecting value: line 1 column 1 (char 0)
+
+[funnel] Forging task_ideated_2: Command Aliases Support (core x command_dispatch) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Solution diff error: Target snippet not found in src/click/core.py (edit[4]): '    def __init__(\n        self,\n        name: str | None = None,\n        commands: (\n            
+
+[funnel] Forging task_ideated_3: Dynamic Choice Parameter Type (types x new_param_type) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Solution diff error: Response was neither valid JSON {edits:[...]} nor unified diff
+
+[funnel] Forging task_ideated_4: Enhanced Error Diagnostics with Fuzzy Matching (error_diagnostics x error_diagnostics) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Expecting property name enclosed in double quotes: line 20 column 17 (char 650)
+
+[funnel] Forging task_ideated_5: Help Formatter Theme Configuration (formatting x help_formatting) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Unterminated string starting at: line 2 column 3 (char 4)
+
+[funnel] Wrote /workspace/outputs_factory/reports/funnel.json
+[funnel] Summary counts: {"proposed": 18, "schema_valid": 18, "upstream_clean": 17, "deduped": 17, "orthogonal_selected": 5, "contract_valid": 5, "packaged": 0, "gauntlet_pass": 0, "final": 0}
+[funnel] LLM stats: calls=11, total_tokens=138556

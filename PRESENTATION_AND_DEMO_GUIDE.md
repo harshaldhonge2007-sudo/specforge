@@ -1,50 +1,34 @@
-# SpecForge — Walkthrough Video Script (<=3 Min) & 8-Slide Deck Blueprint
+# SpecForge — 8-Slide Deck & <=3-Minute Demo Guide
 
-Prepared for **Innodata AI Hackathon — Track 1 (Coding Task Factory)** (`pallets/click` @ `8.5.0`, `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
-
----
-
-## Part 1: <=3-Minute Demo Video Script (`2m 50s` Runtime)
-
-### `0:00 – 0:20` | Hook: Why `nop=0 / oracle=1` Fails (`index.html` Hero)
-- **Visual:** Showcase hero (`5/5 verified`), highlight the 4 SWE-bench Verified defects.
-- **Narration:**
-  > "Most coding task generators check `nop = 0` and `oracle = 1` and stop. SWE-bench Verified proved why that fails: benchmarks silently ship private-detail tests, missing spec edge cases, weak assertions, and leaked diffs. SpecForge prevents all four structurally on `pallets/click` 8.5.0."
-
-### `0:20 – 1:00` | Clean-Room Docker Replay + 10/10 Compliance (Terminal)
-- **Visual:** Run `docker build -t specforge . && docker run --rm specforge` (or show [cleanroom_docker_verify.txt](outputs/evidence/cleanroom/cleanroom_docker_verify.txt)).
-- **Narration:**
-  > "No API keys and no live GitHub clone needed: our Dockerfile clones Click from a SHA-verified vendored bundle, replays all 9 causally isolated stages from 30 recorded, prompt-digest-checked cassettes, confirms **94 of 94 replayed files are byte-identical** between macOS and Debian Docker in 4 minutes 12 seconds, and clears all 10 compliance checks."
-
-### `1:00 – 1:30` | Negative Controls & Prompt-Leakage Gate (`specforge selftest`)
-- **Visual:** Show `outputs/reports/gate_sensitivity.md` table & `#gauntlet`.
-- **Narration:**
-  > "To prove our gates actually catch broken benchmarks, `specforge selftest` injects 15 deterministic negative-control defects—test tampering, socket imports, hidden kwargs, missing R-tags, weak assertions (`72.7%` kill), mutant-stubbed shared spec gaps (`N10`), copied patch lines (`G2b`), and a 1-line stub (`N12`). **15 out of 15 trip their exact gate offline with zero false positives across all 5 real tasks.**"
-
-### `1:30 – 2:00` | Harbor v0.25 Validation & Cross-Arch Parity (Terminal)
-- **Visual:** Run/show `bash scripts/validate_all_harbor.sh` + `amd64_task1_verifier.txt`.
-- **Narration:**
-  > "Across Harbor v0.25's isolated containers pinned by multi-arch OCI digest, all 5 `nop` baselines score `0.000`, all 15 `oracle` trials (`3x` per task) score `1.000` with zero errors, and explicit `--platform linux/amd64` + `--network none` runs confirm identical `26` F2P and `1,991` P2P counts."
-
-### `2:00 – 2:30` | `5×5` Matrix & Security Red-Team (`#matrix` + Terminal)
-- **Visual:** Scroll `#matrix`, then show `redteam_before_fix.json` vs `redteam.json`.
-- **Narration:**
-  > "Our 25-run orthogonality matrix shows `5/5` diagonal pass, `20/20` off-diagonal fail, and `0.00` symbol Jaccard overlap. Even better, our adversarial red-team caught *two* real `1.0` exploits—`sitecustomize.py` before Phase 4, and in-package `_sf_report._OUT` hijacking during hostile audit—and we closed both via `/app/src/click` narrowing, closure isolation, `PYTEST_RC` + `-rA` log verification, and static tamper scans, passing **`20/20` exploits at `0.0`**."
-
-### `2:30 – 2:55` | Honest Limitations & Close
-- **Visual:** Show `difficulty.json` (`12/15` Flash-Lite, `15/15` Flash, `5/5` Pro) + `live_demo_3a.json` + `HOSTILE_AUDIT.md`.
-- **Narration:**
-  > "Honest accounting: tasks are Easy-to-Moderate (`91.4%` recorded pass@1, `5/5` live Gemini second-impl pass; `task_5` has `8` mutants); custom AST mutator without `mutmut`; live Gemini `seed=1` generation caught an import bug and cleanly rejected `G5 spec_gap`; OpenAI cross-family strongest-solver runs remain blocked on `429 no credits`. Everything offline reproduces in one `--network none` Docker command."
+**Track 1: Coding Task Factory** · `pallets/click` @ `8.5.0` (`8b19813f2bfca99f1018a587a8cf54fc959f2e5d`)
 
 ---
 
-## Part 2: 8-Slide Deck Blueprint
+## 8-Slide Presentation Outline
 
-1. **Slide 1 — Title**: *SpecForge: Contract-First Coding Task Factory* · Track 1 · `pallets/click` @ `8.5.0` (`8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
-2. **Slide 2 — Fixing the 4 SWE-bench Verified Defects**: Defect → SpecForge Gate (`G2`, `G5`, `G1`/`G3`/`G4`, `G2b`) → Empirical Negative Controls (`15/15` tripped, `0/5` FP).
-3. **Slide 3 — Nine-Stage Causal Isolation Architecture**: `seam_miner` (`origin/main` fresh: `0` hits) → `slot_sampler` → `contract` → isolated `05a`/`05b`/`06` → Harbor `packager` → `G0–G6 + G2b` → `5×5` Matrix.
-4. **Slide 4 — Five Orthogonal Click Features & Provenance**: Duration type, option `requires=`/`conflicts_with=` (GH `#257`/`#2342`/`cloup`), `prompt(max_attempts=)`, `help_group=` (GH `#373`), `Result.json()`.
-5. **Slide 5 — Harbor v0.25 Isolation & Two Real Exploit Fixes**: Caught pre-fix `sitecustomize.py` `1.0` exploit AND hostile-audit `_sf_report._OUT` hijack (`1.0`); closed both (closure isolation, `PYTEST_RC` + `-rA` cross-check, tamper scan) → **`20/20` PASS**, `0` exploits (`E1`–`E9`).
-6. **Slide 6 — Deep Mutation, Difficulty & Live Checks**: `131/136` (**`96.3%`** F2P-only kill); Easy-to-Moderate `35` recorded/IDE-subagent trials (`Flash-Lite` `12/15`, `Flash` `15/15`, `Pro` `5/5`); **`5/5` live Gemini second-impls at `1.0`**; live `3a` slot (`task_live_1`) caught import violation & rejected `G5 spec_gap`.
-7. **Slide 7 — Clean-Room Repeatability & Cross-Arch Proof**: Vendored `click.bundle`, multi-arch digest `python:3.12-slim@sha256:5b5fe805...`, **`openai==3.63.0` pinned**, byte-identical `--network none` replay, `20/20` Harbor trials, `3×` P2P (`0` flakes), `linux/amd64` (`26/26 + 1,991/1,991`).
-8. **Slide 8 — Known Limitations (`HOSTILE_AUDIT.md`) & 5-Min Judge Quickstart**: Custom mutator (`no mutmut`), `task_5` (`8` mutants), `click#257`, heuristic `G6`, stubbed `N10`/`N12`, OpenAI `429 no credits`, 3-command verify path.
+1. **Slide 1 — Title & Thesis:** *SpecForge: Contract-First Coding Task Factory with Requirement-Level Evidence.* Most pipelines stop at `nop = 0.0` / `oracle = 1.0`, which misses SWE-bench's 4 structural defects (over-strict tests, spec gaps, weak suites, prompt leakage).
+2. **Slide 2 — Architecture (9 Stages + Causal Isolation + Stage 03b Ideator):** Show `seam_miner` -> `ideator / slot_sampler` -> `contract.json` -> 3 causally isolated generators (`solution.patch`, `test_feature.py`, `instruction.md`) -> Harbor v0.25 packager -> **9-Gate Fairness Gauntlet (`G0–G6`, `G2b`, `G2c`) + Gate `G7` Difficulty Ladder** -> `5×5` Orthogonality.
+3. **Slide 3 — Live Factory Funnel (What the Factory Rejects):** Show [funnel.json](outputs_factory/reports/funnel.json) & [g1_funnel_v1_before_fix.json](outputs/evidence/winning_push/g1_funnel_v1_before_fix.json): `18` LLM-proposed candidates filtered deterministically (upstream collision vs `origin/main` & `8.5.1`, symbol Jaccard dedup, subsystem×change_type orthogonality), real Stage 07 non-F2P rejection, real `live_demo_3a` `G5 spec_gap` rejection.
+4. **Slide 4 — Difficulty Ladder & Complexity Amplifier (G2 + G3):** Show baseline `32/35 (91.4%)` Easy-to-Moderate calibration -> **Complexity Amplifier** escalating `task_5` (`Easy 1.000`, `8` lines) to `task_5_amplified` (`Medium 0.8333`, `30` lines; `flash-lite 2/3` vs `flash 3/3`), PLUS **Gate `G2c`** catching 4 implementation-expression leaks on `task_5` and auto-rewriting at the behavioral level.
+5. **Slide 5 — Requirement-Level Evidence Chain (Headline Novelty, G9):** Show [requirement_evidence.md](outputs/reports/requirement_evidence.md): `40/40` requirements mapped to F2P tests, `21/40` proven test-necessary via **exclusive mutant attribution**, and `15` live **spec-necessity ablations** (`11/15` proven `spec_necessary`, `4/15` honestly flagged `guessable_requirement`).
+6. **Slide 6 — Security, Mutation & Flakiness Depth:** AST-based executable-only anti-tamper (`22/22` local red-team incl. docstring/comment negative controls + `20/20` Harbor Docker red-team closing `E2` `sitecustomize` and `E6` `_sf_report._OUT` hijack); 60+ operator F2P-only mutator; `25/25` F2P zero-flake matrix (`COLUMNS=60..300`, `PYTHONHASHSEED`, `TZ`, `LANG`, shuffled order).
+7. **Slide 7 — Repeatability & Judge Verification:** `specforge doctor`, 3 working `git clone` quickstart paths (Docker one-liner, host, release zip), `11/11` `verify-submission`, `16/16` `selftest` sensitivity (`0/5` FP), `94/94` byte-identical offline `--replay`, `5×5` orthogonality (`0.00` symbol Jaccard), GitHub Actions CI.
+8. **Slide 8 — Honest Limitations & Model/Tool Disclosure:** OpenAI `429` block (no cross-family solver run, though `llm.py` is provider-agnostic), `mutmut` absent, `0/5` live funnel yield reported truthfully, `task_5_amplified` Round 1 `G2c`/`G4` gaps, exact model & tool list.
+
+---
+
+## <=3-Minute Walkthrough Video Script (2:50 total)
+
+- **0:00–0:25 — The Problem & Thesis:** Explain why `nop=0 / oracle=1` is necessary but insufficient; introduce SpecForge's Contract-First Causal Isolation + Fairness Gauntlet.
+- **0:25–1:05 — Headline Novelty (Showcase UI `index.html`):**
+  - Show **`#funnel`** (18 proposed -> deterministic filters -> real rejections).
+  - Show **`#difficulty`** (baseline Easy-to-Moderate heatmap + Complexity Amplifier `task_5` `100%` -> `83.3% Medium`).
+  - Show **`#evidence`** (Requirement-Level Evidence Chain: `40/40` mapped, `21/40` exclusive mutants, `11/15` live spec-necessity ablations + `4` guessable flagged).
+- **1:05–1:55 — Terminal Live Proof:**
+  - Run `./bin/specforge doctor` (preflight check).
+  - Run `./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest` -> highlight `11/11 PASS`, `16/16` sensitivity (`N1–N13` incl. `G2c`), `0/5` false positives.
+  - Show `--replay` offline reproduction & `5×5` orthogonality (`#matrix`).
+- **1:55–2:25 — Verifier Hardening & Harbor `nop`/`oracle`:**
+  - Briefly show the two real red-team exploits caught & closed (`sitecustomize.py` and `_sf_report._OUT` hijack) + AST anti-tamper negative controls (`22/22` local, `20/20` Harbor Docker) + Harbor `nop=0.0` / `3× oracle=1.0`.
+- **2:25–2:50 — Candor & Closing:**
+  - State limitations honestly (OpenAI `429`, `mutmut` absent, `COLUMNS=60` upstream Click P2P width sensitivity vs `25/25` F2P zero-flake) and point judges to the 1-line Docker command in `README.md`.

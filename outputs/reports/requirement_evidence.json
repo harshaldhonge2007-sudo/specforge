@@ -1,0 +1,938 @@
+{
+  "generated_at_utc": "2026-12-05T16:27:37.420041+00:00",
+  "ablation_mode": "live_gemini_api",
+  "tasks": {
+    "task_1": {
+      "task_id": "task_1",
+      "slug": "duration_param_type",
+      "mutants_total": 31,
+      "baseline_survivors": 1,
+      "requirements": {
+        "R1": {
+          "req_id": "R1",
+          "requirement": "click.types.DurationParamType subclasses click.ParamType with name = 'duration'; module-level singleton DURATION = DurationParamType() is exported on both click.types and click.",
+          "mapped_f2p_tests": [
+            "test_r1_instance_and_exports"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 1,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R2": {
+          "req_id": "R2",
+          "requirement": "DurationParamType.convert parses strings composed of one or more <unsigned_int><unit> parts into datetime.timedelta, supporting lower-case units w (weeks), d (days), h (hours), m (minutes), and s (seconds).",
+          "mapped_f2p_tests": [
+            "test_r2_units"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M01"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.8077,
+            "f2p_passed": 21,
+            "f2p_total": 26,
+            "rk_tests_failed_count": 3,
+            "rk_tests_failed_sample": [
+              "tests/test_feature.py::test_r2_units[1h30m-expected0]",
+              "tests/test_feature.py::test_r2_units[1w2d-expected1]",
+              "tests/test_feature.py::test_r2_units[3d4h5m6s-expected4]"
+            ],
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary"
+          }
+        },
+        "R3": {
+          "req_id": "R3",
+          "requirement": "Parts may be separated by arbitrary whitespace (e.g. '2d 4h'), leading/trailing whitespace is ignored, and units may appear in any order (e.g. '30m 1h').",
+          "mapped_f2p_tests": [
+            "test_r3_whitespace_and_order"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M08",
+            "M24",
+            "M25"
+          ],
+          "exclusive_mutants_count": 3,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 4,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": false,
+            "error": "Target snippet not found in src/click/types.py (edit[1]): 'class UUID(ParamType[uuid.UUID]):\\n    name = \"uuid\"\\n\\n    def convert(\\n        self, value: t.Any, param: Parameter | Non'",
+            "rk_tests_failed": true,
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary (solver failed to produce valid patch without Rk)"
+          }
+        },
+        "R4": {
+          "req_id": "R4",
+          "requirement": "If value is already an instance of datetime.timedelta, convert returns it unchanged.",
+          "mapped_f2p_tests": [
+            "test_r4_timedelta_passthrough"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M07"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R5": {
+          "req_id": "R5",
+          "requirement": "Empty/whitespace strings, bare numbers without units ('90'), unknown or upper-case units ('5x', '1H'), negative signs ('-1h'), decimals ('1.5h'), or trailing garbage fail via self.fail with exact message \"{value!r} is not a valid duration.\".",
+          "mapped_f2p_tests": [
+            "test_r5_invalid_inputs"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 1,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R6": {
+          "req_id": "R6",
+          "requirement": "Each unit may appear at most once per value; duplicate units such as '1h2h' or '1m30s5m' fail with \"{value!r} is not a valid duration.\".",
+          "mapped_f2p_tests": [
+            "test_r6_repeated_unit"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M17"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R7": {
+          "req_id": "R7",
+          "requirement": "DurationParamType.get_metavar(param, ctx) returns 'DURATION' so @click.option('--wait', type=click.DURATION) displays '--wait DURATION' in --help, and CLI errors exit with code 2.",
+          "mapped_f2p_tests": [
+            "test_r7_option_end_to_end"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M28"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R8": {
+          "req_id": "R8",
+          "requirement": "DurationParamType.to_info_dict() returns {'param_type': 'Duration', 'name': 'duration'} and repr(click.DURATION) == 'DURATION'.",
+          "mapped_f2p_tests": [
+            "test_r8_info_dict_and_repr"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M30",
+            "M31"
+          ],
+          "exclusive_mutants_count": 2,
+          "baseline_survivors": 1,
+          "survivors_without_rk_tests": 3,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.9615,
+            "f2p_passed": 25,
+            "f2p_total": 26,
+            "rk_tests_failed_count": 0,
+            "rk_tests_failed_sample": [],
+            "spec_necessary": false,
+            "guessable_requirement": true,
+            "verdict": "guessable_requirement"
+          }
+        }
+      }
+    },
+    "task_2": {
+      "task_id": "task_2",
+      "slug": "option_dependencies",
+      "mutants_total": 37,
+      "baseline_survivors": 2,
+      "requirements": {
+        "R1": {
+          "req_id": "R1",
+          "requirement": "click.Option.__init__ accepts optional keyword arguments requires: str | cabc.Sequence[str] | None = None and conflicts_with: str | cabc.Sequence[str] | None = None (forwarded from @click.option), stored as tuple[str, ...] attributes self.requires and self.conflicts_with (empty tuple () when None).",
+          "mapped_f2p_tests": [
+            "test_r1_option_init_defaults_and_decorator_forwarding",
+            "test_r2_normalization_str_and_sequences",
+            "test_r3_self_reference_via_option_decorator_raises_value_error",
+            "test_r8_to_info_dict_includes_requires_and_conflicts_with"
+          ],
+          "mapped_f2p_count": 4,
+          "exclusive_mutants_killed": [
+            "M26",
+            "M29",
+            "M36",
+            "M37"
+          ],
+          "exclusive_mutants_count": 4,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 6,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": false,
+            "error": "Target snippet not found in src/click/core.py (edit[0]): '    def __init__(\\n        self,\\n        param_decls: list[str] | None = None,\\n        show_default: bool | str | None = '",
+            "rk_tests_failed": true,
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary (solver failed to produce valid patch without Rk)"
+          }
+        },
+        "R2": {
+          "req_id": "R2",
+          "requirement": "Passing a single str (e.g. requires='token') normalizes to a 1-tuple ('token',); passing a sequence of strs normalizes to tuple(...) preserving order.",
+          "mapped_f2p_tests": [
+            "test_r2_normalization_str_and_sequences",
+            "test_r6_multiple_targets_preserve_declaration_order"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R3": {
+          "req_id": "R3",
+          "requirement": "Self-reference (self.name present in self.requires or self.conflicts_with) raises ValueError(f\"Option {self.name!r} cannot reference itself in requires or conflicts_with.\") during Option.__init__.",
+          "mapped_f2p_tests": [
+            "test_r3_self_reference_in_init_raises_value_error",
+            "test_r3_self_reference_via_option_decorator_raises_value_error"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [
+            "M30",
+            "M33",
+            "M34",
+            "M35"
+          ],
+          "exclusive_mutants_count": 4,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 6,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": false,
+            "error": "Target snippet not found in src/click/core.py (edit[0]): '    def __init__(\\n        self,\\n        param_decls: list[str] | None = None,\\n        show_default: bool | str | None = '",
+            "rk_tests_failed": true,
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary (solver failed to produce valid patch without Rk)"
+          }
+        },
+        "R4": {
+          "req_id": "R4",
+          "requirement": "An option P is considered active in ctx iff P.name is not None, ctx.get_parameter_source(P.name) is in (ParameterSource.COMMANDLINE, ParameterSource.ENVIRONMENT, ParameterSource.PROMPT) (i.e. source is not None and source < ParameterSource.DEFAULT_MAP).",
+          "mapped_f2p_tests": [
+            "test_r4_active_sources_cli_env_and_prompt",
+            "test_r7_default_map_values_do_not_count_as_active",
+            "test_r7_envvar_values_count_as_active",
+            "test_r7_parameter_defaults_do_not_count_as_active"
+          ],
+          "mapped_f2p_count": 4,
+          "exclusive_mutants_killed": [
+            "M03",
+            "M18"
+          ],
+          "exclusive_mutants_count": 2,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 4,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R5": {
+          "req_id": "R5",
+          "requirement": "In Command.parse_args(ctx, args), after parameter handle_parse_result processing and when not ctx.resilient_parsing, referencing a target name that does not match any param.name in self.get_params(ctx) raises TypeError(f\"Unknown parameter {target!r} referenced by option {param.name!r}.\").",
+          "mapped_f2p_tests": [
+            "test_r5_unknown_target_in_conflicts_with_raises_type_error",
+            "test_r5_unknown_target_in_requires_raises_type_error",
+            "test_r8_eager_help_bypasses_dependency_and_target_checks",
+            "test_r8_resilient_parsing_bypasses_dependency_and_target_checks"
+          ],
+          "mapped_f2p_count": 4,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R6": {
+          "req_id": "R6",
+          "requirement": "When an Option P is active (and not ctx.resilient_parsing): first, for each target in P.conflicts_with, if target is also active, raise UsageError(f\"Option '{opt}' cannot be used together with '{other}'.\", ctx=ctx); second, for each target in P.requires, if target is NOT active, raise UsageError(f\"Option '{opt}' requires '{req}' to also be provided.\", ctx=ctx), where opt is P.opts[0] and other/req is target_param.opts[0] if isinstance(target_param, Option) and target_param.opts else target.",
+          "mapped_f2p_tests": [
+            "test_r4_active_sources_cli_env_and_prompt",
+            "test_r6_conflicts_with_checked_before_requires",
+            "test_r6_conflicts_with_validation_mutual_and_asymmetric",
+            "test_r6_multiple_targets_preserve_declaration_order",
+            "test_r6_option_first_opt_display_and_argument_target_fallback",
+            "test_r6_requires_validation_and_error_message",
+            "test_r8_eager_help_bypasses_dependency_and_target_checks",
+            "test_r8_resilient_parsing_bypasses_dependency_and_target_checks"
+          ],
+          "mapped_f2p_count": 8,
+          "exclusive_mutants_killed": [
+            "M12",
+            "M19",
+            "M21"
+          ],
+          "exclusive_mutants_count": 3,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 5,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": false,
+            "error": "Target snippet ambiguous (7 matches) in src/click/core.py",
+            "rk_tests_failed": true,
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary (solver failed to produce valid patch without Rk)"
+          }
+        },
+        "R7": {
+          "req_id": "R7",
+          "requirement": "Values coming solely from parameter defaults (ParameterSource.DEFAULT) or ctx.default_map (ParameterSource.DEFAULT_MAP) are NOT active: they neither trigger P's requires/conflicts_with checks nor satisfy another option's requires check, whereas CLI flags and envvars DO count as active.",
+          "mapped_f2p_tests": [
+            "test_r4_active_sources_cli_env_and_prompt",
+            "test_r7_default_map_values_do_not_count_as_active",
+            "test_r7_envvar_values_count_as_active",
+            "test_r7_parameter_defaults_do_not_count_as_active"
+          ],
+          "mapped_f2p_count": 4,
+          "exclusive_mutants_killed": [
+            "M03",
+            "M18"
+          ],
+          "exclusive_mutants_count": 2,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 4,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R8": {
+          "req_id": "R8",
+          "requirement": "When ctx.resilient_parsing is True or when --help exits eagerly, requires/conflicts_with checks do not block help or completion; Option.to_info_dict() includes 'requires': list(self.requires) when self.requires is non-empty and 'conflicts_with': list(self.conflicts_with) when self.conflicts_with is non-empty (omitting empty keys so existing info_dict snapshots remain unchanged).",
+          "mapped_f2p_tests": [
+            "test_r8_eager_help_bypasses_dependency_and_target_checks",
+            "test_r8_resilient_parsing_bypasses_dependency_and_target_checks",
+            "test_r8_to_info_dict_includes_requires_and_conflicts_with"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [
+            "M36",
+            "M37"
+          ],
+          "exclusive_mutants_count": 2,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 4,
+          "test_necessary": true,
+          "ablation": null
+        }
+      }
+    },
+    "task_3": {
+      "task_id": "task_3",
+      "slug": "prompt_max_attempts",
+      "mutants_total": 33,
+      "baseline_survivors": 2,
+      "requirements": {
+        "R1": {
+          "req_id": "R1",
+          "requirement": "click.prompt (and its typing overloads in src/click/termui.py) accepts max_attempts: int | None = None, defaulting to None (unbounded retries as before).",
+          "mapped_f2p_tests": [
+            "test_r1_default_none_allows_unbounded_retries",
+            "test_r1_signature_and_module_export"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [
+            "M01"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 3,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R2": {
+          "req_id": "R2",
+          "requirement": "If max_attempts is not None and (isinstance(max_attempts, bool) or not isinstance(max_attempts, int) or max_attempts < 1), click.prompt immediately raises ValueError(\"'max_attempts' must be a positive integer or None.\") before reading input.",
+          "mapped_f2p_tests": [
+            "test_r2_invalid_max_attempts_raises_value_error_immediately"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M04",
+            "M05",
+            "M09",
+            "M11",
+            "M12",
+            "M13"
+          ],
+          "exclusive_mutants_count": 6,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 8,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.6296,
+            "f2p_passed": 17,
+            "f2p_total": 27,
+            "rk_tests_failed_count": 9,
+            "rk_tests_failed_sample": [
+              "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-10]",
+              "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[-1]",
+              "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[0]",
+              "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[1.5]",
+              "tests/test_feature.py::test_r2_invalid_max_attempts_raises_value_error_immediately[3]"
+            ],
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary"
+          }
+        },
+        "R3": {
+          "req_id": "R3",
+          "requirement": "When max_attempts=N (N >= 1), prompt() allows up to N total attempts; if the N-th attempt fails, it raises click.UsageError(f\"Maximum number of attempts ({max_attempts}) exceeded.\") instead of prompting an (N+1)-th time.",
+          "mapped_f2p_tests": [
+            "test_r3_exact_n_attempts_prompts_at_most_n_times",
+            "test_r3_single_attempt_failure_raises_usage_error",
+            "test_r8_clirunner_command_exits_code_2_with_error_message"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R4": {
+          "req_id": "R4",
+          "requirement": "Failed value conversion (value_proc raising UsageError) echoes 'Error: {message}' (respecting hide_input masking and err=err) and increments the failed-attempt count; on reaching max_attempts, raises UsageError after echoing that error line.",
+          "mapped_f2p_tests": [
+            "test_r4_err_flag_routes_conversion_errors_to_stderr",
+            "test_r4_hide_input_masks_entered_value_on_failed_attempts",
+            "test_r4_value_proc_failure_echoes_error_before_raising",
+            "test_r5_confirmation_mismatch_respects_err_and_mixed_failures"
+          ],
+          "mapped_f2p_count": 4,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R5": {
+          "req_id": "R5",
+          "requirement": "When confirmation_prompt is enabled, a confirmation mismatch (value != value2) echoes 'Error: The two entered values do not match.' (with err=err) and increments the failed-attempt count; on reaching max_attempts, raises UsageError after echoing that mismatch error.",
+          "mapped_f2p_tests": [
+            "test_r5_confirmation_mismatch_counts_toward_max_attempts",
+            "test_r5_confirmation_mismatch_respects_err_and_mixed_failures",
+            "test_r7_valid_confirmation_on_final_attempt_succeeds"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [
+            "M33"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 3,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R6": {
+          "req_id": "R6",
+          "requirement": "When default is None and max_attempts is not None, entering an empty string '' at the main prompt counts as 1 failed attempt (raising UsageError once failed attempts reach max_attempts rather than looping forever).",
+          "mapped_f2p_tests": [
+            "test_r6_empty_input_recovery_and_non_none_default",
+            "test_r6_empty_input_without_default_counts_as_failed_attempt"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [
+            "M24",
+            "M26",
+            "M27",
+            "M28",
+            "M29",
+            "M31"
+          ],
+          "exclusive_mutants_count": 6,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 8,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.3704,
+            "f2p_passed": 10,
+            "f2p_total": 27,
+            "rk_tests_failed_count": 1,
+            "rk_tests_failed_sample": [
+              "tests/test_feature.py::test_r6_empty_input_without_default_counts_as_failed_attempt"
+            ],
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary"
+          }
+        },
+        "R7": {
+          "req_id": "R7",
+          "requirement": "If valid input (and matching confirmation when confirmation_prompt is enabled) is supplied on any attempt k <= max_attempts (including k == max_attempts), prompt() returns the converted value.",
+          "mapped_f2p_tests": [
+            "test_r6_empty_input_recovery_and_non_none_default",
+            "test_r7_valid_confirmation_on_final_attempt_succeeds",
+            "test_r7_valid_input_on_kth_attempt_returns_converted_value"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [
+            "M28",
+            "M29"
+          ],
+          "exclusive_mutants_count": 2,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 4,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.3704,
+            "f2p_passed": 10,
+            "f2p_total": 27,
+            "rk_tests_failed_count": 0,
+            "rk_tests_failed_sample": [],
+            "spec_necessary": false,
+            "guessable_requirement": true,
+            "verdict": "guessable_requirement"
+          }
+        },
+        "R8": {
+          "req_id": "R8",
+          "requirement": "EOFError or KeyboardInterrupt prior to reaching max_attempts still raises click.Abort; inside a Click command run via CliRunner, exceeding max_attempts exits with code 2 and prints 'Error: Maximum number of attempts (N) exceeded.'.",
+          "mapped_f2p_tests": [
+            "test_r8_clirunner_command_exits_code_2_with_error_message",
+            "test_r8_eof_before_max_attempts_raises_abort",
+            "test_r8_keyboard_interrupt_before_max_attempts_raises_abort"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 2,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": false,
+          "ablation": null
+        }
+      }
+    },
+    "task_4": {
+      "task_id": "task_4",
+      "slug": "option_help_groups",
+      "mutants_total": 27,
+      "baseline_survivors": 0,
+      "requirements": {
+        "R1": {
+          "req_id": "R1",
+          "requirement": "click.Option.__init__ accepts help_group: str | None = None (forwarded from @click.option), stored as self.help_group; if help_group is a string that is empty or whitespace-only (not help_group.strip()), Option.__init__ raises ValueError(\"'help_group' must be a non-empty string or None.\").",
+          "mapped_f2p_tests": [
+            "test_r1_decorator_rejects_empty_or_whitespace_help_group",
+            "test_r1_option_decorator_forwards_help_group",
+            "test_r1_option_help_group_default_none",
+            "test_r1_option_help_group_stores_string",
+            "test_r1_option_rejects_empty_or_whitespace_help_group"
+          ],
+          "mapped_f2p_count": 5,
+          "exclusive_mutants_killed": [
+            "M12",
+            "M14",
+            "M15",
+            "M16",
+            "M17"
+          ],
+          "exclusive_mutants_count": 5,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 5,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.08,
+            "f2p_passed": 2,
+            "f2p_total": 25,
+            "rk_tests_failed_count": 12,
+            "rk_tests_failed_sample": [
+              "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[   ]",
+              "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[\\t\\n]",
+              "tests/test_feature.py::test_r1_decorator_rejects_empty_or_whitespace_help_group[]",
+              "tests/test_feature.py::test_r1_option_decorator_forwards_help_group",
+              "tests/test_feature.py::test_r1_option_help_group_default_none"
+            ],
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary"
+          }
+        },
+        "R2": {
+          "req_id": "R2",
+          "requirement": "HelpFormatter.write_grouped_dl(self, sections: cabc.Sequence[tuple[str, cabc.Sequence[tuple[str, str]]]], col_max: int = 30, col_spacing: int = 2) -> None writes each non-empty (heading, rows) pair using with self.section(heading): self.write_dl(rows, col_max=col_max, col_spacing=col_spacing), skipping any section whose rows sequence is empty.",
+          "mapped_f2p_tests": [
+            "test_r2_write_grouped_dl_all_empty_and_custom_formatting_args",
+            "test_r2_write_grouped_dl_writes_non_empty_and_skips_empty_sections"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [
+            "M21",
+            "M22",
+            "M26",
+            "M27"
+          ],
+          "exclusive_mutants_count": 4,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 4,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": false,
+            "error": "Target snippet not found in src/click/core.py (edit[0]): '    def __init__(\\n        self,\\n        param_decls: list[str] | None = None,\\n        show_default: bool | str | None = '",
+            "rk_tests_failed": true,
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary (solver failed to produce valid patch without Rk)"
+          }
+        },
+        "R3": {
+          "req_id": "R3",
+          "requirement": "Command.format_options(self, ctx, formatter) partitions visible non-Argument parameter help records by getattr(param, 'help_group', None): options with help_group is None go into 'Options', and options with a string help_group go into a section titled with that exact help_group string.",
+          "mapped_f2p_tests": [
+            "test_r3_command_partitions_options_and_preserves_exact_group_title",
+            "test_r3_custom_parameter_without_help_group_uses_options_section"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [
+            "M01"
+          ],
+          "exclusive_mutants_count": 1,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 1,
+          "test_necessary": true,
+          "ablation": null
+        },
+        "R4": {
+          "req_id": "R4",
+          "requirement": "Section rendering order in Command.format_options: 'Options' is rendered first (if non-empty), followed by named help_group sections in the order each group name is first encountered across self.get_params(ctx); within each section, options appear in declaration order.",
+          "mapped_f2p_tests": [
+            "test_r4_merges_non_contiguous_groups_in_first_seen_and_declaration_order",
+            "test_r4_options_section_rendered_first_when_grouped_declared_earlier"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R5": {
+          "req_id": "R5",
+          "requirement": "Hidden options (hidden=True, where get_help_record(ctx) is None) are excluded; if every option in a named help_group is hidden, that group's heading does not appear in --help.",
+          "mapped_f2p_tests": [
+            "test_r5_all_hidden_named_group_heading_omitted",
+            "test_r5_hidden_options_excluded_from_ungrouped_and_named_groups",
+            "test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R6": {
+          "req_id": "R6",
+          "requirement": "If 'Options' has zero visible records (e.g. add_help_option=False and all visible options specify a help_group), the 'Options' heading is omitted and only the non-empty named group sections are written.",
+          "mapped_f2p_tests": [
+            "test_r6_omits_options_heading_when_add_help_option_false_and_all_grouped",
+            "test_r6_omits_options_heading_when_only_ungrouped_options_are_hidden",
+            "test_r7_group_omits_empty_options_and_renders_groups_before_commands"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R7": {
+          "req_id": "R7",
+          "requirement": "Works seamlessly on click.Group: ungrouped options render under 'Options', named option groups render next, and subcommands render under 'Commands' afterward.",
+          "mapped_f2p_tests": [
+            "test_r7_group_omits_empty_options_and_renders_groups_before_commands",
+            "test_r7_group_renders_options_then_named_groups_then_commands"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R8": {
+          "req_id": "R8",
+          "requirement": "Option.to_info_dict() includes 'help_group': self.help_group when self.help_group is not None (omitted when None so default info_dict output is unchanged).",
+          "mapped_f2p_tests": [
+            "test_r8_option_to_info_dict_includes_help_group"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [
+            "M19",
+            "M20"
+          ],
+          "exclusive_mutants_count": 2,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 2,
+          "test_necessary": true,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": false,
+            "error": "Target snippet not found in src/click/core.py (edit[1]): '    def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:\\n        \"\"\"Given a context and a formatter'",
+            "rk_tests_failed": true,
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary (solver failed to produce valid patch without Rk)"
+          }
+        }
+      }
+    },
+    "task_5": {
+      "task_id": "task_5",
+      "slug": "testing_result_json",
+      "mutants_total": 8,
+      "baseline_survivors": 0,
+      "requirements": {
+        "R1": {
+          "req_id": "R1",
+          "requirement": "click.testing.Result defines a method json(self, **kwargs: t.Any) -> t.Any.",
+          "mapped_f2p_tests": [
+            "test_r1_r3_repeated_calls_return_independent_decoded_objects",
+            "test_r1_result_json_method_exists_and_is_callable"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.875,
+            "f2p_passed": 28,
+            "f2p_total": 32,
+            "rk_tests_failed_count": 0,
+            "rk_tests_failed_sample": [],
+            "spec_necessary": false,
+            "guessable_requirement": true,
+            "verdict": "guessable_requirement"
+          }
+        },
+        "R2": {
+          "req_id": "R2",
+          "requirement": "Result.json(**kwargs) parses JSON strictly from self.stdout (never self.stderr or mixed self.output), so stderr log output written with click.echo(..., err=True) does not interfere with stdout JSON decoding.",
+          "mapped_f2p_tests": [
+            "test_r2_parses_strictly_from_stdout_ignoring_stderr_noise",
+            "test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+            "test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 0.8125,
+            "f2p_passed": 26,
+            "f2p_total": 32,
+            "rk_tests_failed_count": 1,
+            "rk_tests_failed_sample": [
+              "tests/test_feature.py::test_r2_stderr_json_is_not_used_when_stdout_is_empty"
+            ],
+            "spec_necessary": true,
+            "guessable_requirement": false,
+            "verdict": "spec_necessary"
+          }
+        },
+        "R3": {
+          "req_id": "R3",
+          "requirement": "Supports all standard top-level JSON types (object/dict, array/list, string, int, float, bool, null/None) and returns the decoded Python value.",
+          "mapped_f2p_tests": [
+            "test_r1_r3_repeated_calls_return_independent_decoded_objects",
+            "test_r3_top_level_json_types_and_falsy_values"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": {
+            "model": "gemini-3.5-flash-lite",
+            "applied": true,
+            "overall_reward": 1.0,
+            "f2p_passed": 32,
+            "f2p_total": 32,
+            "rk_tests_failed_count": 0,
+            "rk_tests_failed_sample": [],
+            "spec_necessary": false,
+            "guessable_requirement": true,
+            "verdict": "guessable_requirement"
+          }
+        },
+        "R4": {
+          "req_id": "R4",
+          "requirement": "Forwards any keyword arguments **kwargs (such as parse_float, parse_int, object_hook) directly to json.loads(self.stdout, **kwargs).",
+          "mapped_f2p_tests": [
+            "test_r4_forwards_object_hook_kwarg",
+            "test_r4_forwards_parse_float_and_parse_int_kwargs"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R5": {
+          "req_id": "R5",
+          "requirement": "When self.stdout is empty or contains only whitespace (not self.stdout.strip()), Result.json() raises ValueError(\"Cannot decode JSON from empty stdout.\").",
+          "mapped_f2p_tests": [
+            "test_r2_stderr_json_is_not_used_when_stdout_is_empty",
+            "test_r5_empty_stdout_raises_value_error",
+            "test_r5_whitespace_only_stdout_raises_value_error"
+          ],
+          "mapped_f2p_count": 3,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R6": {
+          "req_id": "R6",
+          "requirement": "When self.stdout is non-empty and not valid JSON, json.loads raises json.JSONDecodeError (a ValueError subclass), propagated unmodified.",
+          "mapped_f2p_tests": [
+            "test_r6_malformed_json_propagates_json_decode_error"
+          ],
+          "mapped_f2p_count": 1,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R7": {
+          "req_id": "R7",
+          "requirement": "Result.json() decodes self.stdout even when self.exit_code != 0 (supporting CLI commands that emit JSON error bodies on non-zero exit).",
+          "mapped_f2p_tests": [
+            "test_r7_nonzero_exit_via_ctx_exit_with_stderr_still_parses_stdout_json",
+            "test_r7_nonzero_exit_via_sys_exit_still_parses_stdout_json"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        },
+        "R8": {
+          "req_id": "R8",
+          "requirement": "Decodes non-ASCII UTF-8 characters via self.stdout using self.runner.charset.",
+          "mapped_f2p_tests": [
+            "test_r8_decodes_custom_runner_charset_latin1",
+            "test_r8_decodes_utf8_non_ascii_characters"
+          ],
+          "mapped_f2p_count": 2,
+          "exclusive_mutants_killed": [],
+          "exclusive_mutants_count": 0,
+          "baseline_survivors": 0,
+          "survivors_without_rk_tests": 0,
+          "test_necessary": false,
+          "ablation": null
+        }
+      }
+    }
+  },
+  "summary": {
+    "total_requirements": 40,
+    "mapped_to_f2p": 40,
+    "with_exclusive_mutants_test_necessary": 21,
+    "ablated_requirements": 15,
+    "spec_necessary_count": 11,
+    "guessable_count": 4,
+    "llm_stats": {
+      "calls": 15,
+      "prompt_tokens": 66764,
+      "completion_tokens": 18203,
+      "total_tokens": 84967,
+      "errors": 3,
+      "consecutive_errors": 0,
+      "by_role": {
+        "BLIND_SOLVER_A": {
+          "calls": 15,
+          "prompt_tokens": 66764,
+          "completion_tokens": 18203,
+          "total_tokens": 84967
+        }
+      },
+      "by_model": {
+        "gemini-3.5-flash-lite": {
+          "calls": 15,
+          "prompt_tokens": 66764,
+          "completion_tokens": 18203,
+          "total_tokens": 84967
+        }
+      }
+    },
+    "elapsed_seconds": 166.1
+  }
+}

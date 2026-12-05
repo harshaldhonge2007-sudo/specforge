@@ -13,7 +13,7 @@
       "classification": "pass"
     },
     "solver_b": {
-      "model": "gemini-3-flash",
+      "model": "gemini-3.5-flash-lite",
       "applied": true,
       "reward": 1.0,
       "f2p_passed": 32,

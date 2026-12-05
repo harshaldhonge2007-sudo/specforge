@@ -47,19 +47,20 @@ def _render_tasks_table() -> str:
         f2p = r["f2p_count"]
         p2p = f"{r['p2p_count']:,}"
         # Mutation from mutation_deep.json if available, else ledger
-        mt = mut.get("tasks", {}).get(tid)
+        mut_map = mut.get("tasks", mut) if isinstance(mut, dict) else {}
+        mt = mut_map.get(tid)
         if mt:
             kill_str = f"**{mt['kill_pct']}** (`{mt['killed']}/{mt['mutants_total']}`)"
         else:
             kill_str = f"**{r['mutationPct']}**"
         # Difficulty from difficulty.json
         dt = diff.get("tasks", {}).get(tid, {})
-        bm = dt.get("by_model", {})
+        bm = dt.get("per_model") or dt.get("by_model") or {}
         if bm:
             lite = bm.get("gemini-3.5-flash-lite", {})
             fl = bm.get("gemini-3-flash", {})
             pr = bm.get("gemini-4-pro", {})
-            diff_str = f"`{lite.get('passed', '-')}/{lite.get('k', '-')}` · `{fl.get('passed', '-')}/{fl.get('k', '-')}` · `{pr.get('passed', '-')}/{pr.get('k', '-')}`"
+            diff_str = f"`{lite.get('passed', '-')}/{lite.get('k_samples', lite.get('k', '-'))}` · `{fl.get('passed', '-')}/{fl.get('k_samples', fl.get('k', '-'))}` · `{pr.get('passed', '-')}/{pr.get('k_samples', pr.get('k', '-'))}`"
         else:
             diff_str = "—"
         g2b_ok = r.get("gates", {}).get("G2b", "PASS")
@@ -84,9 +85,20 @@ def _render_mutation_table() -> str:
     tot_p2p = 0
     tot_p2p_only = 0
     tot_surv = 0
-    for tid, t in sorted(mut.get("tasks", {}).items()):
+    mut_map = mut.get("tasks", mut) if isinstance(mut, dict) else {}
+    for tid, t in sorted(mut_map.items()):
+        if not tid.startswith("task_") or not isinstance(t, dict):
+            continue
         slug = t.get("slug", "")
+        if not slug:
+            tcfg_p = OUT / tid / "task.toml"
+            if tcfg_p.is_file():
+                m_slug = re.search(r'slug\s*=\s*"([^"]+)"', tcfg_p.read_text())
+                slug = m_slug.group(1) if m_slug else ""
+        patch_p = OUT / tid / "solution" / "solution.patch"
         el = int(t.get("exec_added_lines", 0))
+        if el == 0 and patch_p.is_file():
+            el = sum(1 for l in patch_p.read_text().splitlines() if l.startswith("+") and not l.startswith("+++") and l[1:].strip() and not l[1:].strip().startswith(("#", "\"\"\"", "'''")))
         mt = int(t.get("mutants_total", 0))
         kf = int(t.get("killed", 0))
         kp = int(t.get("p2p_killed_count", 0))

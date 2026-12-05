@@ -21,7 +21,21 @@ from typing import Any
 
 PLACEHOLDER_PREFIXES = ("your_", "sk-your", "replace_", "placeholder", "insert_", "todo")
 
+# Provider-agnostic OpenAI-compatible presets (G11): any OpenAI-compatible endpoint works
+# via SPECFORGE_<ROLE>_BASE_URL / SPECFORGE_<ROLE>_API_KEY_ENV or SPECFORGE_BASE_URL.
+PROVIDER_BASE_URLS: dict[str, str] = {
+    "GEMINI_API_KEY": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "OPENROUTER_API_KEY": "https://openrouter.ai/api/v1",
+    "GROQ_API_KEY": "https://api.groq.com/openai/v1",
+    "TOGETHER_API_KEY": "https://api.together.xyz/v1",
+    "OLLAMA_API_KEY": "http://127.0.0.1:11434/v1",
+    "LMSTUDIO_API_KEY": "http://127.0.0.1:1234/v1",
+}
+
+LOCAL_KEY_ENVS = {"OLLAMA_API_KEY", "LMSTUDIO_API_KEY"}
+
 STAGE_ROLE_MAP: dict[str, tuple[str, ...]] = {
+    "03_ideate": ("IDEATOR", "GENERATOR"),
     "04_contract": ("CONTRACT", "GENERATOR"),
     "05a_solution": ("SOLUTION", "GENERATOR"),
     "05b_tests": ("TESTS", "GENERATOR"),
@@ -181,10 +195,17 @@ class CassetteClient:
             if api_key_env == "GEMINI_API_KEY":
                 base_url = os.environ.get(
                     "GEMINI_BASE_URL",
-                    "https://generativelanguage.googleapis.com/v1beta/openai/",
+                    PROVIDER_BASE_URLS["GEMINI_API_KEY"],
                 ).strip()
+            elif api_key_env in PROVIDER_BASE_URLS:
+                prefix = api_key_env.replace("_API_KEY", "")
+                base_url = os.environ.get(f"{prefix}_BASE_URL", PROVIDER_BASE_URLS[api_key_env]).strip()
             else:
-                base_url = os.environ.get("OPENAI_BASE_URL", "").strip() or None
+                base_url = (
+                    os.environ.get("SPECFORGE_BASE_URL", "").strip()
+                    or os.environ.get("OPENAI_BASE_URL", "").strip()
+                    or None
+                )
 
         return resolved_role, resolved_model, api_key_env, base_url
 
@@ -272,7 +293,9 @@ class CassetteClient:
 
         resolved_role, resolved_model, api_key_env, base_url = self.resolve_route(stage, role=role)
         key = os.environ.get(api_key_env)
-        if not is_valid_api_key(key):
+        if api_key_env in LOCAL_KEY_ENVS and not key:
+            key = "local-no-key-required"
+        elif not is_valid_api_key(key):
             raise RuntimeError(
                 f"Live LLM call requested for role {resolved_role} without a valid {api_key_env} "
                 "(detected unset or placeholder key). Pass --replay to reproduce "
@@ -295,7 +318,7 @@ class CassetteClient:
 
         from openai import OpenAI
 
-        client = OpenAI(api_key=key, base_url=base_url)
+        client = OpenAI(api_key=key, base_url=base_url, timeout=90.0)
         kwargs: dict[str, Any] = {
             "model": resolved_model,
             "temperature": temperature,

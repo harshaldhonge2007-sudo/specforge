@@ -1,0 +1,19 @@
+{
+  "gate": "G5",
+  "solvers": {
+    "solver_a": {
+      "model": "gemini-3.5-flash-lite",
+      "applied": true,
+      "reward": 1.0,
+      "classification": "pass"
+    },
+    "solver_b": {
+      "model": "gemini-3.5-flash",
+      "applied": true,
+      "reward": 1.0,
+      "classification": "pass"
+    }
+  },
+  "shared_f2p_failures": [],
+  "pass": true
+}

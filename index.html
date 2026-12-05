@@ -42,6 +42,9 @@
           <li><a href="#tasks">Tasks</a></li>
           <li><a href="#gauntlet">Gauntlet</a></li>
           <li><a href="#matrix">Matrix</a></li>
+          <li><a href="#funnel">Funnel</a></li>
+          <li><a href="#difficulty">Difficulty</a></li>
+          <li><a href="#evidence">Evidence</a></li>
         </ul>
       </nav>
 
@@ -63,9 +66,12 @@
       <li><a href="#tasks" data-sec="tasks" data-label="02 Tasks" aria-label="Jump to Tasks"></a></li>
       <li><a href="#gauntlet" data-sec="gauntlet" data-label="03 Gauntlet" aria-label="Jump to Gauntlet"></a></li>
       <li><a href="#matrix" data-sec="matrix" data-label="04 Matrix" aria-label="Jump to Matrix"></a></li>
-      <li><a href="#ledger" data-sec="ledger" data-label="05 Ledger" aria-label="Jump to Ledger"></a></li>
-      <li><a href="#replay" data-sec="replay" data-label="06 Replay" aria-label="Jump to Replay"></a></li>
-      <li><a href="#scope" data-sec="scope" data-label="07 Scope" aria-label="Jump to Scope"></a></li>
+      <li><a href="#funnel" data-sec="funnel" data-label="05 Funnel" aria-label="Jump to Factory Funnel"></a></li>
+      <li><a href="#difficulty" data-sec="difficulty" data-label="06 Difficulty" aria-label="Jump to Difficulty Ladder"></a></li>
+      <li><a href="#evidence" data-sec="evidence" data-label="07 Evidence" aria-label="Jump to Requirement Evidence"></a></li>
+      <li><a href="#ledger" data-sec="ledger" data-label="08 Ledger" aria-label="Jump to Ledger"></a></li>
+      <li><a href="#replay" data-sec="replay" data-label="09 Replay" aria-label="Jump to Replay"></a></li>
+      <li><a href="#scope" data-sec="scope" data-label="10 Scope" aria-label="Jump to Scope"></a></li>
     </ol>
   </nav>
 
@@ -248,7 +254,67 @@
       </div>
     </section>
 
-    <!-- 05 Ledger: Compact Typographic Rows -->
+    <!-- 05 Factory Funnel (Stage 03b Ideator + Deterministic Filter Yield) -->
+    <section class="sec-full sec-compact" id="funnel" aria-labelledby="funnel-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="funnel-heading"><span>Factory funnel.</span></h2>
+          <span class="mono sf-badge" id="funnel-meta">Stage 03b Ideator</span>
+        </div>
+        <div class="sf-funnel-bars" id="funnel-bars" aria-label="Ideation funnel stage counts"></div>
+        <div class="sf-table-wrap">
+          <table class="sf-data-table mono" id="funnel-table" aria-label="Ideated candidate outcomes and rejection reasons">
+            <thead>
+              <tr><th>Candidate</th><th>Subsystem × Type</th><th>Status</th><th>Rejection Stage &amp; Reason</th></tr>
+            </thead>
+            <tbody id="funnel-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Difficulty Ladder (Pass-Rate Heatmap + Before/After Amplification) -->
+    <section class="sec-full sec-compact" id="difficulty" aria-labelledby="difficulty-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="difficulty-heading"><span>Difficulty ladder.</span></h2>
+          <span class="mono sf-badge" id="difficulty-meta">Gate G7 Calibration</span>
+        </div>
+        <div class="sf-diff-grid">
+          <div class="sf-table-wrap">
+            <table class="sf-data-table mono" id="difficulty-heatmap" aria-label="Pass-rate heatmap per task and model">
+              <thead>
+                <tr><th>Task</th><th>Flash-Lite</th><th>Flash</th><th>Pro</th><th>Tier</th></tr>
+              </thead>
+              <tbody id="difficulty-tbody"></tbody>
+            </table>
+          </div>
+          <div class="sf-amp-card mono" id="amp-card" aria-label="Complexity Amplifier before and after"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Requirement Evidence Chain (Rk x Tests x Exclusive Mutants x Spec-Necessity Ablation) -->
+    <section class="sec-full sec-compact" id="evidence" aria-labelledby="evidence-heading">
+      <div class="container">
+        <div class="sec-head">
+          <h2 class="line-heading" id="evidence-heading"><span>Evidence chain.</span></h2>
+          <span class="mono sf-badge" id="evidence-meta">40 Requirements</span>
+        </div>
+        <div class="sf-ev-kpis mono" id="evidence-kpis"></div>
+        <div class="sf-ev-tabs mono" id="evidence-tabs" role="tablist" aria-label="Select task for requirement evidence"></div>
+        <div class="sf-table-wrap">
+          <table class="sf-data-table mono" id="evidence-table" aria-label="Requirement level evidence chain">
+            <thead>
+              <tr><th>Req</th><th>Mapped F2P</th><th>Exclusive Mutants</th><th>Survivors Δ</th><th>Spec-Necessity Ablation</th></tr>
+            </thead>
+            <tbody id="evidence-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Ledger: Compact Typographic Rows -->
     <section class="sec-full sec-compact" id="ledger" aria-labelledby="ledger-heading">
       <div class="container">
         <div class="sec-head">

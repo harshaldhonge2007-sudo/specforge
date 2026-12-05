@@ -295,6 +295,66 @@ def g2b_prompt_leakage(task_dir: Path) -> dict[str, Any]:
     return {"gate": "G2b", **findings, "pass": not any(findings.values())}
 
 
+# Patterns in inline code spans / fenced blocks that dictate internal implementation rather than public behavior.
+_G2C_IMPL_SPAN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
+    ("stdlib_call_on_self", re.compile(r"\b(?:json\.loads|json\.dumps|re\.compile|re\.match|re\.search|re\.fullmatch)\(\s*self\.")),
+    ("negated_self_method_expr", re.compile(r"\bnot\s+self\.[A-Za-z_][A-Za-z0-9_.]*\.[A-Za-z_]+\(")),
+    ("private_attr_access", re.compile(r"\bself\._[A-Za-z0-9]\w*")),
+    ("internal_reflect_call", re.compile(r"\b(?:setattr|delattr)\(")),
+    ("internal_dict_mutation", re.compile(r"\.setdefault\(")),
+    ("control_flow_statement", re.compile(r"^\s*(?:for\s+\w+\s+in\s+|while\s+.+:|return\s+(?!None\b|True\b|False\b))")),
+]
+
+
+def g2c_behavioral_spec(task_dir: Path) -> dict[str, Any]:
+    """Gate G2c (Behavioral-Spec Check): flag code spans in instruction.md that dictate
+    internal implementation expressions (call expressions on internals, private attributes,
+    step-by-step control flow) rather than public signatures, public names, or error strings.
+    """
+    instr = (task_dir / "instruction.md").read_text()
+    contract_p = task_dir / "reports" / "contract.json"
+    err_spans: list[str] = []
+    if contract_p.is_file():
+        for tmpl in json.loads(contract_p.read_text()).get("error_messages", []):
+            err_spans += [x.strip() for x in re.split(r"\{[^}]*\}|<[^>]*>", tmpl) if len(x.strip()) >= 6]
+
+    flagged: list[dict[str, str]] = []
+
+    def _check_span(span: str, source: str) -> None:
+        s = span.strip()
+        if not s:
+            return
+        # Exempt public def/class signatures and verbatim contract error messages
+        if re.match(r"^(?:async\s+)?(?:def|class)\s+[A-Za-z]\w*", s):
+            return
+        if any(ep in s for ep in err_spans):
+            return
+        for rule_name, pat in _G2C_IMPL_SPAN_PATTERNS:
+            if pat.search(s):
+                flagged.append({"rule": rule_name, "source": source, "snippet": s[:120]})
+                break
+
+    # 1. Inline backtick code spans
+    for m in re.finditer(r"`([^`\n]+)`", instr):
+        _check_span(m.group(1), "inline_code")
+
+    # 2. Fenced code blocks (skip blocks that are pure public signatures or CLI examples)
+    for m in re.finditer(r"```(?:python|py)?\n(.*?)```", instr, flags=re.DOTALL):
+        block = m.group(1)
+        for line in block.splitlines():
+            ls = line.strip()
+            if not ls or ls.startswith(("#", "@click.", "def ", "class ")):
+                continue
+            _check_span(ls, "fenced_block")
+
+    return {
+        "gate": "G2c",
+        "flagged_implementation_spans": flagged,
+        "flagged_count": len(flagged),
+        "pass": len(flagged) == 0,
+    }
+
+
 def g3_traceability(task_dir: Path) -> dict[str, Any]:
     contract = json.loads((task_dir / "reports" / "contract.json").read_text())
     reqs = set(contract["requirements"].keys())
@@ -368,10 +428,21 @@ MUTATION_OPERATORS: list[tuple[str, str, str]] = [
     ("isinstance_int_to_bool", r"isinstance\(([^,]+),\s*int\)", r"isinstance(\1, float)"),
     ("isinstance_str_to_bytes", r"isinstance\(([^,]+),\s*str\)", r"isinstance(\1, bytes)"),
     ("inc_1_to_2", r"\+= ?1\b", "+= 2"),
+    ("inc_1_to_0", r"\+= ?1\b", "+= 0"),
     ("plus_1_to_2", r"\+ 1\b", "+ 2"),
+    ("plus_1_to_0", r"\+ 1\b", "+ 0"),
     ("minus_1_to_0", r"- 1\b", "- 0"),
+    ("minus_1_to_2", r"- 1\b", "- 2"),
     ("zero_to_one", r"(?<=[= (\[,])0\b", "1"),
     ("one_to_two", r"(?<=[= (\[,])1\b", "2"),
+    ("exc_value_to_type_error", r"\bValueError\(", "TypeError("),
+    ("exc_type_to_value_error", r"\bTypeError\(", "ValueError("),
+    ("exc_usage_to_bad_param", r"\bUsageError\(", "BadParameter("),
+    ("early_return_drop", r"^(\s{8,})return\b.*$", r"\1pass"),
+    ("del_write_dl_call", r"^(\s*)self\.write_dl\(.+\)$", r"\1pass"),
+    ("del_echo_call", r"^(\s*)echo\(.+\)$", r"\1pass"),
+    ("str_literal_empty", r'^(\s*return\s+)"([^"]+)"', r'\1""'),
+    ("swap_setdefault_args", r"\.setdefault\(([^,]+),\s*([^)]+)\)", r".setdefault(\2, \1)"),
     ("group_idx_1_to_2", r"\.group\(1\)", ".group(2)"),
     ("group_idx_2_to_1", r"\.group\(2\)", ".group(1)"),
     ("opts_idx_0_to_1", r"\.opts\[0\]", ".opts[1]"),
@@ -403,6 +474,9 @@ MUTATION_OPERATORS: list[tuple[str, str, str]] = [
 
 DEF_LINE_MUTATIONS: list[tuple[str, str, str]] = [
     ("default_none_to_sentinel", r"=\s*None(?=\s*,|\s*\))", '= "__mut__"'),
+    ("default_true_to_false", r"=\s*True(?=\s*,|\s*\))", "= False"),
+    ("default_false_to_true", r"=\s*False(?=\s*,|\s*\))", "= True"),
+    ("default_zero_to_one", r"=\s*0(?=\s*,|\s*\))", "= 1"),
     ("default_col_max", r"col_max:\s*int\s*=\s*30", "col_max: int = 1"),
     ("default_col_spacing", r"col_spacing:\s*int\s*=\s*2", "col_spacing: int = 0"),
 ]
@@ -722,6 +796,7 @@ def run_gauntlet(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, Any]:
     g1 = g1_baseline_and_oracle(task_dir, repeats=3, repo_dir=repo_dir)
     g2 = g2_hidden_names(task_dir, repo_dir=repo_dir)
     g2b = g2b_prompt_leakage(task_dir)
+    g2c = g2c_behavioral_spec(task_dir)
     g3 = g3_traceability(task_dir)
     g4_path = task_dir / "reports" / "mutation.json"
     g4 = g4_mutation(task_dir, repo_dir=repo_dir)
@@ -734,8 +809,8 @@ def run_gauntlet(task_dir: Path, repo_dir: Path = V.CLICK) -> dict[str, Any]:
 
     summary = {
         "task_dir": task_dir.name,
-        "gates": {"G0": g0, "G1": g1, "G2": g2, "G2b": g2b, "G3": g3, "G4": g4, "G5": g5, "G6": g6},
-        "all_passed": all(x["pass"] for x in (g0, g1, g2, g2b, g3, g4, g5, g6)),
+        "gates": {"G0": g0, "G1": g1, "G2": g2, "G2b": g2b, "G2c": g2c, "G3": g3, "G4": g4, "G5": g5, "G6": g6},
+        "all_passed": all(x["pass"] for x in (g0, g1, g2, g2b, g2c, g3, g4, g5, g6)),
     }
     (task_dir / "reports" / "gauntlet.json").write_text(json.dumps(summary, indent=2) + "\n")
     return summary

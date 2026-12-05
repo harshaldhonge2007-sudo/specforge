@@ -2,7 +2,7 @@
 
 ## Overview
 
-CLI tools built with Click frequently emit machine-readable JSON payloads to standard output (for example, via `--format json` flags or structured error payloads) alongside diagnostic messages or logs written to standard error (`click.echo(..., err=True)`). Add a `Result.json()` convenience method to `click.testing.Result` so test suites can directly parse JSON output emitted by `CliRunner.invoke()` without boilerplate `json.loads(...)` calls or accidental corruption from mixed stderr output.
+CLI tools built with Click frequently emit machine-readable JSON payloads to standard output (for example, via `--format json` flags or structured error payloads) alongside diagnostic messages or logs written to standard error (`click.echo(..., err=True)`). Add a `Result.json()` convenience method to `click.testing.Result` so test suites can directly parse JSON output emitted by `CliRunner.invoke()` without boilerplate parsing calls or accidental corruption from mixed stderr output.
 
 ## Specification
 
@@ -16,9 +16,9 @@ Ensure `Result` remains properly exported in `click.testing` with full static ty
 
 ### 2. Stream Isolation (`self.stdout` Only)
 
-- `Result.json(**kwargs)` must read and decode exclusively from `self.stdout` (never `self.output` or `self.stderr`).
+- `Result.json(**kwargs)` must read and decode exclusively from standard output (never combined output or standard error).
 - Diagnostic output or logs written to standard error (e.g., `click.echo("warning", err=True)`) must never interfere with or corrupt JSON decoding from standard output.
-- Because `self.stdout` decodes `self.stdout_bytes` using `self.runner.charset`, `Result.json()` must honour `self.runner.charset` (including non-ASCII UTF-8 characters and custom runner charsets) via `self.stdout`.
+- Because the standard output stream decodes output bytes using the configured runner charset, `Result.json()` must honour the configured charset (including non-ASCII UTF-8 characters and custom runner charsets) via the standard output source.
 
 ### 3. Supported JSON Values & Keyword Forwarding
 
@@ -30,26 +30,26 @@ Ensure `Result` remains properly exported in `click.testing` with full static ty
   - Floating-point numbers (`float`)
   - Booleans (`bool`: `True` / `False`)
   - Null (`None` for `"null"`)
-- Forward all keyword arguments `**kwargs` (such as `parse_float`, `parse_int`, `object_hook`, `object_pairs_hook`, `cls`, etc.) directly to `json.loads(self.stdout, **kwargs)`.
+- Forward all keyword arguments `**kwargs` (such as `parse_float`, `parse_int`, `object_hook`, `object_pairs_hook`, `cls`, etc.) directly to the underlying deserialization mechanism processing standard output.
 
 ### 4. Exit Code Independence
 
-- `Result.json()` must decode `self.stdout` regardless of `self.exit_code` (for example, when `self.exit_code != 0` and a command emits a structured JSON error body to `stdout` before exiting with a non-zero status).
+- `Result.json()` must decode standard output regardless of the exit code status (for example, when the exit code is non-zero and a command emits a structured JSON error body to standard output before exiting with a non-zero status).
 
 ### 5. Error Handling
 
-- **Empty or whitespace-only stdout:** When `self.stdout` is empty (`""`) or contains only whitespace (`not self.stdout.strip()`), `Result.json()` must raise `ValueError` with the exact message:
+- **Empty or whitespace-only stdout:** When standard output is empty (`""`) or contains only whitespace, `Result.json()` must raise `ValueError` with the exact message:
 
       ValueError("Cannot decode JSON from empty stdout.")
 
-- **Malformed non-empty stdout:** When `self.stdout` contains non-whitespace characters that are not valid JSON, `json.loads(self.stdout, **kwargs)` must raise `json.JSONDecodeError` (a `ValueError` subclass) unchanged without wrapping or altering the exception.
+- **Malformed non-empty stdout:** When standard output contains non-whitespace characters that are not valid JSON, the underlying deserialization mechanism must raise `json.JSONDecodeError` (a `ValueError` subclass) unchanged without wrapping or altering the exception.
 
 ## Acceptance Criteria
 
 1. `click.testing.Result.json(self, **kwargs: t.Any) -> t.Any` is defined with complete type annotations and docstring.
 2. Valid top-level JSON values (`dict`, `list`, `str`, `int`, `float`, `bool`, `None` for `"null"`) written to `stdout` are returned accurately.
 3. Writing text to `stderr` (e.g., `click.echo(..., err=True)`) alongside valid JSON on `stdout` does not affect `result.json()`.
-4. Arbitrary `**kwargs` are passed straight through to `json.loads(self.stdout, **kwargs)`.
-5. Empty (`""`) or whitespace-only (`"   \n\t  "`) `self.stdout` raises `ValueError("Cannot decode JSON from empty stdout.")` verbatim.
-6. Non-empty invalid JSON on `stdout` raises `json.JSONDecodeError` unmodified.
-7. `result.json()` succeeds when `result.exit_code != 0` as long as `self.stdout` contains valid JSON, and properly decodes text according to `self.runner.charset`.
+4. Arbitrary `**kwargs` are passed straight through to the underlying JSON parsing function alongside standard output.
+5. Empty (`""`) or whitespace-only (`"   \n\t  "`) standard output raises `ValueError("Cannot decode JSON from empty stdout.")` verbatim.
+6. Non-empty invalid JSON on standard output raises `json.JSONDecodeError` unmodified.
+7. `result.json()` succeeds when the exit code is non-zero as long as standard output contains valid JSON, and properly decodes text according to the runner charset.

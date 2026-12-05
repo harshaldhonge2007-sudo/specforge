@@ -106,24 +106,42 @@ def _forge_single_ideated_slot(
     finally:
         shutil.rmtree(tmp_base, ignore_errors=True)
 
-    # Stage 05a: Solution (edit-JSON format for reliable git diff)
-    files_blob = "\n\n".join(f"### {k}\n```python\n{v[:14000]}\n```" for k, v in snippets.items())
+    # Stage 05a: Solution (edit-JSON format for reliable git diff, with 1 retry on parse/target miss)
+    files_blob = "\n\n".join(f"### {k}\n```python\n{v[:24000]}\n```" for k, v in snippets.items())
     s_sys = (
         "You are Stage 05a (Isolated Reference Solution Generator) of SpecForge for pallets/click@8.5.0. "
         "Emit ONLY valid JSON with key `edits`: a list of objects "
         '{"path": "src/click/...", "target": "<exact existing snippet from base>", "replacement": "<new snippet>"}. '
+        "Keep each `target` short (5-15 exact contiguous lines from the excerpt below). "
         "Never touch tests/, never use network imports, and avoid adding new top-level imports in __init__.py."
     )
     s_usr = f"## Feature Contract\n```json\n{json.dumps(contract, indent=2)}\n```\n\n## Base Source Excerpts\n{files_blob}"
-    try:
-        s_rec = client.complete(task_id=tid, stage="05a_solution", system_prompt=s_sys, user_prompt=s_usr, json_mode=True, temperature=0.1)
-        diff_txt, err = RLS._apply_edits_to_git_diff(repo_dir, base_commit, s_rec["response_text"])
-        if err or not diff_txt.strip():
-            raise ValueError(f"Solution diff error: {err}")
-        (stage_dir / "solution.patch").write_text(diff_txt)
-    except Exception as exc:
+    s_rec = None
+    diff_txt = ""
+    last_s_err = ""
+    for s_try in range(2):
+        try:
+            usr_now = s_usr if s_try == 0 else f"## Previous Edit Error\n{last_s_err}\n\n{s_usr}"
+            s_rec = client.complete(
+                task_id=tid,
+                stage="05a_solution" if s_try == 0 else "05a_solution_retry",
+                system_prompt=s_sys,
+                user_prompt=usr_now,
+                json_mode=True,
+                temperature=0.1,
+            )
+            diff_txt, err = RLS._apply_edits_to_git_diff(repo_dir, base_commit, s_rec["response_text"])
+            if err or not diff_txt.strip():
+                last_s_err = f"Solution diff error: {err}"
+                continue
+            (stage_dir / "solution.patch").write_text(diff_txt)
+            last_s_err = ""
+            break
+        except Exception as exc:
+            last_s_err = str(exc)
+    if last_s_err or s_rec is None:
         res["rejection_stage"] = "packaged"
-        res["rejection_reason"] = f"Stage 05a solution failed: {str(exc)[:180]}"
+        res["rejection_reason"] = f"Stage 05a solution failed: {last_s_err[:180]}"
         return res
 
     # Stage 05b: Tests
@@ -247,17 +265,17 @@ def main() -> int:
     args = ap.parse_args()
 
     L.load_dotenv_clean(ROOT)
-    # Route all roles to verified live Gemini models via env vars (overridable by caller)
+    # Route roles to verified live Gemini models via env vars (overridable by caller)
     os.environ.setdefault("SPECFORGE_IDEATOR_API_KEY_ENV", "GEMINI_API_KEY")
-    os.environ.setdefault("SPECFORGE_IDEATOR_MODEL", "gemini-3.5-flash")
+    os.environ.setdefault("SPECFORGE_IDEATOR_MODEL", "gemini-3.5-flash-lite")
     os.environ.setdefault("SPECFORGE_GENERATOR_API_KEY_ENV", "GEMINI_API_KEY")
-    os.environ.setdefault("SPECFORGE_GENERATOR_MODEL", "gemini-3.5-flash")
+    os.environ.setdefault("SPECFORGE_GENERATOR_MODEL", "gemini-3.5-flash-lite")
     os.environ.setdefault("SPECFORGE_REPAIR_API_KEY_ENV", "GEMINI_API_KEY")
-    os.environ.setdefault("SPECFORGE_REPAIR_MODEL", "gemini-3.8-flash")
+    os.environ.setdefault("SPECFORGE_REPAIR_MODEL", "gemini-3.5-flash-lite")
     os.environ.setdefault("SPECFORGE_BLIND_SOLVER_A_API_KEY_ENV", "GEMINI_API_KEY")
     os.environ.setdefault("SPECFORGE_BLIND_SOLVER_A_MODEL", "gemini-3.5-flash-lite")
     os.environ.setdefault("SPECFORGE_BLIND_SOLVER_B_API_KEY_ENV", "GEMINI_API_KEY")
-    os.environ.setdefault("SPECFORGE_BLIND_SOLVER_B_MODEL", "gemini-3.8-flash")
+    os.environ.setdefault("SPECFORGE_BLIND_SOLVER_B_MODEL", "gemini-3.5-flash-lite")
 
     out_root = Path(args.out).resolve()
     cassettes_dir = Path(args.cassettes).resolve()

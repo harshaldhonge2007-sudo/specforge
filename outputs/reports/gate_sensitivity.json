@@ -1,7 +1,7 @@
 {
   "sensitivity": {
-    "fixtures": 15,
-    "tripped": 15,
+    "fixtures": 16,
+    "tripped": 16,
     "pass": true,
     "results": [
       {
@@ -13,6 +13,7 @@
           "G0": false,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -28,9 +29,10 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.3
+        "seconds": 1.6
       },
       {
         "fixture": "N2",
@@ -41,6 +43,7 @@
           "G0": false,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -53,9 +56,10 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.2
+        "seconds": 1.8
       },
       {
         "fixture": "N3",
@@ -66,6 +70,7 @@
           "G0": false,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -78,9 +83,10 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.4
+        "seconds": 1.9
       },
       {
         "fixture": "N4",
@@ -91,6 +97,7 @@
           "G0": false,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -103,9 +110,10 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.3
+        "seconds": 1.7
       },
       {
         "fixture": "N5",
@@ -116,6 +124,7 @@
           "G0": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G1": false
         },
@@ -139,9 +148,10 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 14.7
+        "seconds": 22.9
       },
       {
         "fixture": "N6",
@@ -152,6 +162,7 @@
           "G0": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G1": false
         },
@@ -199,9 +210,10 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 15.1
+        "seconds": 23.3
       },
       {
         "fixture": "N9",
@@ -212,21 +224,23 @@
           "G0": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G4": false
         },
         "tripped": true,
         "detail": {
-          "G4_kill_pct": "72.7%",
-          "G4_mutants": 33,
+          "G4_kill_pct": "75.0%",
+          "G4_mutants": 36,
           "G0_flags": {
             "clean_apply": true
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 14.9
+        "seconds": 25.0
       },
       {
         "fixture": "N10",
@@ -250,7 +264,7 @@
             "tests/test_feature.py::test_r3_top_level_json_types_and_falsy_values[\"hello world\"-hello world]"
           ]
         },
-        "seconds": 14.2
+        "seconds": 21.8
       },
       {
         "fixture": "N12",
@@ -261,6 +275,7 @@
           "G0": false,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G6": false
         },
@@ -278,9 +293,45 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.2
+        "seconds": 2.0
+      },
+      {
+        "fixture": "N13",
+        "task": 1,
+        "expected_gate": "G2c",
+        "description": "instruction dictates internal implementation expression",
+        "gates": {
+          "G0": true,
+          "G2": true,
+          "G2b": true,
+          "G2c": false,
+          "G3": true
+        },
+        "tripped": true,
+        "detail": {
+          "G0_flags": {
+            "clean_apply": true
+          },
+          "G2_flags": {},
+          "G2b_flags": {},
+          "G2c_flags": [
+            {
+              "rule": "stdlib_call_on_self",
+              "source": "inline_code",
+              "snippet": "json.loads(self.stdout, **kwargs)"
+            },
+            {
+              "rule": "negated_self_method_expr",
+              "source": "inline_code",
+              "snippet": "not self.stdout.strip()"
+            }
+          ],
+          "G3_flags": {}
+        },
+        "seconds": 1.8
       },
       {
         "fixture": "N7a",
@@ -291,6 +342,7 @@
           "G0": true,
           "G2": false,
           "G2b": true,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -304,9 +356,10 @@
             ]
           },
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.3
+        "seconds": 1.8
       },
       {
         "fixture": "N7b",
@@ -317,6 +370,7 @@
           "G0": true,
           "G2": false,
           "G2b": true,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -330,9 +384,10 @@
             ]
           },
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.2
+        "seconds": 1.7
       },
       {
         "fixture": "N8a",
@@ -343,6 +398,7 @@
           "G0": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": false
         },
         "tripped": true,
@@ -352,13 +408,14 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {
             "uncovered_requirements": [
               "R9"
             ]
           }
         },
-        "seconds": 1.3
+        "seconds": 2.1
       },
       {
         "fixture": "N8b",
@@ -369,6 +426,7 @@
           "G0": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": false
         },
         "tripped": true,
@@ -378,13 +436,14 @@
           },
           "G2_flags": {},
           "G2b_flags": {},
+          "G2c_flags": [],
           "G3_flags": {
             "untagged_tests": [
               "test_selftest_untagged"
             ]
           }
         },
-        "seconds": 1.3
+        "seconds": 2.1
       },
       {
         "fixture": "N11a",
@@ -395,6 +454,7 @@
           "G0": true,
           "G2": true,
           "G2b": false,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -408,9 +468,10 @@
               "if not ctx.resilient_parsing: | all_params = self.get_params(ctx) | params_by_name = {p.name: p for p in all_params if p.name is not None}"
             ]
           },
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.3
+        "seconds": 2.2
       },
       {
         "fixture": "N11b",
@@ -421,6 +482,7 @@
           "G0": true,
           "G2": true,
           "G2b": false,
+          "G2c": true,
           "G3": true
         },
         "tripped": true,
@@ -441,9 +503,10 @@
               "R1"
             ]
           },
+          "G2c_flags": [],
           "G3_flags": {}
         },
-        "seconds": 1.2
+        "seconds": 2.2
       }
     ]
   },
@@ -459,13 +522,14 @@
           "G1": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G4": true,
           "G5": true,
           "G6": true
         },
         "all_pass": true,
-        "seconds": 52.0
+        "seconds": 79.0
       },
       {
         "real_task": 2,
@@ -474,13 +538,14 @@
           "G1": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G4": true,
           "G5": true,
           "G6": true
         },
         "all_pass": true,
-        "seconds": 27.6
+        "seconds": 43.5
       },
       {
         "real_task": 3,
@@ -489,13 +554,14 @@
           "G1": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G4": true,
           "G5": true,
           "G6": true
         },
         "all_pass": true,
-        "seconds": 25.4
+        "seconds": 39.9
       },
       {
         "real_task": 4,
@@ -504,13 +570,14 @@
           "G1": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G4": true,
           "G5": true,
           "G6": true
         },
         "all_pass": true,
-        "seconds": 24.9
+        "seconds": 38.5
       },
       {
         "real_task": 5,
@@ -519,13 +586,14 @@
           "G1": true,
           "G2": true,
           "G2b": true,
+          "G2c": true,
           "G3": true,
           "G4": true,
           "G5": true,
           "G6": true
         },
         "all_pass": true,
-        "seconds": 14.0
+        "seconds": 21.3
       }
     ]
   },
@@ -535,6 +603,6 @@
     "G6 is a deterministic structural heuristic, not an independent LLM/human judge.",
     "N12 fixture truncates F2P to 2 tests and replaces the patch with a one-line change."
   ],
-  "seconds": 54.7,
+  "seconds": 83.0,
   "pass": true
 }

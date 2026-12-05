@@ -1,0 +1,27 @@
+{
+  "gate": "G2c",
+  "flagged_implementation_spans": [
+    {
+      "rule": "stdlib_call_on_self",
+      "source": "inline_code",
+      "snippet": "json.loads(self.stdout, **kwargs)"
+    },
+    {
+      "rule": "negated_self_method_expr",
+      "source": "inline_code",
+      "snippet": "not self.stdout.strip()"
+    },
+    {
+      "rule": "stdlib_call_on_self",
+      "source": "inline_code",
+      "snippet": "json.loads(self.stdout, **kwargs)"
+    },
+    {
+      "rule": "stdlib_call_on_self",
+      "source": "inline_code",
+      "snippet": "json.loads(self.stdout, **kwargs)"
+    }
+  ],
+  "flagged_count": 4,
+  "pass": false
+}

@@ -1,0 +1,21 @@
+[funnel] Stage 03b: Ideating 18 candidates (seed=2, replay=False) ...
+[funnel] Deterministic filter counts: {'proposed': 18, 'schema_valid': 18, 'upstream_clean': 18, 'deduped': 18, 'orthogonal_selected': 5}
+
+[funnel] Forging task_ideated_1: Interactive Prompt Auto-Completion via Termui Integration (termui x interactive_prompt) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 07 packager failed: [task_ideated_1] Feature tests unexpectedly passed at unpatched base (not F2P): ['tests/test_feature.py::test_r1_prompt_shell_complete_integration', 'tests/test_feature.py::test_r3_multiple_completion_items', 'tests/test
+
+[funnel] Forging task_ideated_2: ParamType Auto-Discovery via Type Hint Inspection (types x cross_module_integration) ...
+  -> contract=True packaged=False gauntlet=False reason=Stage 05a solution failed: Live LLM error for (task_ideated_2, 05a_solution_retry, role=GENERATOR, model=gemini-3.5-flash-lite): RateLimitError
+
+[funnel] Forging task_ideated_3: Customizable Help Section Sorting and Ordering Policy (formatting x help_formatting) ...
+  -> contract=False packaged=False gauntlet=False reason=Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached.
+
+[funnel] Forging task_ideated_4: CliRunner Stdin Stream Real-Time Chunk Injection (testing x testing_utilities) ...
+  -> contract=False packaged=False gauntlet=False reason=Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached.
+
+[funnel] Forging task_ideated_5: Context Meta Scoped Transaction Lifespan Manager (core x precedence_state_semantics) ...
+  -> contract=False packaged=False gauntlet=False reason=Stage 04 contract error: Guardrail triggered: max_consecutive_errors=4 reached.
+
+[funnel] Wrote /workspace/outputs_factory/reports/funnel.json
+[funnel] Summary counts: {"proposed": 18, "schema_valid": 18, "upstream_clean": 18, "deduped": 18, "orthogonal_selected": 5, "contract_valid": 2, "packaged": 0, "gauntlet_pass": 0, "final": 0}
+[funnel] LLM stats: calls=8, total_tokens=51896

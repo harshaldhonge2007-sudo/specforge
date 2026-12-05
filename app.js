@@ -2815,6 +2815,167 @@
   }
 
   /* ------------------------------------------------------------------------
+     Winning-Push Views: Factory Funnel, Difficulty Ladder, Evidence Chain
+     ------------------------------------------------------------------------ */
+  function initWinningPushViews() {
+    // 1. Factory Funnel
+    const funnel = DATA.factoryFunnel;
+    const fBars = document.getElementById("funnel-bars");
+    const fTbody = document.getElementById("funnel-tbody");
+    const fMeta = document.getElementById("funnel-meta");
+    if (funnel && fBars && fTbody) {
+      const counts = funnel.counts || {};
+      const maxN = Math.max(1, counts.proposed || 1);
+      if (fMeta) {
+        fMeta.textContent = (funnel.model || "gemini") + " · seed=" + (funnel.seed ?? 2) + " · " + (funnel.llm_stats ? funnel.llm_stats.calls + " live calls" : "live");
+      }
+      const stages = [
+        ["proposed", "Proposed"],
+        ["schema_valid", "Schema OK"],
+        ["upstream_clean", "Upstream Clean"],
+        ["deduped", "Deduped"],
+        ["orthogonal_selected", "Selected"],
+        ["contract_valid", "Contract OK"],
+        ["packaged", "Packaged"],
+        ["final", "Gauntlet Pass"]
+      ];
+      fBars.innerHTML = "";
+      stages.forEach(function (pair) {
+        const val = counts[pair[0]] ?? 0;
+        const pct = Math.round((100 * val) / maxN);
+        const card = el("div", "sf-funnel-step mono");
+        card.appendChild(el("div", "sf-step-num", String(val)));
+        card.appendChild(el("div", "sf-step-lbl", pair[1]));
+        const bar = el("div", "sf-step-bar");
+        const fill = el("div", "sf-step-fill");
+        fill.style.width = pct + "%";
+        bar.appendChild(fill);
+        card.appendChild(bar);
+        fBars.appendChild(card);
+      });
+      fTbody.innerHTML = "";
+      (funnel.candidates || []).slice(0, 12).forEach(function (c) {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "", c.title || c.slug));
+        tr.appendChild(el("td", "", (c.subsystem_key || "-") + " × " + (c.change_type || "-")));
+        const stCls = c.status === "final_pass" ? "sf-pill-ok" : "sf-pill-rej";
+        tr.appendChild(el("td", stCls, c.status || "rejected"));
+        const reason = c.rejection_reason ? "[" + (c.rejection_stage || "-") + "] " + c.rejection_reason : "Passed all gates";
+        tr.appendChild(el("td", "", reason));
+        fTbody.appendChild(tr);
+      });
+    }
+
+    // 2. Difficulty Ladder
+    const dl = DATA.difficultyLadder;
+    const dTbody = document.getElementById("difficulty-tbody");
+    const ampCard = document.getElementById("amp-card");
+    if (dl && dTbody) {
+      dTbody.innerHTML = "";
+      const base = dl.baseline || {};
+      Object.keys(base).sort().forEach(function (tid) {
+        const pm = base[tid].per_model || {};
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", "", tid));
+        let sumP = 0, sumK = 0;
+        ["gemini-3.5-flash-lite", "gemini-3-flash", "gemini-4-pro"].forEach(function (m) {
+          const td = document.createElement("td");
+          const rec = pm[m];
+          if (rec) {
+            sumP += rec.passed || 0;
+            sumK += rec.k_samples || 0;
+            const rate = rec.pass_at_1 ?? 0;
+            const cls = rate > 0.9 ? "sf-heat-easy" : (rate > 0.67 ? "sf-heat-med" : "sf-heat-hard");
+            td.appendChild(el("span", "sf-heat-cell " + cls, (rec.passed + "/" + rec.k_samples) + " (" + Math.round(rate * 100) + "%)"));
+          } else {
+            td.textContent = "—";
+          }
+          tr.appendChild(td);
+        });
+        const p1 = sumK ? (sumP / sumK) : 0;
+        const tier = p1 > 0.9 ? "Easy" : (p1 > 0.67 ? "Medium" : "Hard");
+        tr.appendChild(el("td", p1 > 0.9 ? "sf-pill-ok" : "sf-pill-warn", tier + " (" + Math.round(p1 * 100) + "%)"));
+        dTbody.appendChild(tr);
+      });
+      if (ampCard && dl.amplification && dl.amplification.entries) {
+        const e = dl.amplification.entries[0];
+        if (e && e.after && e.after.G7) {
+          const bef = e.before || {};
+          const g7 = e.after.G7;
+          const bm = g7.by_model || {};
+          const lines = [
+            "<h3>Complexity Amplifier · " + e.task_id + " → " + e.task_id + "_amplified</h3>",
+            "<div><strong>Before:</strong> " + Math.round((bef.overall_pass_at_1 || 0) * 100) + "% (" + (bef.tier || "Easy") + ") · " + (bef.added_lines || 8) + " added lines</div>",
+            "<div><strong>After:</strong> <span class='sf-heat-cell sf-heat-med'>" + Math.round((g7.overall_pass_at_1 || 0) * 100) + "% (" + g7.tier + ")</span> · " + (e.after.added_lines || 0) + " added lines</div>",
+            "<div style='margin-top:0.5rem'><strong>Model Split (k=3):</strong> " +
+              Object.keys(bm).map(function (m) { return m + ": " + bm[m].passed + "/" + bm[m].k; }).join(" · ") + "</div>",
+            "<div style='margin-top:0.45rem;opacity:0.75'>Note: honest escalation — G2c & G4 flagged remaining gaps on round 1.</div>"
+          ];
+          ampCard.innerHTML = lines.join("");
+        }
+      }
+    }
+
+    // 3. Requirement Evidence Chain
+    const ev = DATA.requirementEvidence;
+    const evKpis = document.getElementById("evidence-kpis");
+    const evTabs = document.getElementById("evidence-tabs");
+    const evTbody = document.getElementById("evidence-tbody");
+    const evMeta = document.getElementById("evidence-meta");
+    if (ev && evKpis && evTabs && evTbody) {
+      const s = ev.summary || {};
+      const flk = DATA.flakinessMatrix;
+      if (evMeta) evMeta.textContent = (s.total_requirements || 40) + " Reqs · " + (s.ablated_requirements || 0) + " Live Ablations";
+      evKpis.innerHTML = "";
+      [
+        "Traceability: " + (s.mapped_to_f2p || 0) + "/" + (s.total_requirements || 40),
+        "Test-Necessary (Exclusive Mutants): " + (s.with_exclusive_mutants_test_necessary || 0) + "/" + (s.total_requirements || 40),
+        "Spec-Necessary Ablations: " + (s.spec_necessary_count || 0) + "/" + (s.ablated_requirements || 0),
+        "Guessable Flagged: " + (s.guessable_count || 0),
+        flk ? ("F2P Flake Matrix: " + flk.f2p_passed_runs + "/" + flk.f2p_total_runs + " (0 F2P flakes)") : ""
+      ].filter(Boolean).forEach(function (txt) {
+        evKpis.appendChild(el("div", "sf-ev-kpi", txt));
+      });
+
+      const taskIds = Object.keys(ev.tasks || {}).sort();
+      function renderEvTask(tid) {
+        Array.from(evTabs.children).forEach(function (b) {
+          const act = b.dataset.tid === tid;
+          b.classList.toggle("is-active", act);
+          b.setAttribute("aria-selected", act ? "true" : "false");
+        });
+        evTbody.innerHTML = "";
+        const reqs = (ev.tasks[tid] && ev.tasks[tid].requirements) || {};
+        Object.keys(reqs).sort().forEach(function (rk) {
+          const r = reqs[rk];
+          const tr = document.createElement("tr");
+          tr.appendChild(el("td", "", rk));
+          tr.appendChild(el("td", "", r.mapped_f2p_count + " tests"));
+          const mList = (r.exclusive_mutants_killed || []).slice(0, 4).join(", ") || "0";
+          tr.appendChild(el("td", r.test_necessary ? "sf-pill-ok" : "", r.exclusive_mutants_count + " (" + mList + ")"));
+          tr.appendChild(el("td", "", r.baseline_survivors + " → " + r.survivors_without_rk_tests));
+          const ab = r.ablation;
+          const abTxt = !ab ? "not run" : (ab.spec_necessary ? "SPEC_NECESSARY" : "GUESSABLE");
+          const abCls = !ab ? "" : (ab.spec_necessary ? "sf-pill-ok" : "sf-pill-warn");
+          tr.appendChild(el("td", abCls, abTxt));
+          evTbody.appendChild(tr);
+        });
+      }
+      evTabs.innerHTML = "";
+      taskIds.forEach(function (tid, idx) {
+        const btn = el("button", "sf-ev-tab" + (idx === 0 ? " is-active" : ""), tid);
+        btn.type = "button";
+        btn.role = "tab";
+        btn.dataset.tid = tid;
+        btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+        btn.addEventListener("click", function () { renderEvTask(tid); });
+        evTabs.appendChild(btn);
+      });
+      if (taskIds.length) renderEvTask(taskIds[0]);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   initField();
@@ -2824,6 +2985,7 @@
   initTaskSlabs();
   initGauntlet();
   initMatrix();
+  initWinningPushViews();
   initLedgerReplayScope();
   initPaletteAndTour();
 

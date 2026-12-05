@@ -1,0 +1,41 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index e1315f2..d357a3c 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -18,6 +18,7 @@ from ._compat import strip_ansi
+ from .exceptions import Abort
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
++from .core import Context, Parameter
+ from .types import Choice
+ from .types import convert_type
+ from .types import ParamType
+@@ -235,6 +236,28 @@ def prompt(
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+         try:
++            if not hide_input and type is not None and hasattr(type, "shell_complete"):
++                try:
++                    import readline
++                    class _PromptCompleter:
++                        def __init__(self, type_obj):
++                            self.type_obj = type_obj
++                            self.ctx = Context(None)
++                            self.param = Parameter(text, type=type_obj)
++                        def complete(self, text_val, state):
++                            try:
++                                completions = self.type_obj.shell_complete(self.ctx, self.param, text_val)
++                                matches = [c.value for c in completions if c.value.startswith(text_val)]
++                                if state < len(matches):
++                                    return matches[state]
++                            except Exception:
++                                pass
++                            return None
++                    completer = _PromptCompleter(type)
++                    readline.set_completer(completer.complete)
++                    readline.parse_and_bind("tab: complete")
++                except Exception:
++                    pass
+             return _readline_prompt(f, text, err)
+         except (KeyboardInterrupt, EOFError):
+             # getpass doesn't print a newline if the user aborts input with ^C.

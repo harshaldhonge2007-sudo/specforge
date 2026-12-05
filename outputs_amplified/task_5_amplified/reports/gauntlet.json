@@ -1,0 +1,482 @@
+{
+  "task_dir": "task_5_amplified",
+  "gates": {
+    "G0": {
+      "gate": "G0",
+      "files_touched": [
+        "src/click/testing.py"
+      ],
+      "clean_apply": true,
+      "apply_error": "",
+      "test_files_in_solution": [],
+      "outside_src_files": [],
+      "banned_network_imports": [],
+      "upstream_blacklist_hits": [],
+      "banned_identifier_hits_in_patch": [],
+      "harbor_lint_clean": true,
+      "harbor_lint_output": "",
+      "pass": true
+    },
+    "G1": {
+      "gate": "G1",
+      "nop": {
+        "reward": 0.0,
+        "f2p_passed": 0,
+        "f2p_total": 10,
+        "f2p_failed_ids": [
+          "tests/test_feature.py::test_cli_runner_invoke_json",
+          "tests/test_feature.py::test_invoke_json_mismatch_raises_error",
+          "tests/test_feature.py::test_result_json_and_ndjson_stderr_isolation",
+          "tests/test_feature.py::test_result_json_charset_decoding",
+          "tests/test_feature.py::test_result_json_empty_raises_value_error",
+          "tests/test_feature.py::test_result_json_malformed_raises_decode_error",
+          "tests/test_feature.py::test_result_json_nonzero_exit_code",
+          "tests/test_feature.py::test_result_json_top_level_types_and_kwargs",
+          "tests/test_feature.py::test_result_json_valid",
+          "tests/test_feature.py::test_result_ndjson"
+        ],
+        "p2p_passed": 1991,
+        "p2p_total": 1991,
+        "p2p_failed_ids": [],
+        "pytest_rc": 1
+      },
+      "oracle_runs": [
+        {
+          "reward": 1.0,
+          "f2p_passed": 10,
+          "f2p_total": 10,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 10,
+          "f2p_total": 10,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        },
+        {
+          "reward": 1.0,
+          "f2p_passed": 10,
+          "f2p_total": 10,
+          "f2p_failed_ids": [],
+          "p2p_passed": 1991,
+          "p2p_total": 1991,
+          "p2p_failed_ids": [],
+          "pytest_rc": 0
+        }
+      ],
+      "oracle_deterministic_3x": true,
+      "strict_feature_test_audit": {
+        "nop_feature_tests_passing": [],
+        "oracle_feature_tests_failing": [],
+        "feature_ids_not_in_f2p": [],
+        "f2p_ids_missing_from_suite": []
+      },
+      "pass": true
+    },
+    "G2": {
+      "gate": "G2",
+      "new_identifiers_tested": [
+        "json",
+        "ndjson"
+      ],
+      "hidden_identifiers": [],
+      "missing_contract_names": [],
+      "missing_error_phrases": [],
+      "pass": true
+    },
+    "G2b": {
+      "gate": "G2b",
+      "copied_patch_line_runs": [],
+      "named_test_functions": [],
+      "infra_references": [],
+      "requirement_tags": [],
+      "private_names_leaked": [],
+      "pass": true
+    },
+    "G2c": {
+      "gate": "G2c",
+      "flagged_implementation_spans": [
+        {
+          "rule": "negated_self_method_expr",
+          "source": "inline_code",
+          "snippet": "not self.stdout.strip()"
+        }
+      ],
+      "flagged_count": 1,
+      "pass": false
+    },
+    "G3": {
+      "gate": "G3",
+      "requirements_total": 10,
+      "test_functions_total": 10,
+      "uncovered_requirements": [],
+      "untagged_tests": [],
+      "unknown_tags": [],
+      "mapping": {
+        "R1": [
+          "test_result_json_valid",
+          "test_result_json_empty_raises_value_error"
+        ],
+        "R10": [
+          "test_result_json_valid",
+          "test_cli_runner_invoke_json"
+        ],
+        "R2": [
+          "test_result_ndjson"
+        ],
+        "R3": [
+          "test_cli_runner_invoke_json",
+          "test_invoke_json_mismatch_raises_error"
+        ],
+        "R4": [
+          "test_result_json_and_ndjson_stderr_isolation"
+        ],
+        "R5": [
+          "test_result_json_valid",
+          "test_result_json_top_level_types_and_kwargs"
+        ],
+        "R6": [
+          "test_result_json_empty_raises_value_error"
+        ],
+        "R7": [
+          "test_result_json_malformed_raises_decode_error"
+        ],
+        "R8": [
+          "test_result_json_nonzero_exit_code"
+        ],
+        "R9": [
+          "test_result_ndjson",
+          "test_result_json_charset_decoding"
+        ]
+      },
+      "pass": true
+    },
+    "G4": {
+      "gate": "G4",
+      "killed_counted_only_by_f2p": true,
+      "mutants_total": 21,
+      "killed": 15,
+      "survived": 6,
+      "kill_rate": 0.7143,
+      "kill_pct": "71.4%",
+      "threshold": 0.85,
+      "survivors": [
+        {
+          "id": "M01",
+          "file": "src/click/testing.py",
+          "line": 312,
+          "operator": "default_true_to_false",
+          "original": "def json(self, *, strict: bool = True, **kwargs: t.Any) -> t.Any:",
+          "mutated": "def json(self, *, strict: bool = False, **kwargs: t.Any) -> t.Any:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M11",
+          "file": "src/click/testing.py",
+          "line": 318,
+          "operator": "drop_kwargs",
+          "original": "return json.loads(content, **kwargs)",
+          "mutated": "return json.loads(content)",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M14",
+          "file": "src/click/testing.py",
+          "line": 324,
+          "operator": "drop_strip",
+          "original": "if line.strip():",
+          "mutated": "if line:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M15",
+          "file": "src/click/testing.py",
+          "line": 325,
+          "operator": "drop_kwargs",
+          "original": "yield json.loads(line, **kwargs)",
+          "mutated": "yield json.loads(line)",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M17",
+          "file": "src/click/testing.py",
+          "line": 401,
+          "operator": "zero_to_one",
+          "original": "expected_exit_code: int = 0,",
+          "mutated": "expected_exit_code: int = 1,",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M18",
+          "file": "src/click/testing.py",
+          "line": 401,
+          "operator": "default_zero_to_one",
+          "original": "expected_exit_code: int = 0,",
+          "mutated": "expected_exit_code: int = 1,",
+          "status": "survived",
+          "killer_test": null
+        }
+      ],
+      "mutants": [
+        {
+          "id": "M01",
+          "file": "src/click/testing.py",
+          "line": 312,
+          "operator": "default_true_to_false",
+          "original": "def json(self, *, strict: bool = True, **kwargs: t.Any) -> t.Any:",
+          "mutated": "def json(self, *, strict: bool = False, **kwargs: t.Any) -> t.Any:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M02",
+          "file": "src/click/testing.py",
+          "line": 314,
+          "operator": "stdout_to_stderr",
+          "original": "content = self.stdout",
+          "mutated": "content = self.stderr",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M03",
+          "file": "src/click/testing.py",
+          "line": 315,
+          "operator": "or_to_and",
+          "original": "if not content or not content.strip():",
+          "mutated": "if not content and not content.strip():",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+        },
+        {
+          "id": "M04",
+          "file": "src/click/testing.py",
+          "line": 315,
+          "operator": "if_not_drop",
+          "original": "if not content or not content.strip():",
+          "mutated": "if content or not content.strip():",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M05",
+          "file": "src/click/testing.py",
+          "line": 315,
+          "operator": "not_strip_flip",
+          "original": "if not content or not content.strip():",
+          "mutated": "if not content or bool(content.strip()):",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M06",
+          "file": "src/click/testing.py",
+          "line": 315,
+          "operator": "drop_strip",
+          "original": "if not content or not content.strip():",
+          "mutated": "if not content or not content:",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+        },
+        {
+          "id": "M07",
+          "file": "src/click/testing.py",
+          "line": 316,
+          "operator": "exc_value_to_type_error",
+          "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+          "mutated": "raise TypeError(\"Cannot decode JSON from empty stdout.\")",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+        },
+        {
+          "id": "M08",
+          "file": "src/click/testing.py",
+          "line": 316,
+          "operator": "raise_to_pass",
+          "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+        },
+        {
+          "id": "M09",
+          "file": "src/click/testing.py",
+          "line": 316,
+          "operator": "error_msg_mut",
+          "original": "raise ValueError(\"Cannot decode JSON from empty stdout.\")",
+          "mutated": "raise ValueError(\"mutated_error\")",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_invoke_json_mismatch_raises_error"
+        },
+        {
+          "id": "M10",
+          "file": "src/click/testing.py",
+          "line": 318,
+          "operator": "early_return_drop",
+          "original": "return json.loads(content, **kwargs)",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M11",
+          "file": "src/click/testing.py",
+          "line": 318,
+          "operator": "drop_kwargs",
+          "original": "return json.loads(content, **kwargs)",
+          "mutated": "return json.loads(content)",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M12",
+          "file": "src/click/testing.py",
+          "line": 318,
+          "operator": "return_to_none",
+          "original": "return json.loads(content, **kwargs)",
+          "mutated": "return None",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M13",
+          "file": "src/click/testing.py",
+          "line": 323,
+          "operator": "stdout_to_stderr",
+          "original": "for line in self.stdout.splitlines():",
+          "mutated": "for line in self.stderr.splitlines():",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M14",
+          "file": "src/click/testing.py",
+          "line": 324,
+          "operator": "drop_strip",
+          "original": "if line.strip():",
+          "mutated": "if line:",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M15",
+          "file": "src/click/testing.py",
+          "line": 325,
+          "operator": "drop_kwargs",
+          "original": "yield json.loads(line, **kwargs)",
+          "mutated": "yield json.loads(line)",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M16",
+          "file": "src/click/testing.py",
+          "line": 399,
+          "operator": "default_none_to_sentinel",
+          "original": "args: t.Optional[t.Union[str, t.Iterable[str]]] = None,",
+          "mutated": "args: t.Optional[t.Union[str, t.Iterable[str]]] = \"__mut__\",",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M17",
+          "file": "src/click/testing.py",
+          "line": 401,
+          "operator": "zero_to_one",
+          "original": "expected_exit_code: int = 0,",
+          "mutated": "expected_exit_code: int = 1,",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M18",
+          "file": "src/click/testing.py",
+          "line": 401,
+          "operator": "default_zero_to_one",
+          "original": "expected_exit_code: int = 0,",
+          "mutated": "expected_exit_code: int = 1,",
+          "status": "survived",
+          "killer_test": null
+        },
+        {
+          "id": "M19",
+          "file": "src/click/testing.py",
+          "line": 405,
+          "operator": "neq_to_eq",
+          "original": "if result.exit_code != expected_exit_code:",
+          "mutated": "if result.exit_code == expected_exit_code:",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M20",
+          "file": "src/click/testing.py",
+          "line": 410,
+          "operator": "early_return_drop",
+          "original": "return result",
+          "mutated": "pass",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        },
+        {
+          "id": "M21",
+          "file": "src/click/testing.py",
+          "line": 410,
+          "operator": "return_to_none",
+          "original": "return result",
+          "mutated": "return None",
+          "status": "killed",
+          "killer_test": "tests/test_feature.py::test_cli_runner_invoke_json"
+        }
+      ],
+      "pass": false
+    },
+    "G5": {
+      "gate": "G5",
+      "solvers": {
+        "solver_a": {
+          "model": "gemini-3.5-flash-lite",
+          "applied": true,
+          "reward": 1.0,
+          "classification": "pass"
+        },
+        "solver_b": {
+          "model": "gemini-3.5-flash",
+          "applied": true,
+          "reward": 1.0,
+          "classification": "pass"
+        }
+      },
+      "shared_f2p_failures": [],
+      "pass": true
+    },
+    "G6": {
+      "gate": "G6",
+      "method": "deterministic structural heuristic (patch size, F2P count, instruction structure); NOT an independent LLM/human judge",
+      "scores": {
+        "idiomaticity": 5,
+        "clarity": 5,
+        "scope": 5,
+        "non_triviality": 5,
+        "distinctiveness": 5
+      },
+      "average": 5.0,
+      "min_score": 5,
+      "pass": true
+    }
+  },
+  "all_passed": false
+}

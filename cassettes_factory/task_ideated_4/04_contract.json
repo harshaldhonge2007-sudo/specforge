@@ -1,0 +1,55 @@
+{
+  "task_id": "task_ideated_4",
+  "stage": "04_contract",
+  "model": "gemini-3.5-flash",
+  "recorded_at": "2026-12-05T16:24:04.991142+00:00",
+  "prompt_sha256": "4d28de0528dac7ae194a08a62b708e67ae2995c1ce8f56aafb25f55a4d61ae83",
+  "system_prompt": "You are Stage 04 (Contract Architect) of SpecForge. Emit ONLY valid JSON specifying a crisp, unambiguous Feature Contract for pallets/click 8.5.0. Every public identifier, parameter name, return value, edge case, and exact error message template must be pinned so independent solution, test, and instruction generators cannot drift.",
+  "user_prompt": "## Sampled Slot\n{\n  \"task_id\": \"task_ideated_4\",\n  \"number\": \"04\",\n  \"slug\": \"error_diagnostics_fuzzy_suggestions\",\n  \"subsystem\": \"click.exceptions\",\n  \"subsystem_key\": \"error_diagnostics\",\n  \"change_type\": \"error_diagnostics\",\n  \"slot_label\": \"error_diagnostics x error_diagnostics\",\n  \"title\": \"Enhanced Error Diagnostics with Fuzzy Matching\",\n  \"target_files\": [\n    \"src/click/exceptions.py\",\n    \"src/click/core.py\",\n    \"src/click/parser.py\"\n  ],\n  \"public_names\": [\n    \"NoSuchOption.suggestion\",\n    \"BadParameter.suggestion\"\n  ],\n  \"why_maintainer_accepts\": \"Typo recovery greatly improves CLI user experience. Adding automatic fuzzy matching suggestions ('Did you mean --config?') on unrecognized options or invalid choices makes CLI errors significantly more friendly.\",\n  \"interaction_points\": [\n    \"UsageError.format_message\",\n    \"NoSuchOption\",\n    \"BadParameter\"\n  ],\n  \"expected_difficulty\": \"Medium\",\n  \"seam_anchor\": \"UsageError.format_message, NoSuchOption, BadParameter\",\n  \"seed_brief\": \"Integrates fuzzy string matching into NoSuchOption and BadParameter exceptions to automatically append 'Did you mean ...?' suggestions when user input closely matches valid option names or parameter choices.\"\n}\n\n## Upstream Blacklist (off-limits)\n[\n  \"powershell shell completion\",\n  \"Argument(help=...)\",\n  \"Positional arguments help section\",\n  \"custom_version_option\",\n  \"_click_default_help\",\n  \"Option.get_help_spec\",\n  \"click.Path generic path_type\",\n  \"unstyle full CSI grammar\"\n]\n\n## Target Seam Context\n{}\n\nEmit JSON with keys: task_id, slug, title, subsystem, change_type, target_files, public_names (list[str]), requirements (dict R1..R8), edge_cases (list[str]), error_messages (list[str]).",
+  "response_text": "{\n  \"task_id\": \"task_ideated_4\",\n  \"slug\": \"error_diagnostics_fuzzy_suggestions\",\n  \"title\": \"Enhanced Error Diagnostics with Fuzzy Matching\",\n  \"subsystem\": \"click.exceptions\",\n  \"change_type\": \"error_diagnostics\",\n  \"target_files\": [\n    \"src/click/exceptions.py\",\n    \"src/click/core.py\",\n    \"src/click/parser.py\"\n  ],\n  \"public_names\": [\n    \"NoSuchOption.suggestion\",\n    \"BadParameter.suggestion\"\n  ],\n  \"requirements\": {\n    \"R1\": \"Update `NoSuchOption.__init__` in `src/click/exceptions.py` to accept `option_name: str`, `message: str | None = None`, `possibilities: Sequence[str] | None = None`, and `ctx: Context | None = None`. Store `possibilities` as a tuple of strings (or empty tuple if None) on the instance attribute `self.possibilities`.\",\n    \"R2\": \"Implement `NoSuchOption.suggestion` read-only property returning `str | None`. It must use `difflib.get_close_matches(self.option_name, self.possibilities, n=1, cutoff=0.6)` to find the closest matching option string. Returns the candidate string if found, otherwise `None`.\",\n    \"R3\": \"Update `NoSuchOption.format_message()` to check `self.suggestion`. If `self.suggestion` is not `None`, append `\\\\n\\\\nDid you mean \\\"{self.suggestion}\\\"?` to the standard exception message `No such option: {self.option_name}` (or custom `self.message`).\",\n    \"R4\": \"Update `BadParameter.__init__` in `src/click/exceptions.py` to accept optional parameters `value: str | None = None` and `possibilities: Sequence[str] | None = None`. Store these as `self.value` and `self.possibilities` (converted to a tuple if provided, or empty tuple if None).\",\n    \"R5\": \"Implement `BadParameter.suggestion` read-only property returning `str | None`. If `self.value` is a string and `self.possibilities` is non-empty, use `difflib.get_close_matches(self.value, self.possibilities, n=1, cutoff=0.6)` to return the best match or `None` if no match meets the threshold.\",\n    \"R6\": \"Update `BadParameter.format_message()` to check `self.suggestion`. If `self.suggestion` is not `None`, append `\\\\n\\\\nDid you mean \\\"{self.suggestion}\\\"?` to the formatted parameter error message.\",\n    \"R7\": \"In `src/click/parser.py`, when `OptionParser` raises `NoSuchOption` during option parsing, pass all registered option strings (from `_long_opt` and `_short_opt`) as the `possibilities` argument.\",\n    \"R8\": \"In `src/click/types.py` (and `src/click/core.py`), when `Choice.convert` raises `BadParameter`, populate `value` with the user-provided input string and `possibilities` with `self.choices` so close choice misspellings generate fuzzy suggestions.\"\n  },\n  \"edge_cases\": [\n    \"No close match meets the 0.6 similarity threshold: `suggestion` returns `None` and message format remains unaugmented.\",\n    \"`possibilities` is `None` or an empty sequence: `suggestion` returns `None` without raising `TypeError` or `IndexError`.\",\n    \"`option_name` or `value` is `None`: `suggestion` property safely returns `None`.\",\n    \"Multiple close matches tie in similarity: `difflib.get_close_matches(..., n=1)` deterministically picks the single best match.\",\n    \"Custom message passed to `NoSuchOption` without `option_name` match: `suggestion` calculation strictly operates on `option_name` and `possibilities`.\"\n  ],\n  \"error_messages\": [\n    \"No such option: {option_name}\",\n    \"No such option: {option_name}\\n\\nDid you mean \\\"{suggestion}\\\"?\",\n    \"Invalid value for '{param_hint}': {message}\\n\\nDid you mean \\\"{suggestion}\\\"?\"\n  ]\n}",
+  "parsed": {
+    "task_id": "task_ideated_4",
+    "slug": "error_diagnostics_fuzzy_suggestions",
+    "title": "Enhanced Error Diagnostics with Fuzzy Matching",
+    "subsystem": "click.exceptions",
+    "change_type": "error_diagnostics",
+    "target_files": [
+      "src/click/exceptions.py",
+      "src/click/core.py",
+      "src/click/parser.py"
+    ],
+    "public_names": [
+      "NoSuchOption.suggestion",
+      "BadParameter.suggestion"
+    ],
+    "requirements": {
+      "R1": "Update `NoSuchOption.__init__` in `src/click/exceptions.py` to accept `option_name: str`, `message: str | None = None`, `possibilities: Sequence[str] | None = None`, and `ctx: Context | None = None`. Store `possibilities` as a tuple of strings (or empty tuple if None) on the instance attribute `self.possibilities`.",
+      "R2": "Implement `NoSuchOption.suggestion` read-only property returning `str | None`. It must use `difflib.get_close_matches(self.option_name, self.possibilities, n=1, cutoff=0.6)` to find the closest matching option string. Returns the candidate string if found, otherwise `None`.",
+      "R3": "Update `NoSuchOption.format_message()` to check `self.suggestion`. If `self.suggestion` is not `None`, append `\\n\\nDid you mean \"{self.suggestion}\"?` to the standard exception message `No such option: {self.option_name}` (or custom `self.message`).",
+      "R4": "Update `BadParameter.__init__` in `src/click/exceptions.py` to accept optional parameters `value: str | None = None` and `possibilities: Sequence[str] | None = None`. Store these as `self.value` and `self.possibilities` (converted to a tuple if provided, or empty tuple if None).",
+      "R5": "Implement `BadParameter.suggestion` read-only property returning `str | None`. If `self.value` is a string and `self.possibilities` is non-empty, use `difflib.get_close_matches(self.value, self.possibilities, n=1, cutoff=0.6)` to return the best match or `None` if no match meets the threshold.",
+      "R6": "Update `BadParameter.format_message()` to check `self.suggestion`. If `self.suggestion` is not `None`, append `\\n\\nDid you mean \"{self.suggestion}\"?` to the formatted parameter error message.",
+      "R7": "In `src/click/parser.py`, when `OptionParser` raises `NoSuchOption` during option parsing, pass all registered option strings (from `_long_opt` and `_short_opt`) as the `possibilities` argument.",
+      "R8": "In `src/click/types.py` (and `src/click/core.py`), when `Choice.convert` raises `BadParameter`, populate `value` with the user-provided input string and `possibilities` with `self.choices` so close choice misspellings generate fuzzy suggestions."
+    },
+    "edge_cases": [
+      "No close match meets the 0.6 similarity threshold: `suggestion` returns `None` and message format remains unaugmented.",
+      "`possibilities` is `None` or an empty sequence: `suggestion` returns `None` without raising `TypeError` or `IndexError`.",
+      "`option_name` or `value` is `None`: `suggestion` property safely returns `None`.",
+      "Multiple close matches tie in similarity: `difflib.get_close_matches(..., n=1)` deterministically picks the single best match.",
+      "Custom message passed to `NoSuchOption` without `option_name` match: `suggestion` calculation strictly operates on `option_name` and `possibilities`."
+    ],
+    "error_messages": [
+      "No such option: {option_name}",
+      "No such option: {option_name}\n\nDid you mean \"{suggestion}\"?",
+      "Invalid value for '{param_hint}': {message}\n\nDid you mean \"{suggestion}\"?"
+    ]
+  },
+  "metadata": {
+    "role": "CONTRACT",
+    "api_key_env": "GEMINI_API_KEY",
+    "prompt_tokens": 566,
+    "completion_tokens": 1005,
+    "total_tokens": 3489
+  }
+}

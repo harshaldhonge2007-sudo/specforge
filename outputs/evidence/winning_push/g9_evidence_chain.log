@@ -1,0 +1,58 @@
+[evidence_chain] Computing deterministic traceability + mutation attribution for task_1 ...
+  [ablation] Running spec-necessity ablation on task_1: ['R3', 'R8', 'R2'] ...
+    task_1 R3: spec_necessary (solver failed to produce valid patch without Rk) (rk_failed=n/a)
+    task_1 R8: guessable_requirement (rk_failed=0)
+    task_1 R2: spec_necessary (rk_failed=3)
+[evidence_chain] Computing deterministic traceability + mutation attribution for task_2 ...
+  [ablation] Running spec-necessity ablation on task_2: ['R1', 'R3', 'R6'] ...
+    task_2 R1: spec_necessary (solver failed to produce valid patch without Rk) (rk_failed=n/a)
+    task_2 R3: spec_necessary (solver failed to produce valid patch without Rk) (rk_failed=n/a)
+    task_2 R6: spec_necessary (solver failed to produce valid patch without Rk) (rk_failed=n/a)
+[evidence_chain] Computing deterministic traceability + mutation attribution for task_3 ...
+  [ablation] Running spec-necessity ablation on task_3: ['R2', 'R6', 'R7'] ...
+    task_3 R2: spec_necessary (rk_failed=9)
+    task_3 R6: spec_necessary (rk_failed=1)
+    task_3 R7: guessable_requirement (rk_failed=0)
+[evidence_chain] Computing deterministic traceability + mutation attribution for task_4 ...
+  [ablation] Running spec-necessity ablation on task_4: ['R1', 'R2', 'R8'] ...
+    task_4 R1: spec_necessary (rk_failed=12)
+    task_4 R2: spec_necessary (solver failed to produce valid patch without Rk) (rk_failed=n/a)
+    task_4 R8: spec_necessary (solver failed to produce valid patch without Rk) (rk_failed=n/a)
+[evidence_chain] Computing deterministic traceability + mutation attribution for task_5 ...
+  [ablation] Running spec-necessity ablation on task_5: ['R1', 'R2', 'R3'] ...
+    task_5 R1: guessable_requirement (rk_failed=0)
+    task_5 R2: spec_necessary (rk_failed=1)
+    task_5 R3: guessable_requirement (rk_failed=0)
+[evidence_chain] Done: {
+  "total_requirements": 40,
+  "mapped_to_f2p": 40,
+  "with_exclusive_mutants_test_necessary": 21,
+  "ablated_requirements": 15,
+  "spec_necessary_count": 11,
+  "guessable_count": 4,
+  "llm_stats": {
+    "calls": 15,
+    "prompt_tokens": 66764,
+    "completion_tokens": 18203,
+    "total_tokens": 84967,
+    "errors": 3,
+    "consecutive_errors": 0,
+    "by_role": {
+      "BLIND_SOLVER_A": {
+        "calls": 15,
+        "prompt_tokens": 66764,
+        "completion_tokens": 18203,
+        "total_tokens": 84967
+      }
+    },
+    "by_model": {
+      "gemini-3.5-flash-lite": {
+        "calls": 15,
+        "prompt_tokens": 66764,
+        "completion_tokens": 18203,
+        "total_tokens": 84967
+      }
+    }
+  },
+  "elapsed_seconds": 166.1
+}

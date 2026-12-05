@@ -207,6 +207,20 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
         else f"G2b failed on: {g2b_fails}",
     )
 
+    # Check 11: Gate G2c behavioral-spec check (no implementation-expression prescription in instruction.md)
+    g2c_fails = []
+    for d in task_dirs:
+        g2c_res = G.g2c_behavioral_spec(d)
+        if not g2c_res["pass"]:
+            g2c_fails.append(f"{d.name}({g2c_res['flagged_count']})")
+    record(
+        "11_g2c_behavioral_spec_clean",
+        not g2c_fails,
+        "G2c behavioral-spec check clean across all 5 tasks (0 implementation expressions in instruction.md)"
+        if not g2c_fails
+        else f"G2c failed on: {g2c_fails}",
+    )
+
     all_passed = all(c["pass"] for c in checks)
     return {"all_passed": all_passed, "checks": checks}
 

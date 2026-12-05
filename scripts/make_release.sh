@@ -99,7 +99,7 @@ copy_item() {
   fi
 }
 
-for d in specforge bin cassettes scripts fonts vendor outputs; do
+for d in specforge bin cassettes cassettes_factory cassettes_ablation cassettes_amplified scripts fonts vendor outputs outputs_factory outputs_amplified tests_specforge docs .github; do
   copy_item "$d"
 done
 
