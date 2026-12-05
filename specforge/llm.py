@@ -140,7 +140,16 @@ class CassetteClient:
                 raise FileNotFoundError(
                     f"Replay cassette missing for ({task_id}, {stage}): {path}"
                 )
-            return json.loads(path.read_text())
+            rec = json.loads(path.read_text())
+            expected = prompt_digest(system_prompt, user_prompt)
+            recorded = rec.get("prompt_sha256")
+            if expected != recorded:
+                raise RuntimeError(
+                    f"Replay prompt drift detected for ({task_id}, {stage}): "
+                    f"computed sha256={expected} != recorded sha256={recorded}. "
+                    "Re-record cassettes before replaying."
+                )
+            return rec
 
         key = os.environ.get("OPENAI_API_KEY")
         if not is_valid_api_key(key):

@@ -59,6 +59,7 @@ def run_pytest(
     repo: Path,
     targets: list[str],
     extra: list[str] | None = None,
+    timeout: int = 120,
 ) -> tuple[dict[str, str], str, int]:
     """Run pytest with an in-process report hook and return (results_map, raw_output, returncode)."""
     plugin_dir = repo / ".sf_plugin"
@@ -88,12 +89,19 @@ def run_pytest(
         *(extra or []),
         *targets,
     ]
-    p = subprocess.run(cmd, cwd=repo, env=env, capture_output=True, text=True)
-    results: dict[str, str] = {}
-    if report_path.is_file():
-        results = json.loads(report_path.read_text())
+    try:
+        p = subprocess.run(cmd, cwd=repo, env=env, capture_output=True, text=True, timeout=timeout)
+        results: dict[str, str] = {}
+        if report_path.is_file():
+            results = json.loads(report_path.read_text())
+        out_text = p.stdout + p.stderr
+        rc = p.returncode
+    except subprocess.TimeoutExpired:
+        results = {}
+        out_text = f"TIMEOUT after {timeout}s"
+        rc = 124
     shutil.rmtree(plugin_dir, ignore_errors=True)
-    return results, p.stdout + p.stderr, p.returncode
+    return results, out_text, rc
 
 
 def compute_reward(results: dict[str, str], f2p: list[str], p2p: list[str]) -> float:

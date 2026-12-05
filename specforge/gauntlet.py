@@ -346,6 +346,10 @@ MUTATION_OPERATORS: list[tuple[str, str, str]] = [
     ("gte_to_gt", r">=", ">"),
     ("lt_to_lte", r"(?<![<>=!])<(?![<=])", "<="),
     ("gt_to_gte", r"(?<![<>=!])>(?![>=])", ">="),
+    ("lte_to_eq", r"<=", "=="),
+    ("gte_to_eq", r">=", "=="),
+    ("lt_to_eq", r"(?<![<>=!])<(?![<=])", "=="),
+    ("gt_to_eq", r"(?<![<>=!])>(?![>=])", "=="),
     ("not_in_to_in", r" not in ", " in "),
     ("in_to_not_in", r"(?<!not ) in ", " not in "),
     ("is_none_flip", r"\bis None\b", "is not None"),
@@ -356,16 +360,51 @@ MUTATION_OPERATORS: list[tuple[str, str, str]] = [
     ("or_to_and", r"\bor\b", "and"),
     ("break_to_pass", r"\bbreak\b", "pass"),
     ("continue_to_break", r"\bcontinue\b", "break"),
+    ("break_to_continue", r"\bbreak\b", "continue"),
+    ("if_not_drop", r"\bif not ", "if "),
+    ("if_bare_negate", r"^(\s*)if ([A-Za-z_][A-Za-z0-9_]*):$", r"\1if not \2:"),
+    ("elif_to_if", r"\belif ", "if "),
+    ("isinstance_bool_to_str", r"isinstance\(([^,]+),\s*bool\)", r"isinstance(\1, str)"),
+    ("isinstance_int_to_bool", r"isinstance\(([^,]+),\s*int\)", r"isinstance(\1, float)"),
+    ("isinstance_str_to_bytes", r"isinstance\(([^,]+),\s*str\)", r"isinstance(\1, bytes)"),
     ("inc_1_to_2", r"\+= ?1\b", "+= 2"),
     ("plus_1_to_2", r"\+ 1\b", "+ 2"),
     ("minus_1_to_0", r"- 1\b", "- 0"),
+    ("zero_to_one", r"(?<=[= (\[,])0\b", "1"),
+    ("one_to_two", r"(?<=[= (\[,])1\b", "2"),
+    ("group_idx_1_to_2", r"\.group\(1\)", ".group(2)"),
+    ("group_idx_2_to_1", r"\.group\(2\)", ".group(1)"),
+    ("opts_idx_0_to_1", r"\.opts\[0\]", ".opts[1]"),
+    ("ctx_kw_to_none", r"ctx=ctx\b", "ctx=None"),
+    ("err_kw_drop", r",\s*err=err\b", ""),
     ("not_strip_flip", r"\bnot ([A-Za-z_][A-Za-z0-9_.]*)\.strip\(\)", r"bool(\1.strip())"),
+    ("drop_strip", r"\.strip\(\)", ""),
     ("stdout_to_stderr", r"\bself\.stdout\b", "self.stderr"),
     ("drop_kwargs", r",\s*\*\*kwargs\b", ""),
     ("col_max_const", r"col_max=col_max", "col_max=1"),
     ("col_spacing_const", r"col_spacing=col_spacing", "col_spacing=0"),
+    ("options_label_mut", r'_\("Options"\)', '_("MutatedOptions")'),
+    ("list_rows_empty", r"\blist\(rows\)", "[]"),
+    ("drop_section_ctx", r"^(\s*)with self\.section\([^)]+\):$", r"\1if True:"),
+    ("drop_check_exhausted", r"^(\s*)_check_exhausted\(\)$", r"\1pass"),
+    ("drop_append_stmt", r"^(\s*)(?:ungrouped|sections)\.append\(.+\)$", r"\1pass"),
+    ("drop_grouped_append", r"^(\s*)grouped\.setdefault\(.+\)\.append\(.+\)$", r"\1pass"),
+    ("help_group_assign_none", r"^(\s*self\.help_group[^=]*=\s*)help_group$", r"\1None"),
+    ("raise_to_pass", r"^(\s*)raise (?:ValueError|UsageError|TypeError)\(.+\)$", r"\1pass"),
+    ("dict_val_mut", r'"([a-z_]+)":\s*"([a-z]+)"', r'"\1": "mutated_\2"'),
+    ("name_attr_mut", r'^(\s*name\s*=\s*)"([^"]+)"', r'\1"mutated_\2"'),
+    ("str_return_mut", r'^(\s*return\s+)"([^"]+)"', r'\1"mutated_\2"'),
+    ("info_dict_key_mut", r'info_dict\["([^"]+)"\]', r'info_dict["mut_\1"]'),
+    ("getattr_default_mut", r'getattr\(([^,]+),\s*"([^"]+)",\s*None\)', r'getattr(\1, "\2", "__mut__")'),
     ("error_msg_mut", r'(ValueError|UsageError|TypeError)\((f?)"([^"]+)"', r'\1("mutated_error"'),
+    ("tuple_to_set", r"tuple\(([^)]+)\)", r"set(\1)"),
     ("return_to_none", r"^(\s+)return (?!None\b)(.+)$", r"\1return None"),
+]
+
+DEF_LINE_MUTATIONS: list[tuple[str, str, str]] = [
+    ("default_none_to_sentinel", r"=\s*None(?=\s*,|\s*\))", '= "__mut__"'),
+    ("default_col_max", r"col_max:\s*int\s*=\s*30", "col_max: int = 1"),
+    ("default_col_spacing", r"col_spacing:\s*int\s*=\s*2", "col_spacing: int = 0"),
 ]
 
 
@@ -389,7 +428,7 @@ def _added_patch_lines(patch_path: Path) -> list[tuple[str, int, str]]:
 
 
 def _non_exec_lines(py_source: str) -> set[int]:
-    """Lines inside docstrings or TYPE_CHECKING blocks that do not execute at runtime."""
+    """Lines inside docstrings, TYPE_CHECKING blocks, or @overload stubs that do not execute."""
     skip: set[int] = set()
     tree = ast.parse(py_source)
     for node in ast.walk(tree):
@@ -397,6 +436,10 @@ def _non_exec_lines(py_source: str) -> set[int]:
             if ast.get_docstring(node, clean=False) is not None and node.body:
                 doc_node = node.body[0]
                 skip.update(range(doc_node.lineno, (doc_node.end_lineno or doc_node.lineno) + 1))
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            decs = [ast.unparse(d) for d in node.decorator_list]
+            if any(d.endswith("overload") for d in decs):
+                skip.update(range(node.lineno, (node.end_lineno or node.lineno) + 1))
         if isinstance(node, ast.If):
             cond = ast.unparse(node.test)
             if "TYPE_CHECKING" in cond:
@@ -408,12 +451,16 @@ def g4_mutation(
     task_dir: Path,
     *,
     threshold: float = 0.85,
-    max_mutants: int = 35,
+    max_mutants: int = 50,
+    check_p2p: bool = False,
+    write_report: bool = True,
+    report_out: Path | None = None,
     repo_dir: Path = V.CLICK,
 ) -> dict[str, Any]:
     cfg = tomllib.loads((task_dir / "task.toml").read_text())
     base_commit = cfg["metadata"]["base_commit"]
     f2p = json.loads((task_dir / "tests" / "fail_to_pass.json").read_text())
+    p2p = json.loads((task_dir / "tests" / "pass_to_pass.json").read_text())
     patch_path = task_dir / "solution" / "solution.patch"
 
     tmp = Path(tempfile.mkdtemp(prefix="sf_g4_"))
@@ -433,12 +480,16 @@ def g4_mutation(
             if ln in skip_map[rel_path]:
                 continue
             stripped = code_line.strip()
-            if not stripped or stripped.startswith(("#", "@", "def ", "class ", "from ", "import ")):
+            if not stripped or stripped.startswith(("#", "@", "class ", "from ", "import ")):
                 continue
-            if re.match(r"^[A-Za-z_][A-Za-z0-9_]*\s*:\s*[^=]+$", stripped):
+            if stripped.startswith("def "):
+                ops = DEF_LINE_MUTATIONS
+            elif re.match(r"^[A-Za-z_][A-Za-z0-9_]*\s*:\s*[^=]+$", stripped):
                 # Pure type-annotation line without assignment
                 continue
-            for op_name, pat, rep in MUTATION_OPERATORS:
+            else:
+                ops = [*MUTATION_OPERATORS, *DEF_LINE_MUTATIONS]
+            for op_name, pat, rep in ops:
                 if re.search(pat, code_line):
                     mutated_line = re.sub(pat, rep, code_line, count=1)
                     if mutated_line != code_line:
@@ -450,6 +501,7 @@ def g4_mutation(
             candidates = [candidates[int(i * step)] for i in range(max_mutants)]
 
         killed = 0
+        p2p_killed = 0
         valid_total = 0
         records: list[dict[str, Any]] = []
         for rel_path, ln, op_name, orig_code, mut_code in candidates:
@@ -464,9 +516,28 @@ def g4_mutation(
             except SyntaxError:
                 continue
             full.write_text(candidate_src)
+            p2p_killer: str | None = None
             try:
-                res, _, rc = V.run_pytest(repo, ["tests/test_feature.py"], ["-x"])
-                is_killed = rc != 0 or any(res.get(t) != "passed" for t in f2p)
+                res, _, rc = V.run_pytest(repo, ["tests/test_feature.py"], ["-x"], timeout=15)
+                failed_f2p = [t for t in f2p if res.get(t) != "passed"]
+                # Only count F2P kills toward G4 score
+                any_feat_fail = [k for k, v in res.items() if k.startswith("tests/test_feature.py::") and v != "passed"]
+                is_killed = rc != 0 or bool(failed_f2p) or bool(any_feat_fail)
+                if is_killed:
+                    f2p_killer = (
+                        "timeout_infinite_loop"
+                        if rc == 124
+                        else (failed_f2p or any_feat_fail or ["collection_or_syntax_error"])[0]
+                    )
+                else:
+                    f2p_killer = None
+
+                if check_p2p:
+                    res_p2p, _, rc_p2p = V.run_pytest(repo, ["tests", "--ignore=tests/test_feature.py"], ["-x"], timeout=45)
+                    failed_p2p = [k for k, v in res_p2p.items() if v == "failed"]
+                    if not failed_p2p and rc_p2p != 0:
+                        failed_p2p = ["p2p_collection_or_runtime_error"]
+                    p2p_killer = failed_p2p[0] if failed_p2p else None
             finally:
                 lines[ln - 1] = saved
                 full.write_text("".join(lines))
@@ -474,22 +545,28 @@ def g4_mutation(
             valid_total += 1
             if is_killed:
                 killed += 1
-            records.append(
-                {
-                    "id": f"M{valid_total:02d}",
-                    "file": rel_path,
-                    "line": ln,
-                    "operator": op_name,
-                    "original": orig_code.strip(),
-                    "mutated": mut_code.strip(),
-                    "status": "killed" if is_killed else "survived",
-                }
-            )
+            if p2p_killer is not None:
+                p2p_killed += 1
+            rec = {
+                "id": f"M{valid_total:02d}",
+                "file": rel_path,
+                "line": ln,
+                "operator": op_name,
+                "original": orig_code.strip(),
+                "mutated": mut_code.strip(),
+                "status": "killed" if is_killed else "survived",
+                "killer_test": f2p_killer,
+            }
+            if check_p2p:
+                rec["killed_by_p2p"] = p2p_killer is not None
+                rec["p2p_killer_test"] = p2p_killer
+            records.append(rec)
 
         score = killed / valid_total if valid_total else 0.0
         survivors = [r for r in records if r["status"] == "survived"]
         report = {
             "gate": "G4",
+            "killed_counted_only_by_f2p": True,
             "mutants_total": valid_total,
             "killed": killed,
             "survived": len(survivors),
@@ -500,7 +577,15 @@ def g4_mutation(
             "mutants": records,
             "pass": valid_total >= 5 and score >= threshold,
         }
-        (task_dir / "reports" / "mutation.json").write_text(json.dumps(report, indent=2) + "\n")
+        if check_p2p:
+            report["p2p_killed_count"] = p2p_killed
+            report["p2p_only_killed_count"] = sum(
+                1 for r in records if r["status"] == "survived" and r.get("killed_by_p2p")
+            )
+        dest = report_out or ((task_dir / "reports" / "mutation.json") if write_report else None)
+        if dest is not None:
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(json.dumps(report, indent=2) + "\n")
         return report
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
