@@ -52,6 +52,24 @@ def _git_show(repo_dir: Path, rev_path: str) -> str:
     return p.stdout if p.returncode == 0 else ""
 
 
+def _upstream_main_record(repo_dir: Path) -> dict[str, Any]:
+    """Recorded (not live) origin/main snapshot from outputs/reports/upstream_freshness.json,
+    produced by scripts/upstream_freshness.py. Keeps replay deterministic and offline."""
+    fp = Path(__file__).resolve().parent.parent / "outputs" / "reports" / "upstream_freshness.json"
+    if not fp.is_file():
+        return {"source": "upstream_main", "recorded": False}
+    d = json.loads(fp.read_text())
+    return {
+        "source": "upstream_main",
+        "recorded": True,
+        "origin_main_sha": d["origin_main_sha"],
+        "fetched_at_utc": d["fetched_at_utc"],
+        "commits_after_base": d["commits_8_5_0_to_origin_main"],
+        "any_collision_review": d["any_collision_review"],
+        "per_task_verdict": {t: e["verdict"] for t, e in d["tasks"].items()},
+    }
+
+
 def mine_seams_and_blacklist(repo_dir: Path, base_commit: str) -> dict[str, Any]:
     """Extract AST extension seams at `base_commit` and build upstream feature blacklist."""
     modules = [
@@ -125,6 +143,7 @@ def mine_seams_and_blacklist(repo_dir: Path, base_commit: str) -> dict[str, Any]
     ]
     return {
         "base_commit": base_commit,
+        "upstream_main": _upstream_main_record(repo_dir),
         "seams": seams,
         "upstream_blacklist": {
             "banned_features": banned_features,

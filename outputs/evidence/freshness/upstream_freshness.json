@@ -1,0 +1,525 @@
+{
+  "fetched_at_utc": "2026-12-05T04:38:47Z",
+  "pinned_base": "8b19813f2bfca99f1018a587a8cf54fc959f2e5d",
+  "origin_main_sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "origin_main_commit_date": "2026-11-16T09:03:40-08:00",
+  "tags_after_8_5_0": [
+    "8.5.1"
+  ],
+  "commits_8_5_0_to_origin_main": 86,
+  "changes_md_head_origin_main": [
+    "## Version 8.6.0",
+    "",
+    "Unreleased",
+    "",
+    "- Drop support for Python 3.10. {pr}`3920` {pr}`3921`",
+    "- A parameter name that is not a valid Python identifier, or that is a Python",
+    "  keyword, is deprecated and raises `TypeError` in Click 9.0. {pr}`3866`",
+    "- An {class}`Option` name written as a Python identifier is deprecated when it",
+    "  is not already lower-cased. {pr}`3866`",
+    "- Add {attr}`Parameter.spec`, which returns how the user spells the parameter on",
+    "  the command line: `--times` for an option declared as `-t`, `--times`, and",
+    "  `FILENAME` for an argument declared as `filename`. {pr}`3877`",
+    "- Move {meth}`get_help_spec` from {class}`Option` to {class}`Parameter`, and give",
+    "  {class}`Argument` an override that returns its metavar. {pr}`3877`",
+    "- Error messages and deprecation warnings name an option by its spec instead of",
+    "  its internal name, so they read `The option '--my-option' is deprecated.` where",
+    "  they read `The option 'my_option' is deprecated.` before. {pr}`3877`",
+    "- {attr}`Parameter.human_readable_name` is deprecated and will be removed in",
+    "  Click 9.0. Use {attr}`Parameter.spec` instead. It returned the internal name",
+    "  for options, so its value changes from `my_option` to `--my-option`. Click no",
+    "  longer reads it, and a subclass that overrides it gets a warning when the class",
+    "  is defined. {pr}`3877`",
+    "- With `echo_stdin=True`, {class}`CliRunner` echoes the `\\x04` and `\\x1a`",
+    "  `<stdin>` bytes to `<stdout>` as `^D` and `^Z`, and no longer passes them to",
+    "  the command. {pr}`3878`",
+    "- {meth}`CliRunner.invoke` accepts a new `context_settings` argument, to allow",
+    "  passing settings to the {class}`Context` of the command which cannot be given as extra",
+    "  keyword arguments like `color`. {issue}`2110` {pr}`3896`",
+    "- Help pages no longer break a line within a hyphenated word, like an option",
+    "  name, or within a long word. {issue}`3362` {pr}`3902`",
+    "",
+    "## Version 8.5.1",
+    "",
+    "Released 2026-11-09",
+    "",
+    "- Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`",
+    "- A `KeyboardInterrupt` arriving while `Command.main()` reports an abort or an error,",
+    "  or while it exits, no longer escapes as an unhandled traceback. The command still",
+    "  exits with the intended code; only the message may be lost. {issue}`3802`",
+    "- Add {meth}`Option.get_help_spec`, which returns the option's left help"
+  ],
+  "tasks": {
+    "task_1": {
+      "names": [
+        {
+          "pattern": "DurationParamType",
+          "label": "DurationParamType",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        },
+        {
+          "pattern": "click\\.DURATION|\\bDURATION\\b",
+          "label": "DURATION",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        },
+        {
+          "pattern": "class .*Duration",
+          "label": "class *Duration*",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        }
+      ],
+      "gh": {
+        "issue:Duration type": [
+          {
+            "number": 1383,
+            "state": "CLOSED",
+            "title": "extract epilog from docstrings",
+            "url": "https://github.com/pallets/click/issues/1383"
+          }
+        ],
+        "issue:timedelta param type": [],
+        "pr:Duration type": [
+          {
+            "number": 3529,
+            "state": "CLOSED",
+            "title": "AI spam",
+            "url": "https://github.com/pallets/click/pull/3529"
+          },
+          {
+            "number": 1676,
+            "state": "MERGED",
+            "title": "Bump pytest from 6.0.2 to 6.1.0",
+            "url": "https://github.com/pallets/click/pull/1676"
+          }
+        ],
+        "pr:timedelta param type": []
+      },
+      "verdict": "NO_HITS_ON_MAIN"
+    },
+    "task_2": {
+      "names": [
+        {
+          "pattern": "conflicts_with",
+          "label": "conflicts_with",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        },
+        {
+          "pattern": "\\brequires\\s*[:=]",
+          "label": "requires= / requires:",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        }
+      ],
+      "gh": {
+        "issue:conflicts_with": [],
+        "issue:mutually exclusive options": [
+          {
+            "number": 1137,
+            "state": "CLOSED",
+            "title": "Mutually exclusive required options",
+            "url": "https://github.com/pallets/click/issues/1137"
+          },
+          {
+            "number": 2342,
+            "state": "CLOSED",
+            "title": "Add mutually exclusive and mutually dependent options",
+            "url": "https://github.com/pallets/click/issues/2342"
+          },
+          {
+            "number": 2252,
+            "state": "CLOSED",
+            "title": "Click Should Support Mutually Exclusive Options",
+            "url": "https://github.com/pallets/click/issues/2252"
+          },
+          {
+            "number": 1411,
+            "state": "CLOSED",
+            "title": "Allow a type to customize the prompt",
+            "url": "https://github.com/pallets/click/issues/1411"
+          },
+          {
+            "number": 257,
+            "state": "CLOSED",
+            "title": "Ability to create mutually exclusive option groups.",
+            "url": "https://github.com/pallets/click/issues/257"
+          },
+          {
+            "number": 836,
+            "state": "CLOSED",
+            "title": "Improve behavior of `show_default` with feature switches",
+            "url": "https://github.com/pallets/click/issues/836"
+          },
+          {
+            "number": 604,
+            "state": "CLOSED",
+            "title": "Visually group options in the help printout",
+            "url": "https://github.com/pallets/click/issues/604"
+          },
+          {
+            "number": 1046,
+            "state": "CLOSED",
+            "title": "Use argparse features for click ",
+            "url": "https://github.com/pallets/click/issues/1046"
+          },
+          {
+            "number": 1224,
+            "state": "CLOSED",
+            "title": "Click doesn't respect argument types",
+            "url": "https://github.com/pallets/click/issues/1224"
+          },
+          {
+            "number": 137,
+            "state": "CLOSED",
+            "title": "Updating progressbar via callable (or manually)",
+            "url": "https://github.com/pallets/click/issues/137"
+          }
+        ],
+        "issue:dependent options requires": [],
+        "pr:conflicts_with": [],
+        "pr:mutually exclusive options": [],
+        "pr:dependent options requires": []
+      },
+      "verdict": "NO_HITS_ON_MAIN"
+    },
+    "task_3": {
+      "names": [
+        {
+          "pattern": "max_attempts",
+          "label": "max_attempts",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        }
+      ],
+      "gh": {
+        "issue:prompt max_attempts": [],
+        "issue:prompt retry limit": [],
+        "pr:prompt max_attempts": [],
+        "pr:prompt retry limit": []
+      },
+      "verdict": "NO_HITS_ON_MAIN"
+    },
+    "task_4": {
+      "names": [
+        {
+          "pattern": "help_group",
+          "label": "help_group",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        },
+        {
+          "pattern": "write_grouped_dl",
+          "label": "write_grouped_dl",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        }
+      ],
+      "gh": {
+        "issue:help_group": [
+          {
+            "number": 373,
+            "state": "OPEN",
+            "title": "Equivalent of argparse's add_argument_group, help sections",
+            "url": "https://github.com/pallets/click/issues/373"
+          },
+          {
+            "number": 604,
+            "state": "CLOSED",
+            "title": "Visually group options in the help printout",
+            "url": "https://github.com/pallets/click/issues/604"
+          }
+        ],
+        "issue:option groups help": [
+          {
+            "number": 3097,
+            "state": "OPEN",
+            "title": "WIP: Help page customization low level api",
+            "url": "https://github.com/pallets/click/issues/3097"
+          },
+          {
+            "number": 373,
+            "state": "OPEN",
+            "title": "Equivalent of argparse's add_argument_group, help sections",
+            "url": "https://github.com/pallets/click/issues/373"
+          },
+          {
+            "number": 473,
+            "state": "OPEN",
+            "title": "The leftover arguments are empty in Click 6.0 Context",
+            "url": "https://github.com/pallets/click/issues/473"
+          },
+          {
+            "number": 672,
+            "state": "CLOSED",
+            "title": "Feature Request: Specify Ordering of Help Output",
+            "url": "https://github.com/pallets/click/issues/672"
+          },
+          {
+            "number": 2437,
+            "state": "CLOSED",
+            "title": "Allow splitting help message into group sections",
+            "url": "https://github.com/pallets/click/issues/2437"
+          },
+          {
+            "number": 1154,
+            "state": "CLOSED",
+            "title": "Nested groups behave like commands ",
+            "url": "https://github.com/pallets/click/issues/1154"
+          },
+          {
+            "number": 2115,
+            "state": "CLOSED",
+            "title": "Subgroups listed under Commands in help",
+            "url": "https://github.com/pallets/click/issues/2115"
+          },
+          {
+            "number": 1727,
+            "state": "CLOSED",
+            "title": "'Group' object has no attribute 'option'",
+            "url": "https://github.com/pallets/click/issues/1727"
+          },
+          {
+            "number": 2689,
+            "state": "CLOSED",
+            "title": "Conditionally apply options to input",
+            "url": "https://github.com/pallets/click/issues/2689"
+          },
+          {
+            "number": 1596,
+            "state": "CLOSED",
+            "title": "get help (-h) for a sub command of a group with arguments ",
+            "url": "https://github.com/pallets/click/issues/1596"
+          }
+        ],
+        "issue:group options in help": [
+          {
+            "number": 1269,
+            "state": "OPEN",
+            "title": "Chained command with argument and option results in \"No such command\"",
+            "url": "https://github.com/pallets/click/issues/1269"
+          },
+          {
+            "number": 473,
+            "state": "OPEN",
+            "title": "The leftover arguments are empty in Click 6.0 Context",
+            "url": "https://github.com/pallets/click/issues/473"
+          },
+          {
+            "number": 373,
+            "state": "OPEN",
+            "title": "Equivalent of argparse's add_argument_group, help sections",
+            "url": "https://github.com/pallets/click/issues/373"
+          },
+          {
+            "number": 2360,
+            "state": "OPEN",
+            "title": "[Feature] embedding Click inside asyncio-based apps",
+            "url": "https://github.com/pallets/click/issues/2360"
+          },
+          {
+            "number": 742,
+            "state": "OPEN",
+            "title": "Allow for prohibiting the no-blank way of specifying short option with option argument",
+            "url": "https://github.com/pallets/click/issues/742"
+          },
+          {
+            "number": 604,
+            "state": "CLOSED",
+            "title": "Visually group options in the help printout",
+            "url": "https://github.com/pallets/click/issues/604"
+          },
+          {
+            "number": 2806,
+            "state": "CLOSED",
+            "title": "Unable to configure \"COMMAND\" or [ARGS] metavars when using click.Group",
+            "url": "https://github.com/pallets/click/issues/2806"
+          },
+          {
+            "number": 1710,
+            "state": "CLOSED",
+            "title": "Group args not displayed in subcommand help",
+            "url": "https://github.com/pallets/click/issues/1710"
+          },
+          {
+            "number": 2437,
+            "state": "CLOSED",
+            "title": "Allow splitting help message into group sections",
+            "url": "https://github.com/pallets/click/issues/2437"
+          },
+          {
+            "number": 1895,
+            "state": "CLOSED",
+            "title": "Click 8.0.0 `group.add_command(..)` does not replace name in description and when looking up defaults",
+            "url": "https://github.com/pallets/click/issues/1895"
+          }
+        ],
+        "pr:help_group": [],
+        "pr:option groups help": [
+          {
+            "number": 3056,
+            "state": "CLOSED",
+            "title": "Fix help option context resolution with interspersed arguments",
+            "url": "https://github.com/pallets/click/pull/3056"
+          },
+          {
+            "number": 1623,
+            "state": "MERGED",
+            "title": "export dict of Click structure",
+            "url": "https://github.com/pallets/click/pull/1623"
+          },
+          {
+            "number": 1772,
+            "state": "MERGED",
+            "title": "Enable mypy checking and add minimal hints",
+            "url": "https://github.com/pallets/click/pull/1772"
+          }
+        ],
+        "pr:group options in help": [
+          {
+            "number": 2784,
+            "state": "OPEN",
+            "title": "Allow adding dynamic parameters to every Context",
+            "url": "https://github.com/pallets/click/pull/2784"
+          },
+          {
+            "number": 3344,
+            "state": "CLOSED",
+            "title": "fix: suggest unshadowed help option name in UsageError hint",
+            "url": "https://github.com/pallets/click/pull/3344"
+          },
+          {
+            "number": 496,
+            "state": "MERGED",
+            "title": "Added list of choices to termui prompt for user data if the data requested is a Choice",
+            "url": "https://github.com/pallets/click/pull/496"
+          },
+          {
+            "number": 1589,
+            "state": "CLOSED",
+            "title": "Added section to group",
+            "url": "https://github.com/pallets/click/pull/1589"
+          },
+          {
+            "number": 352,
+            "state": "CLOSED",
+            "title": "Fix formatting of long argument lists",
+            "url": "https://github.com/pallets/click/pull/352"
+          },
+          {
+            "number": 3056,
+            "state": "CLOSED",
+            "title": "Fix help option context resolution with interspersed arguments",
+            "url": "https://github.com/pallets/click/pull/3056"
+          },
+          {
+            "number": 502,
+            "state": "CLOSED",
+            "title": "Added 'no_args_is_help' to Command",
+            "url": "https://github.com/pallets/click/pull/502"
+          },
+          {
+            "number": 1623,
+            "state": "MERGED",
+            "title": "export dict of Click structure",
+            "url": "https://github.com/pallets/click/pull/1623"
+          },
+          {
+            "number": 2686,
+            "state": "CLOSED",
+            "title": "add FORWARD parameter type and stop parsing arguments when FORWARD is\u2026",
+            "url": "https://github.com/pallets/click/pull/2686"
+          },
+          {
+            "number": 1772,
+            "state": "MERGED",
+            "title": "Enable mypy checking and add minimal hints",
+            "url": "https://github.com/pallets/click/pull/1772"
+          }
+        ]
+      },
+      "verdict": "NO_HITS_ON_MAIN"
+    },
+    "task_5": {
+      "names": [
+        {
+          "pattern": "def json\\(",
+          "label": "Result.json (def json()",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        },
+        {
+          "pattern": "result\\.json\\(|Result\\.json",
+          "label": "result.json(",
+          "hits_at_base": 0,
+          "hits_at_origin_main": 0,
+          "new_on_main": []
+        }
+      ],
+      "gh": {
+        "issue:Result.json": [],
+        "issue:CliRunner json output": [
+          {
+            "number": 1997,
+            "state": "OPEN",
+            "title": "Testing output is dependent on terminal width",
+            "url": "https://github.com/pallets/click/issues/1997"
+          },
+          {
+            "number": 3838,
+            "state": "CLOSED",
+            "title": "[rejected AI] Literal mutable default silently accumulates mutations across CliRunner.invoke() calls with a pass-through ParamType",
+            "url": "https://github.com/pallets/click/issues/3838"
+          },
+          {
+            "number": 267,
+            "state": "CLOSED",
+            "title": "Cannot test Commdn groups with click.testing.CliRunner",
+            "url": "https://github.com/pallets/click/issues/267"
+          },
+          {
+            "number": 371,
+            "state": "CLOSED",
+            "title": "Result object should have .stdout and .stderr in addition to .output",
+            "url": "https://github.com/pallets/click/issues/371"
+          },
+          {
+            "number": 824,
+            "state": "CLOSED",
+            "title": "ValueError: I/O operation on closed file in testing",
+            "url": "https://github.com/pallets/click/issues/824"
+          }
+        ],
+        "pr:Result.json": [
+          {
+            "number": 3529,
+            "state": "CLOSED",
+            "title": "AI spam",
+            "url": "https://github.com/pallets/click/pull/3529"
+          }
+        ],
+        "pr:CliRunner json output": [
+          {
+            "number": 3030,
+            "state": "MERGED",
+            "title": "Differentiate absence of value and value of absence for `default` and `flag_value` arguments",
+            "url": "https://github.com/pallets/click/pull/3030"
+          }
+        ]
+      },
+      "verdict": "NO_HITS_ON_MAIN"
+    }
+  },
+  "any_collision_review": false
+}

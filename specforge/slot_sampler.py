@@ -118,3 +118,11 @@ def sample_slots(mined: dict[str, Any], n: int = 5) -> list[dict[str, Any]]:
     if len(chosen) < n:
         raise RuntimeError(f"Could only sample {len(chosen)}/{n} orthogonal slots.")
     return chosen
+
+
+def collision_check(slots: list[dict[str, Any]], mined: dict[str, Any]) -> dict[str, Any]:
+    """Re-run slot collision check against the recorded origin/main freshness snapshot."""
+    um = mined.get("upstream_main", {})
+    verdicts = um.get("per_task_verdict", {})
+    bad = [s["task_id"] for s in slots if verdicts.get(s["task_id"]) not in (None, "NO_HITS_ON_MAIN")]
+    return {"upstream_main_recorded": um.get("recorded", False), "collisions": bad, "pass": not bad}
