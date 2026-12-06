@@ -4,6 +4,10 @@
 
 **Innodata AI Hackathon — Track 1: Coding Task Factory**
 
+## Documentation & Submission Artifacts
+
+- [TECHNICAL_EXPLANATION.md](./TECHNICAL_EXPLANATION.md) — Engineering specification covering the 9-stage pipeline, contract-first isolation, Fairness Gauntlet gates, model/cassette strategy, task orthogonality, and metrics provenance.
+
 ## Judge Quickstart (3 Working Offline Verification Paths)
 
 No API keys or live GitHub clones of `pallets/click` are required (`vendor/click.bundle` is included in this repository with branch `pinned-base` verified at `8b19813f2bfca99f1018a587a8cf54fc959f2e5d`).
