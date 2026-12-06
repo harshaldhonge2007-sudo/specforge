@@ -19,6 +19,7 @@ docker build -t specforge . && docker run --rm --network none specforge
 
 ```bash
 git clone https://github.com/harshaldhonge2007-sudo/specforge.git && cd specforge
+git clone -b pinned-base vendor/click.bundle ./click
 python3 -m venv .venv && .venv/bin/pip install -e ./click pytest==8.4.1 openai==3.63.0 && .venv/bin/pip install --no-deps -e .
 ./bin/specforge doctor
 ./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest

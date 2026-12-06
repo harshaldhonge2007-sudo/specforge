@@ -18,3 +18,6 @@ specforge = "specforge.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["specforge*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
