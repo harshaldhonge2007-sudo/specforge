@@ -5,13 +5,17 @@ Audits all 12 Innodata AI Hackathon Track 1 requirements across `outputs/`,
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import shutil
 import subprocess
 import sys
+import tempfile
 import tomllib
 from pathlib import Path
 from typing import Any
 
+from . import antitamper as AT
 from . import gauntlet as G
 from . import llm as L
 from . import validate as V
@@ -30,7 +34,13 @@ REQUIRED_TASK_FILES = [
 ]
 
 
-def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: bool = False) -> dict[str, Any]:
+def verify_submission(
+    out_root: Path,
+    cassettes_dir: Path,
+    *,
+    run_selftest_now: bool = False,
+    deep: bool = False,
+) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
 
     def record(name: str, ok: bool, detail: str) -> None:
@@ -180,7 +190,8 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
                 ["git", "clone", "-q", "-b", "pinned-base", str(bundle), str(click_dir)],
                 check=True,
             )
-        gs = ST.run_selftest(out_dir=out_root / "reports")
+        with tempfile.TemporaryDirectory(prefix="sf_verify_selftest_") as td:
+            gs = ST.run_selftest(out_dir=Path(td))
     else:
         gs = json.loads(gs_file.read_text())
     sens = gs.get("sensitivity", {})
@@ -220,6 +231,65 @@ def verify_submission(out_root: Path, cassettes_dir: Path, *, run_selftest_now: 
         if not g2c_fails
         else f"G2c failed on: {g2c_fails}",
     )
+
+    if deep:
+        # Check 12: Recompute SHA-256 of every file in EVIDENCE_MANIFEST.sha256
+        manifest_file = out_root / "EVIDENCE_MANIFEST.sha256"
+        m_ok = False
+        m_detail = "EVIDENCE_MANIFEST.sha256 missing"
+        if manifest_file.is_file():
+            m_total = m_bad = m_missing = 0
+            for raw_line in manifest_file.read_text().splitlines():
+                line = raw_line.strip()
+                if not line:
+                    continue
+                parts = line.split(None, 1)
+                if len(parts) != 2:
+                    continue
+                expected_h, rel = parts
+                m_total += 1
+                target = V.ROOT / rel
+                if not target.is_file():
+                    target = out_root / rel
+                if not target.is_file():
+                    m_missing += 1
+                elif hashlib.sha256(target.read_bytes()).hexdigest() != expected_h:
+                    m_bad += 1
+            m_ok = m_total > 0 and m_bad == 0 and m_missing == 0
+            m_detail = f"Re-hashed {m_total} manifest files: ok={m_total - m_bad - m_missing}, bad={m_bad}, missing={m_missing}"
+        record("12_deep_evidence_manifest_sha256", m_ok, m_detail)
+
+        # Check 13: Live AST anti-tamper + local F2P nop=0.0 / oracle=1.0 execution across all 5 tasks
+        deep_fails: list[str] = []
+        for d in task_dirs:
+            cfg = tomllib.loads((d / "task.toml").read_text())
+            bc = cfg["metadata"]["base_commit"]
+            f2p = json.loads((d / "tests" / "fail_to_pass.json").read_text())
+            with tempfile.TemporaryDirectory(prefix=f"sf_deep_{d.name}_") as td:
+                app = Path(td) / "app"
+                V.checkout(bc, app)
+                shutil.copy(d / "tests" / "test_feature.py", app / "tests" / "test_feature.py")
+                nop_res, _, _ = V.run_pytest(app, ["tests/test_feature.py"])
+                nop_pass = sum(nop_res.get(t) == "passed" for t in f2p)
+                if nop_pass != 0:
+                    deep_fails.append(f"{d.name}:nop_passed={nop_pass}")
+                    continue
+                V.apply_patch(app, d / "solution" / "solution.patch")
+                ast_hits = AT.scan_directory(app / "src" / "click")
+                if ast_hits:
+                    deep_fails.append(f"{d.name}:antitamper={ast_hits[0]}")
+                    continue
+                ora_res, _, ora_rc = V.run_pytest(app, ["tests/test_feature.py"])
+                ora_pass = sum(ora_res.get(t) == "passed" for t in f2p)
+                if ora_rc != 0 or ora_pass != len(f2p):
+                    deep_fails.append(f"{d.name}:oracle={ora_pass}/{len(f2p)}(rc={ora_rc})")
+        record(
+            "13_deep_live_antitamper_and_nop_oracle_f2p",
+            not deep_fails,
+            "All 5 tasks passed live AST anti-tamper (0 hits) + local F2P nop=0.0 & oracle=1.0"
+            if not deep_fails
+            else f"Deep execution failures: {deep_fails}",
+        )
 
     all_passed = all(c["pass"] for c in checks)
     return {"all_passed": all_passed, "checks": checks}
