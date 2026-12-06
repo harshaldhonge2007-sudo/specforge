@@ -394,7 +394,7 @@ def main() -> None:
             {
                 "id": "G4",
                 "name": "Mutation Adequacy",
-                "desc": "Patch-scoped executable AST/operator mutation testing >= 85% F2P kill rate across all 5 tasks (93.9% to 100.0% measured, 131/136 killed).",
+                "desc": "Patch-scoped executable AST/operator mutation testing >= 85% F2P kill rate across all 5 tasks (94.4% to 100.0% measured, 152/158 killed).",
             },
             {
                 "id": "G5",
@@ -467,9 +467,9 @@ def main() -> None:
         "limitations": [
             f"Verified on pallets/click tag 8.5.0 ({base_commit}); upstream origin/main ({ufr['origin_main_sha'][:10] if ufr else 'checked'}) has 0 symbol hits across all 5 tasks.",
             "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, closure-isolated _sf_report, pre-pytest tamper scan, and PYTEST_RC/-rA cross-check (20/20 red-team pass, 0 exploits after closing both pre-Phase-4 sitecustomize.py and Phase A2 E6_sf_report_out_hijack); offline runtime proven via docker run --network none across all 5 tasks.",
-            "Recorded LLM cassettes (30/30 SHA-256 prompt-verified) & IDE blind-solver subagents (32/35 = 91.4%, Easy-to-Moderate) generated the 5 tasks; live .env Gemini runs executed 3a live slot (task_live_1 import repair + G5 rejection) and 5/5 independent second implementations at 1.0, while OpenAI strongest-solver runs remain BLOCKED (429 no credits remaining).",
-            "selftest achieves 15/15 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (co-fails G0 + heuristic structural G6) do not invoke live LLMs; G6 is a deterministic heuristic, not an LLM judge.",
-            "G4 deep mutation killed 131/136 F2P mutants (96.3%, 0 P2P-only kills, 4 equiv + 1 minor test-gap survivor M14; task_5 has 8 mutants); custom 45+3 mutator used because mutmut/cosmic-ray are absent from .venv.",
+            "Recorded LLM cassettes (31/31 SHA-256 prompt-verified, incl. task_5 G2c behavioral repair) & IDE blind-solver subagents (32/35 = 91.4%, Easy-to-Moderate) generated the 5 tasks; live .env Gemini runs executed 3a live slot, 5/5 second implementations at 1.0, Stage 03b ideator funnel, task_5_amplified (9/9 gates + G7 Medium 0.8333), and 15 spec-necessity ablations, while OpenAI strongest-solver runs remain BLOCKED (429 no credits remaining).",
+            "selftest achieves 16/16 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (co-fails G0 + heuristic structural G6) do not invoke live LLMs; G6 is a deterministic heuristic, not an LLM judge.",
+            "G4 deep mutation killed 152/158 F2P mutants (96.2%, 0 P2P-only kills; task_5 has 10/10 mutants); mutmut==3.10.0 cross-check generated 9 mutants on task_5 before Click's filterwarnings=['error'] halted its runner (mutmut_crosscheck.json).",
         ],
         "footer": {
             "links": [

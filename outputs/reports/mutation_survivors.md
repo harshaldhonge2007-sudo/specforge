@@ -3,20 +3,20 @@
 **Command run:** `.venv/bin/python scripts/run_deep_mutation.py`  
 **Raw results:** `outputs/reports/mutation_deep.json`, `outputs/evidence/mutation_deep_raw.txt`  
 **Counting rule:** A mutant counts toward Gate G4 **only if killed by `tests/test_feature.py` (F2P)**. Existing Click `tests/` (P2P) kills are tracked separately (`p2p_killed_count`, `p2p_only_killed_count`).  
-**Cross-check note:** `mutmut` and `cosmic-ray` are not installed in `.venv` (`ModuleNotFoundError`); all results below come from SpecForge's expanded patch-scoped AST/operator mutator (45 line operators + 3 `def`-default operators, skipping docstrings, `TYPE_CHECKING` blocks, and `@t.overload` stubs, with 15s timeout catching infinite loops).
+**Cross-check note:** `mutmut==3.10.0` was cross-checked in an isolated venv on `task_5` ([mutmut_crosscheck.json](mutmut_crosscheck.json)): it generated `9` mutants (closely matching SpecForge's `10`), then exited `rc=1` because Click's `pyproject.toml` sets `filterwarnings=['error']` which rejects `mutmut`'s internal pytest runner flags. All F2P kill rates below come from SpecForge's expanded 60+-operator patch-scoped AST/line mutator (`outputs/reports/mutation_deep.json`, 15s timeout catching infinite loops).
 
-## Summary Table
+## Summary Table (`outputs/reports/mutation_deep.json`)
 
-| Task | Executable Added Lines | Mutants Generated | Killed by F2P | F2P Kill Rate | Gate G4 (>=85%) | P2P Killed (Separate) | P2P-Only Kills | Survivors |
-|---|---:|---:|---:|---:|:---:|---:|---:|---:|
-| `task_1` (`duration_param_type`) | 51 | 31 | 30 | **96.8%** | PASS | 0 | 0 | 1 |
-| `task_2` (`option_dependencies`) | 58 | 37 | 35 | **94.6%** | PASS | 9 | 0 | 2 |
-| `task_3` (`prompt_max_attempts`) | 22 | 33 | 31 | **93.9%** | PASS | 7 | 0 | 2 |
-| `task_4` (`option_help_groups`) | 31 | 27 | 27 | **100.0%** | PASS | 16 | 0 | 0 |
-| `task_5` (`testing_result_json`) | 4 (`<25` cap note) | 8 | 8 | **100.0%** | PASS | 0 | 0 | 0 |
-| **Total** | **166** | **136** | **131** | **96.3%** | **5/5 PASS** | **32** | **0** | **5** |
+| Task | Mutants Generated | Killed by F2P | F2P Kill Rate | Gate G4 (>=85%) | Survivors |
+|---|---:|---:|---:|:---:|---:|
+| `task_1` (`duration_param_type`) | 38 | 36 | **94.7%** | PASS | 2 |
+| `task_2` (`option_dependencies`) | 44 | 42 | **95.5%** | PASS | 2 |
+| `task_3` (`prompt_max_attempts`) | 36 | 34 | **94.4%** | PASS | 2 |
+| `task_4` (`option_help_groups`) | 30 | 30 | **100.0%** | PASS | 0 |
+| `task_5` (`testing_result_json`) | 10 | 10 | **100.0%** | PASS | 0 |
+| **Total** | **158** | **152** | **96.2%** | **5/5 PASS** | **6** |
 
-*Why `task_5` has 8 mutants (<25):* `outputs/task_5/solution/solution.patch` adds 8 total lines: 1 `import`, 1 `def json(self, **kwargs: t.Any) -> t.Any:`, 1 docstring line, 1 blank line, and **4 executable body lines** (`text = self.stdout`, `if not text.strip():`, `raise ValueError(...)`, `return _json.loads(text, **kwargs)`). All 8 valid non-equivalent single-line mutations on those 4 lines were generated and 8/8 were killed.
+*Why `task_5` has 10 mutants (<25):* `outputs/task_5/solution/solution.patch` adds 8 total lines: 1 `import`, 1 `def json(self, **kwargs: t.Any) -> t.Any:`, 1 docstring line, 1 blank line, and **4 executable body lines** (`text = self.stdout`, `if not text.strip():`, `raise ValueError(...)`, `return _json.loads(text, **kwargs)`). All 10 valid non-equivalent single-line mutations on those 4 lines were generated and 10/10 were killed.
 
 ---
 
