@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:29 0:00:00
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:38 0:00:00
 adhoc • nop
 ┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
 ┃ Trials ┃ Exceptions ┃  Mean ┃
@@ -13,7 +13,7 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 29s
+Total runtime: 38s
 Results written to outputs/harbor_jobs/t1_nop/result.json
 Inspect results by running `harbor view outputs/harbor_jobs`
 Share results by running `harbor upload outputs/harbor_jobs/t1_nop`

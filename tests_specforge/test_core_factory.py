@@ -134,3 +134,18 @@ def test_doctor_detects_missing_less():
         assert "less" in rep["failed_required"]
         txt = D.format_doctor_report(rep)
         assert "test_echo_via_pager" in txt
+
+
+def test_doctor_detects_missing_git():
+    orig_which = D.shutil.which
+
+    def fake_which(name: str):
+        if name == "git":
+            return None
+        return orig_which(name)
+
+    with mock.patch.object(D.shutil, "which", side_effect=fake_which):
+        rep = D.run_doctor(V.CLICK)
+        assert rep["ok"] is False
+        assert "git" in rep["failed_required"]
+        assert "click@pinned-commit" in rep["failed_required"]

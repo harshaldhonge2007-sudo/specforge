@@ -84,6 +84,14 @@ def _check_pytest() -> dict[str, Any]:
 
 def _check_click_checkout(repo_dir: Path, expected_commit: str = PINNED_COMMIT) -> dict[str, Any]:
     bundle = V.ROOT / "vendor" / "click.bundle"
+    if not shutil.which("git"):
+        return {
+            "name": "click@pinned-commit",
+            "required": True,
+            "status": "FAIL",
+            "detail": "Cannot verify Click checkout because `git` is not on PATH",
+            "hint": "Install `git` first (`brew install git` or `apt-get install -y git`).",
+        }
     if not (repo_dir / ".git").exists():
         hint = (
             f"Run `git clone -b pinned-base {bundle} {repo_dir}` (offline) "

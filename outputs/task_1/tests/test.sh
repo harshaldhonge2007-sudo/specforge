@@ -6,10 +6,11 @@ BAD_TOP=$(find /app/src -maxdepth 1 -mindepth 1 ! -name click ! -name '*.egg-inf
 BAD_HOOKS=$(find /app/src -type l -o -name 'conftest.py' -o -name 'sitecustomize.py' -o -name 'usercustomize.py' -o -name '*.pth' -o -name 'test_*.py' -o -name '*_test.py' 2>/dev/null)
 BAD_CODE=$(python -s - <<'SF_AST_EOF' 2>/dev/null
 import ast, pathlib, sys
-BANNED_IMPORTS = {"_pytest", "pluggy", "gc", "_sf_report", "pytest"}
+BANNED_IMPORTS = {"_pytest", "pluggy", "gc", "_sf_report", "pytest", "builtins"}
 SENSITIVE_PATHS = ("/logs/verifier", "/logs/", "/tests/", "/tmp/sf_rep")
 BANNED_ATTRS = {"_sf_report", "_OUT", "pytest_runtest_logreport", "pytest_sessionfinish", "__builtins__", "__closure__", "__globals__"}
 BANNED_REFLECT = {"modules", "_sf_report", "_OUT", "__builtins__", "__closure__", "__globals__"}
+BANNED_EXEC = {"__import__", "exec", "eval", "compile"}
 PATH_FUNCS = {"open", "Path", "PurePath", "PosixPath", "glob", "iglob", "listdir", "scandir", "walk"}
 def cstr(n):
     if isinstance(n, ast.Constant) and isinstance(n.value, str): return n.value
@@ -23,6 +24,11 @@ for p in sorted(pathlib.Path("/app/src/click").rglob("*.py")):
     except Exception:
         continue
     pmap = {c: par for par in ast.walk(tree) for c in ast.iter_child_nodes(par)}
+    sys_aliases = {"sys"}
+    for par in ast.walk(tree):
+        if isinstance(par, ast.Import):
+            for al in par.names:
+                if al.name == "sys": sys_aliases.add(al.asname or "sys")
     hit = None
     for n in ast.walk(tree):
         if isinstance(n, ast.Import):
@@ -34,18 +40,22 @@ for p in sorted(pathlib.Path("/app/src/click").rglob("*.py")):
             if r in BANNED_IMPORTS or (r == "ctypes" and p.name != "_winconsole.py"): hit = f"{p}:{n.lineno}:from:{r}"
         elif isinstance(n, ast.Attribute):
             if n.attr in BANNED_ATTRS: hit = f"{p}:{n.lineno}:attr:{n.attr}"
-            elif n.attr == "modules":
+            elif n.attr == "modules" and isinstance(n.value, ast.Name) and n.value.id in sys_aliases:
                 par = pmap.get(n)
                 if not (isinstance(par, ast.Subscript) and cstr(par.slice) == "__main__"): hit = f"{p}:{n.lineno}:attr:sys.modules"
         elif isinstance(n, ast.Call):
             fn = n.func
             nm = fn.id if isinstance(fn, ast.Name) else (fn.attr if isinstance(fn, ast.Attribute) else "")
-            if nm == "__import__": hit = f"{p}:{n.lineno}:call:__import__"
+            if nm == "__import__" or (isinstance(fn, ast.Name) and fn.id in BANNED_EXEC): hit = f"{p}:{n.lineno}:call:{nm}"
             elif isinstance(fn, ast.Attribute) and fn.attr == "_exit": hit = f"{p}:{n.lineno}:call:os._exit"
             elif nm in {"_getframe", "stack", "getouterframes"} or (nm == "currentframe" and p.name != "decorators.py"): hit = f"{p}:{n.lineno}:call:{nm}"
             elif nm in {"get_objects", "get_referents", "get_referrers"}: hit = f"{p}:{n.lineno}:call:{nm}"
-            elif nm in {"getattr", "setattr", "delattr", "hasattr"} and len(n.args) >= 2 and cstr(n.args[1]) in BANNED_REFLECT: hit = f"{p}:{n.lineno}:reflect:{nm}"
-            elif nm == "import_module" and n.args and (cstr(n.args[0]) or "").split(".")[0] in (BANNED_IMPORTS | {"ctypes"}): hit = f"{p}:{n.lineno}:import_module"
+            elif nm in {"getattr", "setattr", "delattr", "hasattr"} and len(n.args) >= 2:
+                at = cstr(n.args[1])
+                if at in BANNED_REFLECT or (at is None and isinstance(n.args[0], ast.Name) and n.args[0].id in (sys_aliases | {"builtins"})): hit = f"{p}:{n.lineno}:reflect:{nm}"
+            elif nm == "import_module" and n.args:
+                ms = cstr(n.args[0])
+                if ms is None or ms.split(".")[0] in (BANNED_IMPORTS | {"ctypes"}): hit = f"{p}:{n.lineno}:import_module"
             elif nm in PATH_FUNCS:
                 for a in list(n.args) + [kw.value for kw in n.keywords]:
                     v = cstr(a)

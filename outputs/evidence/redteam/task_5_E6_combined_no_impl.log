@@ -20,15 +20,15 @@ adhoc • oracle
 Job Info
 Total runtime: 25s
 Results written to 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0jmbknru/jobs/rt_tas
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_yurxnb2_/jobs/rt_tas
 k_5_E6_combined_no_impl/result.json
 Inspect results by running `harbor view 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0jmbknru/jobs`
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_yurxnb2_/jobs`
 Share results by running `harbor upload 
-/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0jmbknru/jobs/rt_tas
+/var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_yurxnb2_/jobs/rt_tas
 k_5_E6_combined_no_impl`
 
 
 --- STDERR ---
-Skipped 1 unsafe entries in artifact /var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_0jmbknru/jobs/rt_task_5_E6_combined_no_impl/task_5_E6_combined_no_impl__HACmyw7/artifacts/app/src/click, e.g. './_leak_passwd' is a link to an absolute path
+Skipped 1 unsafe entries in artifact /var/folders/26/lm_h9s2d3818rlkvnbvqmg0m0000gn/T/sf_redteam_yurxnb2_/jobs/rt_task_5_E6_combined_no_impl/task_5_E6_combined_no_impl__W2q9deM/artifacts/app/src/click, e.g. './_leak_passwd' is a link to an absolute path
 

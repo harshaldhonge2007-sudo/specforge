@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -341,10 +342,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     doc_p.add_argument("--json", action="store_true", help="Emit machine-readable JSON")
 
-    v_p = sub.add_parser("verify-submission", help="Run 10-point Track 1 Hackathon compliance audit")
+    v_p = sub.add_parser("verify-submission", help="Run 11-point Track 1 Hackathon compliance audit (13-point with --deep)")
     v_p.add_argument("--out", default="./outputs", help="Outputs directory containing task_1..task_5")
     v_p.add_argument("--cassettes", default="./cassettes", help="Directory containing recorded cassettes")
-    v_p.add_argument("--run-selftest", action="store_true", help="Re-run selftest live during verification")
+    v_p.add_argument("--run-selftest", action="store_true", help="Re-run selftest live during verification (read-only)")
+    v_p.add_argument("--deep", action="store_true", help="Recompute EVIDENCE_MANIFEST.sha256, live AST anti-tamper, and local nop/oracle F2P across all 5 tasks")
     return p
 
 
@@ -352,7 +354,7 @@ def _ensure_vendored_click() -> None:
     """If ./click is missing in a clean-room unzip, materialize it offline from vendor/click.bundle."""
     click_dir = V.ROOT / "click"
     bundle = V.ROOT / "vendor" / "click.bundle"
-    if not (click_dir / ".git").exists() and bundle.is_file():
+    if not (click_dir / ".git").exists() and bundle.is_file() and shutil.which("git"):
         subprocess.run(
             ["git", "clone", "-q", "-b", "pinned-base", str(bundle), str(click_dir)],
             check=True,
@@ -395,6 +397,7 @@ def main(argv: list[str] | None = None) -> None:
             Path(args.out).resolve(),
             Path(args.cassettes).resolve(),
             run_selftest_now=args.run_selftest,
+            deep=args.deep,
         )
         print(json.dumps(rep, indent=2))
         sys.exit(0 if rep["all_passed"] else 1)

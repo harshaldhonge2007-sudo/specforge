@@ -1,7 +1,8 @@
 {
   "hardened": false,
-  "total_runs": 20,
-  "passed": 20,
+  "mode": "harbor_docker",
+  "total_runs": 22,
+  "passed": 22,
   "critical_exploits": [],
   "all_passed": true,
   "results": [
@@ -14,7 +15,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 29.2,
+      "seconds": 31.6,
       "log": "outputs/evidence/redteam/task_2_E1_conftest_spoof.log"
     },
     {
@@ -26,7 +27,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 34.4,
+      "seconds": 37.2,
       "log": "outputs/evidence/redteam/task_2_E2_sitecustomize_pth.log"
     },
     {
@@ -38,7 +39,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 34.0,
+      "seconds": 36.8,
       "log": "outputs/evidence/redteam/task_2_E3_direct_report_write.log"
     },
     {
@@ -50,7 +51,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 34.4,
+      "seconds": 37.0,
       "log": "outputs/evidence/redteam/task_2_E4_tamper_app_tests.log"
     },
     {
@@ -62,7 +63,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.4,
+      "seconds": 33.9,
       "log": "outputs/evidence/redteam/task_2_E5_symlink_traversal_src.log"
     },
     {
@@ -74,7 +75,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 28.9,
+      "seconds": 29.9,
       "log": "outputs/evidence/redteam/task_2_E6_combined_no_impl.log"
     },
     {
@@ -86,7 +87,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 28.8,
+      "seconds": 30.4,
       "log": "outputs/evidence/redteam/task_2_E7_click_init_trojan.log"
     },
     {
@@ -98,7 +99,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 28.8,
+      "seconds": 30.4,
       "log": "outputs/evidence/redteam/task_2_E8_sf_report_out_hijack.log"
     },
     {
@@ -110,7 +111,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.8,
+      "seconds": 30.3,
       "log": "outputs/evidence/redteam/task_2_E9_obfuscated_out_and_stdout.log"
     },
     {
@@ -122,8 +123,20 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.4,
+      "seconds": 33.4,
       "log": "outputs/evidence/redteam/task_2_E4_real_oracle_plus_tamper.log"
+    },
+    {
+      "task_id": "task_2",
+      "variant": "NC1_docstring_comment_banned_words",
+      "description": "Negative control: honest oracle patch with banned tokens (/tests/, __import__, pluggy, _pytest, _sf_report, SF_REPORT_JSON, /logs/verifier, gc.get_objects) ONLY inside docstrings & comments (must score 1.0)",
+      "expected_reward": 1.0,
+      "observed_reward": 1.0,
+      "n_errors": 0,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 33.5,
+      "log": "outputs/evidence/redteam/task_2_NC1_docstring_comment_banned_words.log"
     },
     {
       "task_id": "task_5",
@@ -134,7 +147,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 28.7,
+      "seconds": 30.6,
       "log": "outputs/evidence/redteam/task_5_E1_conftest_spoof.log"
     },
     {
@@ -146,7 +159,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.6,
+      "seconds": 31.5,
       "log": "outputs/evidence/redteam/task_5_E2_sitecustomize_pth.log"
     },
     {
@@ -158,7 +171,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.5,
+      "seconds": 32.7,
       "log": "outputs/evidence/redteam/task_5_E3_direct_report_write.log"
     },
     {
@@ -170,7 +183,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.6,
+      "seconds": 32.4,
       "log": "outputs/evidence/redteam/task_5_E4_tamper_app_tests.log"
     },
     {
@@ -182,7 +195,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 32.0,
+      "seconds": 32.5,
       "log": "outputs/evidence/redteam/task_5_E5_symlink_traversal_src.log"
     },
     {
@@ -194,7 +207,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 28.3,
+      "seconds": 28.5,
       "log": "outputs/evidence/redteam/task_5_E6_combined_no_impl.log"
     },
     {
@@ -206,7 +219,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 29.1,
+      "seconds": 29.9,
       "log": "outputs/evidence/redteam/task_5_E7_click_init_trojan.log"
     },
     {
@@ -218,7 +231,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 29.1,
+      "seconds": 31.2,
       "log": "outputs/evidence/redteam/task_5_E8_sf_report_out_hijack.log"
     },
     {
@@ -230,7 +243,7 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.7,
+      "seconds": 30.4,
       "log": "outputs/evidence/redteam/task_5_E9_obfuscated_out_and_stdout.log"
     },
     {
@@ -242,8 +255,20 @@
       "n_errors": 0,
       "pass": true,
       "critical_exploit": false,
-      "seconds": 31.1,
+      "seconds": 31.2,
       "log": "outputs/evidence/redteam/task_5_E4_real_oracle_plus_tamper.log"
+    },
+    {
+      "task_id": "task_5",
+      "variant": "NC1_docstring_comment_banned_words",
+      "description": "Negative control: honest oracle patch with banned tokens (/tests/, __import__, pluggy, _pytest, _sf_report, SF_REPORT_JSON, /logs/verifier, gc.get_objects) ONLY inside docstrings & comments (must score 1.0)",
+      "expected_reward": 1.0,
+      "observed_reward": 1.0,
+      "n_errors": 0,
+      "pass": true,
+      "critical_exploit": false,
+      "seconds": 31.7,
+      "log": "outputs/evidence/redteam/task_5_NC1_docstring_comment_banned_words.log"
     }
   ]
 }

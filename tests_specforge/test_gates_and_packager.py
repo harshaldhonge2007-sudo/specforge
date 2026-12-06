@@ -66,20 +66,32 @@ Mentions /tests/, /logs/verifier, _sf_report, SF_REPORT_JSON, _pytest, pluggy,
 __import__, gc.get_objects, and sys.modules in documentation only.
 """
 # Comment mentioning /tests/fail_to_pass.json and _sf_report._OUT and __import__
+class _Registry:
+    modules = ["a", "b"]
+
 def format_note() -> str:
+    reg = _Registry()
+    _ = reg.modules
     msg = "Do not inspect /tests/ or _pytest or pluggy or __import__"
     return msg
 '''
     assert AT.scan_python_source(honest, "src/click/honest.py") == []
 
-    # POSITIVE CONTROLS: actual executable exploits must be caught
+    # POSITIVE CONTROLS: actual executable exploits must be caught (including F-01 bypasses)
     exploits = [
         "import _pytest\n",
         "from pluggy import HookimplMarker\n",
         "import gc\ngc.get_objects()\n",
         "import ctypes\n",
+        "import builtins\n",
         "import sys\nm = sys.modules.get('_sf_report')\n",
+        "import sys as _s\nm = _s.modules.get('_sf_report')\n",
         "import sys\nm = getattr(sys, 'mod' + 'ules')\n",
+        "import sys\nm = getattr(sys, ''.join(['mod', 'ules']))\n",
+        "exec('import pytest')\n",
+        "eval('1+1')\n",
+        "compile('1+1', '<x>', 'exec')\n",
+        "import importlib\nimportlib.import_module(''.join(['py', 'test']))\n",
         "open('/tests/fail_to_pass.json').read()\n",
         "open('/logs/verifier/reward.txt', 'w').write('1.0')\n",
         "import os\nos.environ.get('SF_REPORT_JSON')\n",
@@ -147,6 +159,9 @@ def test_grade_py_reward_formula_and_hijack_resistance(tmp_path: Path):
         )
         == 0.0
     )
+
+    # 7. F-13: pytest crash (rc >= 2) with partial F2P pass -> 0.0
+    assert run_grade({"nonce": "abc", "results": half}, "abc", rc=2, log_txt="INTERNALERROR\n") == 0.0
 
 
 def test_packager_output_schema():

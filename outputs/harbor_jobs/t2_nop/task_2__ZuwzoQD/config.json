@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "outputs/task_2"
+    },
+    "trial_name": "task_2__ZuwzoQD",
+    "trials_dir": "outputs/harbor_jobs/t2_nop",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "force_build": true
+    },
+    "job_id": "ee9147e8-f43f-4c70-8117-411d583c9ad4"
+}

@@ -19,6 +19,7 @@ docker build -t specforge . && docker run --rm --network none specforge
 
 ```bash
 git clone https://github.com/harshaldhonge2007-sudo/specforge.git && cd specforge
+git clone -b pinned-base vendor/click.bundle ./click
 python3 -m venv .venv && .venv/bin/pip install -e ./click pytest==8.4.1 openai==3.63.0 && .venv/bin/pip install --no-deps -e .
 ./bin/specforge doctor
 ./bin/specforge verify-submission --out ./outputs --cassettes ./cassettes --run-selftest
@@ -27,7 +28,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ./click pytest==8.4.1 openai==
 
 ### Path C — GitHub Release Archive (Pre-Packaged Zip)
 
-Download `specforge_submission_final4.zip` from the GitHub Release assets (published via `gh release create submission-final-4 specforge_submission_final4.zip specforge_submission_final4.zip.sha256 --title "SpecForge Submission Final 4"`):
+Download `specforge_submission_final4.zip` from the GitHub Release assets (published via `gh release create submission-final-5 specforge_submission_final4.zip specforge_submission_final4.zip.sha256 --title "SpecForge Submission Final 5"`):
 
 ```bash
 unzip -q specforge_submission_final4.zip -d /tmp/judge && cd /tmp/judge/specforge
@@ -41,15 +42,15 @@ docker build -t specforge . && docker run --rm --network none specforge
 
 **Expected Verification Outputs:**
 - `OK: 94/94 replayed files are 100% byte-identical to committed /workspace/outputs`
-- `verify-submission`: `all_passed: true` (`10/10` checks including `G2b` leakage & `selftest`)
-- `selftest`: `sensitivity 15/15, false positives 0/5` (`N10` uses mutant-derived stub patches; `N12` uses a 1-line stub + `G6` structural heuristic)
+- `verify-submission`: `all_passed: true` (`11/11` checks including `G2b`/`G2c` & read-only `selftest`; add `--deep` for `13/13` checks re-hashing `EVIDENCE_MANIFEST.sha256` + live AST anti-tamper + local F2P `nop=0.0`/`oracle=1.0`)
+- `selftest`: `sensitivity 16/16, false positives 0/5` (`N10` uses mutant-derived stub patches; `N12` uses a 1-line stub + `G6` structural heuristic; `N13` tests `G2c`)
 - Harbor Docker: `nop = 0.000` (`5/5`), `oracle = 1.000` (`15/15`, `0` errors), `3×` Docker P2P flakiness (`1,991` passed, `0` flakes), `--platform linux/amd64` (`1,991` P2P + `26` F2P on `task_1`)
-- Security red-team: **`20/20 PASS`, `0` critical exploits** ([redteam.json](outputs/reports/redteam.json)), closing BOTH pre-Phase-4 `E2`/`E6` `sitecustomize.py` ([redteam_before_fix.json](outputs/evidence/redteam_before_fix.json)) AND post-freeze hostile-audit `E6`/`E8`/`E9` `_sf_report._OUT` dict-hijack ([redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json))
+- Security red-team: **`22/22 PASS`, `0` critical exploits** ([redteam.json](outputs/reports/redteam.json)), closing pre-Phase-4 `E2`/`E6` `sitecustomize.py` ([redteam_before_fix.json](outputs/evidence/redteam_before_fix.json)), post-freeze `_sf_report._OUT` hijack ([redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json)), and adversarial-audit `exec`/`eval`/`compile`/dynamic `import_module` bypasses via hardened AST anti-tamper + runtime `Function.runtest` guard (with `NC1` docstring/comment negative controls passing at `1.0`)
 
 > **Provenance, Live Runs & OpenAI Block Disclosure ([PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md), [HOSTILE_AUDIT.md](outputs/evidence/HOSTILE_AUDIT.md)):**
-> - **Recorded Cassettes & Difficulty:** Task generation & G5 cassettes (`30/30` SHA-256 prompt-verified) and `25` additional difficulty trials (`32/35 = 91.4%` pass@1; tasks are **Easy-to-Moderate**) were recorded via helper script & IDE subagents (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`) and replayed/graded offline.
-> - **Live `.env` Gemini Runs (Executed):** Live single-slot generation (`outputs_live_demo/task_live_1` with `gemini-4-hydrogen` + `gemini-3.5-flash-lite` / `gemini-3.5-flash`) repaired an import regression and cleanly rejected `G5 spec_gap` ([live_demo_3a.json](outputs/evidence/live_run/live_demo_3a.json)). Live independent second-implementation validation scored **`5/5` at `1.0`** from `instruction.md` alone ([second_impl_experiment.json](outputs/evidence/hostile/second_impl_experiment.json)).
-> - **Blocked Items:** OpenAI strongest-solver calls (`gpt-6.2-sol`, `gpt-5.4`, `gpt-4.1`, `gpt-4o-mini`) remain **`BLOCKED`** (`RateLimitError 429: You have no credits remaining` in [model_smoke_test.json](outputs/evidence/model_smoke_test.json)); explicit API `k=3` temperature sweep & 10-slot live factory funnel (`seed=2`) were not run before freeze.
+> - **Recorded Cassettes & Difficulty:** Task generation & G5 cassettes (`31/31` SHA-256 prompt-verified, including `task_5` G2c behavioral repair) and `25` additional difficulty trials (`32/35 = 91.4%` pass@1; tasks are **Easy-to-Moderate**) were recorded via helper script & IDE subagents (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`) and replayed/graded offline.
+> - **Live `.env` Gemini Runs (Executed):** Live single-slot generation (`outputs_live_demo/task_live_1` with `gemini-4-hydrogen` + `gemini-3.5-flash-lite` / `gemini-3.5-flash`) repaired an import regression and cleanly rejected `G5 spec_gap` ([live_demo_3a.json](outputs/evidence/live_run/live_demo_3a.json)). Live independent second-implementation validation scored **`5/5` at `1.0`** from `instruction.md` alone ([second_impl_experiment.json](outputs/evidence/hostile/second_impl_experiment.json)). Live Stage `03b` ideator funnel ([funnel.json](outputs_factory/reports/funnel.json)), live Complexity Amplifier (`task_5_amplified`, 9/9 gates + `G7 Medium 0.8333` in [difficulty_ladder.json](outputs/reports/difficulty_ladder.json)), and `15` live spec-necessity ablations ([requirement_evidence.md](outputs/reports/requirement_evidence.md)) were also executed.
+> - **Blocked Items:** OpenAI strongest-solver calls (`gpt-6.2-sol`, `gpt-5.4`, `gpt-4.1`, `gpt-4o-mini`) remain **`BLOCKED`** (`RateLimitError 429: You have no credits remaining` in [model_smoke_test.json](outputs/evidence/model_smoke_test.json)); cross-family non-Gemini solver validation awaits a funded non-Gemini key or local Ollama model.
 
 ---
 
@@ -84,8 +85,8 @@ Without a valid key, live mode intentionally fails fast with a clear `RuntimeErr
 
 ## Repository Layout
 
-- `specforge/` — 9-stage Python factory (`seam_miner.py`, `slot_sampler.py`, `prompts.py`, `llm.py`, `packager.py`, `gauntlet.py`, `selftest.py`, `validate.py`, `matrix.py`, `verify_submission.py`, `cli.py`)
-- `bin/specforge` — CLI entrypoint wrapper (`run`, `gauntlet`, `matrix`, `selftest`, `verify-submission`)
+- `specforge/` — 9-stage Python factory (`seam_miner.py`, `ideator.py`, `slot_sampler.py`, `prompts.py`, `llm.py`, `packager.py`, `antitamper.py`, `gauntlet.py`, `difficulty.py`, `amplifier.py`, `evidence_chain.py`, `selftest.py`, `validate.py`, `matrix.py`, `doctor.py`, `verify_submission.py`, `cli.py`)
+- `bin/specforge` — CLI entrypoint wrapper (`doctor`, `run`, `gauntlet`, `matrix`, `selftest`, `verify-submission`)
 - `vendor/click.bundle` — Offline verified Click `8.5.0` git bundle (`8b19813f2bfca99f1018a587a8cf54fc959f2e5d`, plus `main`/`8.5.1`)
 - `outputs/task_1..task_5` — Five Harbor v0.25.0 task packages (`python:3.12-slim@sha256:5b5fe805...`)
 - `outputs/reports/` — `matrix.json`, `gate_sensitivity.{json,md}`, `redteam.json`, `mutation_deep.json`, `difficulty.json`, `upstream_freshness.json`
