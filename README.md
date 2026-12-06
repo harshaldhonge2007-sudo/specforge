@@ -28,7 +28,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ./click pytest==8.4.1 openai==
 
 ### Path C — GitHub Release Archive (Pre-Packaged Zip)
 
-Download `specforge_submission_final4.zip` from the GitHub Release assets (published via `gh release create submission-final-4 specforge_submission_final4.zip specforge_submission_final4.zip.sha256 --title "SpecForge Submission Final 4"`):
+Download `specforge_submission_final4.zip` from the GitHub Release assets (published via `gh release create submission-final-5 specforge_submission_final4.zip specforge_submission_final4.zip.sha256 --title "SpecForge Submission Final 5"`):
 
 ```bash
 unzip -q specforge_submission_final4.zip -d /tmp/judge && cd /tmp/judge/specforge
@@ -45,7 +45,7 @@ docker build -t specforge . && docker run --rm --network none specforge
 - `verify-submission`: `all_passed: true` (`11/11` checks including `G2b`/`G2c` & read-only `selftest`; add `--deep` for `13/13` checks re-hashing `EVIDENCE_MANIFEST.sha256` + live AST anti-tamper + local F2P `nop=0.0`/`oracle=1.0`)
 - `selftest`: `sensitivity 16/16, false positives 0/5` (`N10` uses mutant-derived stub patches; `N12` uses a 1-line stub + `G6` structural heuristic; `N13` tests `G2c`)
 - Harbor Docker: `nop = 0.000` (`5/5`), `oracle = 1.000` (`15/15`, `0` errors), `3×` Docker P2P flakiness (`1,991` passed, `0` flakes), `--platform linux/amd64` (`1,991` P2P + `26` F2P on `task_1`)
-- Security red-team: **`20/20 PASS`, `0` critical exploits** ([redteam.json](outputs/reports/redteam.json)), closing pre-Phase-4 `E2`/`E6` `sitecustomize.py` ([redteam_before_fix.json](outputs/evidence/redteam_before_fix.json)), post-freeze `_sf_report._OUT` hijack ([redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json)), and adversarial-audit `exec`/`eval`/`compile`/dynamic `import_module` bypasses via hardened AST anti-tamper + runtime `Function.runtest` guard
+- Security red-team: **`22/22 PASS`, `0` critical exploits** ([redteam.json](outputs/reports/redteam.json)), closing pre-Phase-4 `E2`/`E6` `sitecustomize.py` ([redteam_before_fix.json](outputs/evidence/redteam_before_fix.json)), post-freeze `_sf_report._OUT` hijack ([redteam_hostile.json](outputs/evidence/hostile/redteam_hostile.json)), and adversarial-audit `exec`/`eval`/`compile`/dynamic `import_module` bypasses via hardened AST anti-tamper + runtime `Function.runtest` guard (with `NC1` docstring/comment negative controls passing at `1.0`)
 
 > **Provenance, Live Runs & OpenAI Block Disclosure ([PHASE_AUDIT.md](outputs/evidence/PHASE_AUDIT.md), [HOSTILE_AUDIT.md](outputs/evidence/HOSTILE_AUDIT.md)):**
 > - **Recorded Cassettes & Difficulty:** Task generation & G5 cassettes (`31/31` SHA-256 prompt-verified, including `task_5` G2c behavioral repair) and `25` additional difficulty trials (`32/35 = 91.4%` pass@1; tasks are **Easy-to-Moderate**) were recorded via helper script & IDE subagents (`gemini-4-carbon`, `gemini-3.5-flash-lite`, `gemini-3-flash`, `gemini-4-pro`) and replayed/graded offline.

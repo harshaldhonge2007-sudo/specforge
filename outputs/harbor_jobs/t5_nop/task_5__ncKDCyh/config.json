@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "outputs/task_5"
+    },
+    "trial_name": "task_5__ncKDCyh",
+    "trials_dir": "outputs/harbor_jobs/t5_nop",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "force_build": true
+    },
+    "job_id": "47c8aa3f-d966-43a7-9851-ccbbabc665dd"
+}

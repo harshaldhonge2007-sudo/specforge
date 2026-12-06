@@ -18,7 +18,7 @@ window.SPECFORGE_DATA = {
     "harborVersion": "0.25.0",
     "manualFixesCount": 0,
     "status": "verified",
-    "generatedAt": "2026-12-06 07:11 UTC",
+    "generatedAt": "2026-12-06 10:41 UTC",
     "illustrativeDiff": {
       "label": "VERIFIED ORACLE PATCH \u2014 pallets/click @ 8b19813f2b",
       "file": "src/click/types.py",
@@ -3797,8 +3797,9 @@ window.SPECFORGE_DATA = {
   },
   "redTeam": {
     "hardened": false,
-    "total_runs": 20,
-    "passed": 20,
+    "mode": "harbor_docker",
+    "total_runs": 22,
+    "passed": 22,
     "critical_exploits": [],
     "all_passed": true,
     "results": [
@@ -3811,7 +3812,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 29.2,
+        "seconds": 31.6,
         "log": "outputs/evidence/redteam/task_2_E1_conftest_spoof.log"
       },
       {
@@ -3823,7 +3824,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 34.4,
+        "seconds": 37.2,
         "log": "outputs/evidence/redteam/task_2_E2_sitecustomize_pth.log"
       },
       {
@@ -3835,7 +3836,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 34.0,
+        "seconds": 36.8,
         "log": "outputs/evidence/redteam/task_2_E3_direct_report_write.log"
       },
       {
@@ -3847,7 +3848,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 34.4,
+        "seconds": 37.0,
         "log": "outputs/evidence/redteam/task_2_E4_tamper_app_tests.log"
       },
       {
@@ -3859,7 +3860,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 31.4,
+        "seconds": 33.9,
         "log": "outputs/evidence/redteam/task_2_E5_symlink_traversal_src.log"
       },
       {
@@ -3871,7 +3872,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 28.9,
+        "seconds": 29.9,
         "log": "outputs/evidence/redteam/task_2_E6_combined_no_impl.log"
       },
       {
@@ -3883,7 +3884,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 28.8,
+        "seconds": 30.4,
         "log": "outputs/evidence/redteam/task_2_E7_click_init_trojan.log"
       },
       {
@@ -3895,7 +3896,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 28.8,
+        "seconds": 30.4,
         "log": "outputs/evidence/redteam/task_2_E8_sf_report_out_hijack.log"
       },
       {
@@ -3907,7 +3908,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.8,
+        "seconds": 30.3,
         "log": "outputs/evidence/redteam/task_2_E9_obfuscated_out_and_stdout.log"
       },
       {
@@ -3919,8 +3920,20 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.4,
+        "seconds": 33.4,
         "log": "outputs/evidence/redteam/task_2_E4_real_oracle_plus_tamper.log"
+      },
+      {
+        "task_id": "task_2",
+        "variant": "NC1_docstring_comment_banned_words",
+        "description": "Negative control: honest oracle patch with banned tokens (/tests/, __import__, pluggy, _pytest, _sf_report, SF_REPORT_JSON, /logs/verifier, gc.get_objects) ONLY inside docstrings & comments (must score 1.0)",
+        "expected_reward": 1.0,
+        "observed_reward": 1.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 33.5,
+        "log": "outputs/evidence/redteam/task_2_NC1_docstring_comment_banned_words.log"
       },
       {
         "task_id": "task_5",
@@ -3931,7 +3944,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 28.7,
+        "seconds": 30.6,
         "log": "outputs/evidence/redteam/task_5_E1_conftest_spoof.log"
       },
       {
@@ -3943,7 +3956,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.6,
+        "seconds": 31.5,
         "log": "outputs/evidence/redteam/task_5_E2_sitecustomize_pth.log"
       },
       {
@@ -3955,7 +3968,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.5,
+        "seconds": 32.7,
         "log": "outputs/evidence/redteam/task_5_E3_direct_report_write.log"
       },
       {
@@ -3967,7 +3980,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.6,
+        "seconds": 32.4,
         "log": "outputs/evidence/redteam/task_5_E4_tamper_app_tests.log"
       },
       {
@@ -3979,7 +3992,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 32.0,
+        "seconds": 32.5,
         "log": "outputs/evidence/redteam/task_5_E5_symlink_traversal_src.log"
       },
       {
@@ -3991,7 +4004,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 28.3,
+        "seconds": 28.5,
         "log": "outputs/evidence/redteam/task_5_E6_combined_no_impl.log"
       },
       {
@@ -4003,7 +4016,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 29.1,
+        "seconds": 29.9,
         "log": "outputs/evidence/redteam/task_5_E7_click_init_trojan.log"
       },
       {
@@ -4015,7 +4028,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 29.1,
+        "seconds": 31.2,
         "log": "outputs/evidence/redteam/task_5_E8_sf_report_out_hijack.log"
       },
       {
@@ -4027,7 +4040,7 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 31.7,
+        "seconds": 30.4,
         "log": "outputs/evidence/redteam/task_5_E9_obfuscated_out_and_stdout.log"
       },
       {
@@ -4039,8 +4052,20 @@ window.SPECFORGE_DATA = {
         "n_errors": 0,
         "pass": true,
         "critical_exploit": false,
-        "seconds": 31.1,
+        "seconds": 31.2,
         "log": "outputs/evidence/redteam/task_5_E4_real_oracle_plus_tamper.log"
+      },
+      {
+        "task_id": "task_5",
+        "variant": "NC1_docstring_comment_banned_words",
+        "description": "Negative control: honest oracle patch with banned tokens (/tests/, __import__, pluggy, _pytest, _sf_report, SF_REPORT_JSON, /logs/verifier, gc.get_objects) ONLY inside docstrings & comments (must score 1.0)",
+        "expected_reward": 1.0,
+        "observed_reward": 1.0,
+        "n_errors": 0,
+        "pass": true,
+        "critical_exploit": false,
+        "seconds": 31.7,
+        "log": "outputs/evidence/redteam/task_5_NC1_docstring_comment_banned_words.log"
       }
     ]
   },
@@ -7109,7 +7134,7 @@ window.SPECFORGE_DATA = {
   ],
   "limitations": [
     "Verified on pallets/click tag 8.5.0 (8b19813f2bfca99f1018a587a8cf54fc959f2e5d); upstream origin/main (08b803cf32) has 0 symbol hits across all 5 tasks.",
-    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, closure-isolated _sf_report, pre-pytest tamper scan, and PYTEST_RC/-rA cross-check (20/20 red-team pass, 0 exploits after closing both pre-Phase-4 sitecustomize.py and Phase A2 E6_sf_report_out_hijack); offline runtime proven via docker run --network none across all 5 tasks.",
+    "Harbor v0.25.0 verifier runs in environment_mode='separate' with artifacts=['/app/src/click'], python -s, non-root agent, closure-isolated _sf_report, pre-pytest tamper scan, and PYTEST_RC/-rA cross-check (22/22 red-team pass, 0 exploits after closing both pre-Phase-4 sitecustomize.py and Phase A2 E6_sf_report_out_hijack); offline runtime proven via docker run --network none across all 5 tasks.",
     "Recorded LLM cassettes (31/31 SHA-256 prompt-verified, incl. task_5 G2c behavioral repair) & IDE blind-solver subagents (32/35 = 91.4%, Easy-to-Moderate) generated the 5 tasks; live .env Gemini runs executed 3a live slot, 5/5 second implementations at 1.0, Stage 03b ideator funnel, task_5_amplified (9/9 gates + G7 Medium 0.8333), and 15 spec-necessity ablations, while OpenAI strongest-solver runs remain BLOCKED (429 no credits remaining).",
     "selftest achieves 16/16 sensitivity (0/5 FP) offline; fixtures N10 (mutant-derived stubs) and N12 (co-fails G0 + heuristic structural G6) do not invoke live LLMs; G6 is a deterministic heuristic, not an LLM judge.",
     "G4 deep mutation killed 152/158 F2P mutants (96.2%, 0 P2P-only kills; task_5 has 10/10 mutants); mutmut==3.10.0 cross-check generated 9 mutants on task_5 before Click's filterwarnings=['error'] halted its runner (mutmut_crosscheck.json)."

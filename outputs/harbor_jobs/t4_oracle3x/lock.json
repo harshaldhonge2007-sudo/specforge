@@ -1,6 +1,6 @@
 {
     "schema_version": 3,
-    "created_at": "2026-12-05T08:33:22.763426Z",
+    "created_at": "2026-12-06T10:35:30.140608Z",
     "harbor": {
         "version": "0.25.0",
         "is_editable": false
@@ -9,16 +9,16 @@
     "retry": {
         "max_retries": 0,
         "exclude_exceptions": [
-            "RewardFileEmptyError",
-            "AgentAuthenticationError",
-            "ModelNotFoundError",
-            "AgentSafetyRefusalError",
-            "VerifierOutputParseError",
             "RewardFileNotFoundError",
-            "ApiUsageLimitError",
-            "UnsupportedModelParametersError",
+            "VerifierOutputParseError",
+            "AgentAuthenticationError",
             "VerifierTimeoutError",
-            "AgentTimeoutError"
+            "UnsupportedModelParametersError",
+            "AgentSafetyRefusalError",
+            "RewardFileEmptyError",
+            "AgentTimeoutError",
+            "ModelNotFoundError",
+            "ApiUsageLimitError"
         ],
         "wait_multiplier": 1.0,
         "min_wait_sec": 1.0,
@@ -31,7 +31,7 @@
                 "name": "task_4",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:c2963d4b84c72a3c5f1a87fe2476a614952fa16c842cc29aaeae1f803eeccff4",
+                "digest": "sha256:e5df1f016e6459969b15a14eee9eb8cb29f80a3c6d544fb6f45c8ae61082a678",
                 "path": "outputs/task_4"
             },
             "install_only": false,
@@ -69,7 +69,7 @@
                 "name": "task_4",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:c2963d4b84c72a3c5f1a87fe2476a614952fa16c842cc29aaeae1f803eeccff4",
+                "digest": "sha256:e5df1f016e6459969b15a14eee9eb8cb29f80a3c6d544fb6f45c8ae61082a678",
                 "path": "outputs/task_4"
             },
             "install_only": false,
@@ -107,7 +107,7 @@
                 "name": "task_4",
                 "version": "1.0.0",
                 "type": "local",
-                "digest": "sha256:c2963d4b84c72a3c5f1a87fe2476a614952fa16c842cc29aaeae1f803eeccff4",
+                "digest": "sha256:e5df1f016e6459969b15a14eee9eb8cb29f80a3c6d544fb6f45c8ae61082a678",
                 "path": "outputs/task_4"
             },
             "install_only": false,
