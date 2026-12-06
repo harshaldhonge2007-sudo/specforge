@@ -2,7 +2,7 @@
     "id": "9812ec2a-afce-4002-b1ed-4c8c5b6d6ea8",
     "task_name": "specforge/option_dependencies",
     "trial_name": "task_2__RnqqQcT",
-    "trial_uri": "file:///Users/harshaldhonge/Documents/InnoData/outputs/harbor_jobs/t2_oracle3x/task_2__RnqqQcT",
+    "trial_uri": "file:///workspace/outputs/harbor_jobs/t2_oracle3x/task_2__RnqqQcT",
     "task_id": {
         "path": "outputs/task_2"
     },

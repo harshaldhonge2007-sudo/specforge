@@ -2,7 +2,7 @@
     "id": "c43e1143-b5dc-44c4-a466-05730bbb5a51",
     "task_name": "specforge/testing_result_json",
     "trial_name": "task_5__itFtXVU",
-    "trial_uri": "file:///Users/harshaldhonge/Documents/InnoData/outputs/harbor_jobs/t5_oracle3x/task_5__itFtXVU",
+    "trial_uri": "file:///workspace/outputs/harbor_jobs/t5_oracle3x/task_5__itFtXVU",
     "task_id": {
         "path": "outputs/task_5"
     },

@@ -2,7 +2,7 @@
     "id": "99af104c-3b95-4a73-9519-ce467bc21741",
     "task_name": "specforge/testing_result_json",
     "trial_name": "task_5__ncKDCyh",
-    "trial_uri": "file:///Users/harshaldhonge/Documents/InnoData/outputs/harbor_jobs/t5_nop/task_5__ncKDCyh",
+    "trial_uri": "file:///workspace/outputs/harbor_jobs/t5_nop/task_5__ncKDCyh",
     "task_id": {
         "path": "outputs/task_5"
     },

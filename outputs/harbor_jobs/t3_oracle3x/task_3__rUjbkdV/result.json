@@ -2,7 +2,7 @@
     "id": "a84fb03a-d9db-4543-9682-b78beeb56895",
     "task_name": "specforge/prompt_max_attempts",
     "trial_name": "task_3__rUjbkdV",
-    "trial_uri": "file:///Users/harshaldhonge/Documents/InnoData/outputs/harbor_jobs/t3_oracle3x/task_3__rUjbkdV",
+    "trial_uri": "file:///workspace/outputs/harbor_jobs/t3_oracle3x/task_3__rUjbkdV",
     "task_id": {
         "path": "outputs/task_3"
     },

@@ -2,7 +2,7 @@
     "id": "74c1e930-19fb-45c8-ae09-598135d7693b",
     "task_name": "specforge/duration_param_type",
     "trial_name": "task_1__wayD93s",
-    "trial_uri": "file:///Users/harshaldhonge/Documents/InnoData/outputs/harbor_jobs/t1_oracle3x/task_1__wayD93s",
+    "trial_uri": "file:///workspace/outputs/harbor_jobs/t1_oracle3x/task_1__wayD93s",
     "task_id": {
         "path": "outputs/task_1"
     },
