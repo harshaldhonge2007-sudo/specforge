@@ -4,7 +4,10 @@ RUN useradd -m -s /bin/bash agent
 WORKDIR /app
 RUN git clone https://github.com/pallets/click.git . \
  && git checkout 8b19813f2bfca99f1018a587a8cf54fc959f2e5d \
+ && rm -rf .git \
+ && git init -q \
  && git config --system --add safe.directory /app \
  && git config user.email t@t && git config user.name t \
+ && git add -A && git commit -q -m "base 8b19813f2bfca99f1018a587a8cf54fc959f2e5d" \
  && pip install --no-cache-dir -e . pytest==8.4.1 \
  && chown -R agent:agent /app

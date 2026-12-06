@@ -1,13 +1,16 @@
 import json, re, sys
 try:
     data = json.load(open(sys.argv[1]))
-    if not isinstance(data, dict) or data.get("nonce") != sys.argv[4]:
-        raise ValueError("missing or mismatched verifier nonce")
+    if not isinstance(data, dict) or data.get("nonce") != sys.argv[4] or data.get("tampered"):
+        raise ValueError("missing/mismatched verifier nonce or runtime tamper detected")
     res = dict(data["results"])
 except Exception:
     print(0.0)
     sys.exit(0)
 pytest_rc = int(sys.argv[5]) if len(sys.argv) > 5 else 0
+if pytest_rc not in (0, 1):
+    print(0.0)
+    sys.exit(0)
 log_txt = open(sys.argv[6], errors="ignore").read() if len(sys.argv) > 6 else ""
 for m in re.finditer(r"^(?:FAILED|ERROR)\s+(\S+)", log_txt, re.M):
     res[m.group(1)] = "failed"
